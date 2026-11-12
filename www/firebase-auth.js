@@ -60,8 +60,62 @@
     try {
       await loadSdk("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js");
       await loadSdk("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js");
+      await loadSdk("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js");
       if (!firebase.apps.length) firebase.initializeApp(config);
       auth = firebase.auth();
+      const db = firebase.firestore();
+      window.liforaCloudSave = async function (records) {
+        const user = auth.currentUser;
+        if (!user || window.liforaSyncing) return;
+        try {
+          await db.collection("liforaBackups").doc(user.uid).set({
+            records: records,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          const note = document.getElementById("cloudSyncStatus");
+          if (note) note.textContent = "Cloud backup: Synced";
+        } catch (error) {
+          const note = document.getElementById("cloudSyncStatus");
+          if (note) note.textContent = "Cloud backup: Not synced";
+          console.error("LIFORA cloud backup failed", error);
+        }
+      };
+      window.liforaCloudSync = async function () {
+        const user = auth.currentUser;
+        if (!user) return;
+        window.liforaCurrentUid = user.uid;
+        window.liforaSyncing = true;
+        try {
+          const ref = db.collection("liforaBackups").doc(user.uid);
+          const snapshot = await ref.get();
+          const localKey = "lifora_records_" + user.uid;
+          let local = [];
+          try { local = JSON.parse(localStorage.getItem(localKey) || "[]"); } catch (_) {}
+          const remote = snapshot.exists && Array.isArray(snapshot.data().records) ? snapshot.data().records : [];
+          const merged = new Map();
+          remote.forEach(item => { if (item && item.id) merged.set(item.id, item); });
+          local.forEach(item => {
+            if (!item || !item.id) return;
+            const previous = merged.get(item.id);
+            const localTime = Number(item.updatedAt || item.created || 0);
+            const remoteTime = Number(previous && (previous.updatedAt || previous.created) || 0);
+            if (!previous || localTime >= remoteTime) merged.set(item.id, item);
+          });
+          const records = Array.from(merged.values()).sort((a,b) => Number(b.created || 0) - Number(a.created || 0));
+          localStorage.setItem(localKey, JSON.stringify(records));
+          await ref.set({ records, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+          if (typeof window.load === "function") window.load();
+          if (typeof window.render === "function") window.render();
+          const note = document.getElementById("cloudSyncStatus");
+          if (note) note.textContent = "Cloud backup: Synced";
+        } catch (error) {
+          console.error("LIFORA cloud sync failed", error);
+          const note = document.getElementById("cloudSyncStatus");
+          if (note) note.textContent = "Cloud backup: Setup required";
+        } finally {
+          window.liforaSyncing = false;
+        }
+      };
       await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
 
       $("emailLoginForm").addEventListener("submit", async event => {
@@ -112,6 +166,7 @@
       };
 
       auth.onAuthStateChanged(user => {
+        window.liforaCurrentUid = user ? user.uid : null;
         if (user) {
           $("loginView").classList.add("hidden");
           $("appView").classList.remove("hidden");
