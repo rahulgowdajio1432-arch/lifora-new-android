@@ -2,7 +2,7 @@
   "name": "lifora-new-android",
   "version": "1.0.0",
   "private": true,
-  "description": "LIFORA - Your Life. Organized. By VR Tech Solutions",
+  "description": "LIFORA - Your Life. Organized. By Vidya Rahul Tech Solutions",
   "scripts": {
     "build": "echo LIFORA build ready"
   },
