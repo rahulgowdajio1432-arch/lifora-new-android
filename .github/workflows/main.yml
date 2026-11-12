@@ -33,6 +33,11 @@ jobs:
       - name: Add Android Platform
         run: npx cap add android
 
+      - name: Generate Premium LIFORA Launcher Icons
+        run: |
+          npm install sharp
+          node -e 'const sharp=require("sharp"); const fs=require("fs"); const path=require("path"); const sizes={"mipmap-mdpi":48,"mipmap-hdpi":72,"mipmap-xhdpi":96,"mipmap-xxhdpi":144,"mipmap-xxxhdpi":192}; (async()=>{for(const [folder,size] of Object.entries(sizes)){const dir=path.join("android/app/src/main/res",folder);fs.mkdirSync(dir,{recursive:true});await sharp("www/lifora-icon.svg").resize(size,size).png().toFile(path.join(dir,"ic_launcher.png"));await sharp("www/lifora-icon.svg").resize(size,size).png().toFile(path.join(dir,"ic_launcher_round.png"));}})().catch(e=>{console.error(e);process.exit(1)});'
+
       - name: Sync Capacitor
         run: npx cap sync android
 
