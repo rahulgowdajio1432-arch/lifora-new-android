@@ -85,33 +85,30 @@
         if (!user) return;
         window.liforaCurrentUid = user.uid;
         window.liforaSyncing = true;
+        const note = document.getElementById("cloudSyncStatus");
+        if (note) note.textContent = "Cloud backup: Syncing…";
         try {
           const ref = db.collection("liforaBackups").doc(user.uid);
           const snapshot = await ref.get();
           const localKey = "lifora_records_" + user.uid;
           let local = [];
           try { local = JSON.parse(localStorage.getItem(localKey) || "[]"); } catch (_) {}
-          const remote = snapshot.exists && Array.isArray(snapshot.data().records) ? snapshot.data().records : [];
-          const merged = new Map();
-          remote.forEach(item => { if (item && item.id) merged.set(item.id, item); });
-          local.forEach(item => {
-            if (!item || !item.id) return;
-            const previous = merged.get(item.id);
-            const localTime = Number(item.updatedAt || item.created || 0);
-            const remoteTime = Number(previous && (previous.updatedAt || previous.created) || 0);
-            if (!previous || localTime >= remoteTime) merged.set(item.id, item);
-          });
-          const records = Array.from(merged.values()).sort((a,b) => Number(b.created || 0) - Number(a.created || 0));
+          // The cloud copy is the source of truth once it exists. This prevents
+          // deleted records from being reintroduced from an older local copy.
+          const records = snapshot.exists && Array.isArray(snapshot.data().records)
+            ? snapshot.data().records
+            : local;
           localStorage.setItem(localKey, JSON.stringify(records));
-          await ref.set({ records, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+          await ref.set({
+            records,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
           if (typeof window.load === "function") window.load();
           if (typeof window.render === "function") window.render();
-          const note = document.getElementById("cloudSyncStatus");
           if (note) note.textContent = "Cloud backup: Synced";
         } catch (error) {
           console.error("LIFORA cloud sync failed", error);
-          const note = document.getElementById("cloudSyncStatus");
-          if (note) note.textContent = "Cloud backup: Setup required";
+          if (note) note.textContent = "Cloud backup: Sync failed — check connection";
         } finally {
           window.liforaSyncing = false;
         }
@@ -170,6 +167,8 @@
         if (user) {
           $("loginView").classList.add("hidden");
           $("appView").classList.remove("hidden");
+          const account = document.getElementById("accountEmail");
+          if (account) account.textContent = user.email || "";
           if (typeof openApp === "function") openApp();
         } else {
           $("appView").classList.add("hidden");
