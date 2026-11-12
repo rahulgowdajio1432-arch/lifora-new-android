@@ -41,35 +41,12 @@
 </style>
 </head>
 <body>
-<div id="loginView" class="login-screen">
- <div class="login-aura login-aura-one"></div><div class="login-aura login-aura-two"></div>
- <main class="login-shell">
-  <div class="login-brand-mark">
-   <div class="login-emblem">L</div>
-   <div class="login-wordmark">LIFORA</div>
-   <div class="login-tagline">YOUR LIFE. ORGANIZED.</div>
-   <div class="login-divider"><span></span> ✦ <span></span></div>
-  </div>
-  <div class="login-content">
-   <div class="login-kicker">PRIVATE LIFE ORGANIZER</div>
-   <h2 id="loginTitle">Welcome Back</h2>
-   <p id="loginDesc">Enter your 4-digit PIN to unlock your personal space.</p>
-   <div class="pin-dots" id="pinDots" aria-label="PIN entry">
-    <span></span><span></span><span></span><span></span>
-   </div>
-   <div id="pinStatus" class="pin-status" aria-live="polite">Enter your PIN using the keypad below.</div>
-   <div class="pin-keypad" aria-label="Number keypad">
-    <button type="button" onclick="pressPin('1')">1</button><button type="button" onclick="pressPin('2')">2</button><button type="button" onclick="pressPin('3')">3</button>
-    <button type="button" onclick="pressPin('4')">4</button><button type="button" onclick="pressPin('5')">5</button><button type="button" onclick="pressPin('6')">6</button>
-    <button type="button" onclick="pressPin('7')">7</button><button type="button" onclick="pressPin('8')">8</button><button type="button" onclick="pressPin('9')">9</button>
-    <button type="button" class="key-action" onclick="clearPin()">C</button><button type="button" onclick="pressPin('0')">0</button><button type="button" class="key-action" aria-label="Delete last digit" onclick="backspacePin()">⌫</button>
-   </div>
-   <button class="btn login-unlock" id="loginBtn" onclick="loginAction()">Unlock LIFORA</button>
-   <button type="button" class="login-reset" id="resetPinBtn" onclick="resetPin()">Forgot PIN?</button>
-  </div>
-  <div class="login-footer"><span>PLAN</span><i>•</i><span>TRACK</span><i>•</i><span>ACHIEVE</span><small>POWERED BY VR TECH SOLUTIONS</small></div>
- </main>
-</div>
+<div id="loginView" class="login-screen"><main class="login-shell">
+<div class="login-brand-mark"><div class="login-emblem">L</div><div class="login-wordmark">LIFORA</div><div class="login-tagline">YOUR LIFE. ORGANIZED.</div><div class="login-divider"><span></span> ✦ <span></span></div></div>
+<div class="login-content"><div class="login-kicker">PRIVATE LIFE ORGANIZER</div><h2 id="authTitle">Welcome to LIFORA</h2><p id="authDesc">Sign in with your email and password.</p>
+<form id="emailLoginForm"><label for="liforaEmail">Email address</label><input class="field" id="liforaEmail" type="email" autocomplete="email" placeholder="you@example.com" required><label for="liforaPassword">Password</label><input class="field" id="liforaPassword" type="password" autocomplete="current-password" placeholder="Enter password" minlength="6" required><button class="btn login-unlock" id="emailLoginBtn" type="submit">Sign In</button></form>
+<button class="login-reset" id="forgotPasswordBtn" type="button">Forgot Password?</button><button class="login-reset" id="createAccountBtn" type="button">Create New Account</button><div id="authStatus" class="pin-status" role="status" aria-live="polite"></div></div>
+<div class="login-footer"><span>PLAN</span><i>•</i><span>TRACK</span><i>•</i><span>ACHIEVE</span><small>POWERED BY VR TECH SOLUTIONS</small></div></main></div>
 <div id="appView" class="hidden">
  <div class="wrap">
   <header class="top"><div class="brand"><div class="logo">L</div><div><h1>LIFORA</h1><small>YOUR LIFE. ORGANIZED.</small></div></div><div class="tools"><button class="btn ghost" onclick="showForm()">＋ Add New</button><button class="btn secondary" onclick="logout()">Lock</button></div></header>
@@ -132,7 +109,7 @@ function loginAction(){if(!/^\\d{4}$/.test(pinValue)){ $('pinStatus').textConten
  if(pinStage==='create'){firstPin=pinValue;pinValue='';pinStage='confirm';$('loginTitle').textContent='Confirm Your PIN';$('loginDesc').textContent='Enter the same 4-digit PIN once more.';$('loginBtn').textContent='Save PIN';$('pinStatus').textContent='Confirm your new PIN.';updatePinDots();return}
  if(pinStage==='confirm'){if(pinValue!==firstPin){pinValue='';firstPin='';pinStage='create';$('loginTitle').textContent='Create Your PIN';$('loginDesc').textContent='The PINs did not match. Choose a new 4-digit PIN.';$('loginBtn').textContent='Continue';$('pinStatus').textContent='Please try again.';updatePinDots();return}localStorage.setItem(PINSTORE,firstPin);setupPin=false;openApp();return}
  if(pinValue===localStorage.getItem(PINSTORE)){openApp()}else{pinValue='';updatePinDots();$('pinStatus').textContent='Incorrect PIN. Please try again.';toast('Incorrect PIN. Please try again.')}}
-function resetPin(){if(!confirm('Reset the PIN on this device? Only the saved PIN will be removed. Your LIFORA records will remain stored. Continue?'))return;localStorage.removeItem(PINSTORE);initLogin();$('pinStatus').textContent='PIN reset. Create a new 4-digit PIN.'}
+function resetPin(){if(!confirm('Reset the PIN on this device? Only the saved PIN will be removed. Your LIFORA records will remain stored. Continue?'))return;localStorage.removeItem(PINSTORE);$('pinStatus').textContent='PIN reset. Create a new 4-digit PIN.'}
 function openApp(){$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');load();const h=new Date().getHours();$('greeting').textContent=h<12?'Good Morning.':h<17?'Good Afternoon.':'Good Evening.';$('monthLabel').textContent=new Date().toLocaleDateString('en-US',{month:'long',year:'numeric'});render()}
 function logout(){$('appView').classList.add('hidden');$('loginView').classList.remove('hidden');initLogin()}
 function changePin(){const old=prompt('Enter current PIN');if(old!==localStorage.getItem(PINSTORE)){toast('Current PIN is incorrect.');return}const next=prompt('Enter new 4-digit PIN');if(!/^\d{4}$/.test(next||'')){toast('PIN must contain 4 digits.');return}if(prompt('Confirm new PIN')!==next){toast('PIN confirmation did not match.');return}localStorage.setItem(PINSTORE,next);toast('PIN updated successfully.')}
@@ -150,8 +127,8 @@ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function exportData(){const data={app:'LIFORA',version:1,exported:new Date().toISOString(),records};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lifora-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);toast('Backup exported.')}
 function importData(e){const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);const arr=Array.isArray(data)?data:data.records;if(!Array.isArray(arr))throw Error();if(!confirm('Restore backup? This will replace current records.'))return;records=arr;persist();render();toast('Backup restored.')}catch(err){toast('Invalid backup file.')}e.target.value=''};reader.readAsText(file)}
 function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2400)}
-document.addEventListener('keydown',e=>{if($('loginView').classList.contains('hidden'))return;if(/^\\d$/.test(e.key))pressPin(e.key);else if(e.key==='Backspace')backspacePin();else if(e.key==='Escape')clearPin();else if(e.key==='Enter')loginAction()});
-$('date').value=new Date().toISOString().slice(0,10);initLogin();
+$('date').value=new Date().toISOString().slice(0,10);
 </script>
+<script src="firebase-auth.js"></script>
 </body>
 </html>
