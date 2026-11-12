@@ -50,7 +50,7 @@
 <div id="appView" class="hidden">
  <div class="wrap">
   <header class="top"><div class="brand"><div class="logo">L</div><div><h1>LIFORA</h1><small>YOUR LIFE. ORGANIZED.</small></div></div><div class="tools"><button class="btn ghost" onclick="showForm()">＋ Add New</button><button class="btn secondary" onclick="logout()">Lock</button></div></header>
-  <div id="cloudSyncStatus" class="cloud-status" role="status">Cloud backup: Connecting…</div>
+  <div id="accountEmail" class="account-email"></div><div id="cloudSyncStatus" class="cloud-status" role="status">Cloud backup: Connecting…</div>
   <section class="hero"><div class="eyebrow">YOUR PERSONAL COMMAND CENTER</div><h2 id="greeting">Good Evening.</h2><p>Keep your documents, finances, reminders and family essentials in one elegant place.</p></section>
   <section class="stats">
    <div class="stat"><div class="name">TOTAL RECORDS</div><div class="value" id="totalStat">0</div></div>
@@ -89,32 +89,20 @@
    <div class="tools" style="margin-bottom:12px"><input class="field" id="search" style="flex:1;min-width:160px" placeholder="Search your records..." oninput="renderRecords()"><select class="field" id="filter" style="width:auto;min-width:130px" onchange="renderRecords()"><option value="All">All Records</option><option>Document</option><option>Bill</option><option>Warranty</option><option>Expense</option><option>Income</option><option>Reminder</option><option>Family</option></select></div>
    <div id="recordsList"></div>
   </section>
-  <section class="panel"><div class="section-head" style="margin-top:0"><h3>Data & Settings</h3></div><p style="color:var(--muted);font-size:13px">Create a backup of your data or restore it on this device. Keep your PIN private.</p><div class="tools"><button class="btn secondary" onclick="exportData()">Export Backup</button><label class="btn secondary" style="margin:0;cursor:pointer">Restore Backup<input type="file" accept="application/json" style="display:none" onchange="importData(event)"></label><button class="btn danger" onclick="changePin()">Change PIN</button></div></section>
+  <section class="panel"><div class="section-head" style="margin-top:0"><h3>Data & Cloud Backup</h3><span class="pill">Protected</span></div><p style="color:var(--muted);font-size:13px">Your records are backed up to your signed-in LIFORA account. Sync before changing devices. You can also export a separate offline backup.</p><div class="tools"><button class="btn" onclick="window.liforaCloudSync && window.liforaCloudSync()">↻ Sync Now</button><button class="btn secondary" onclick="exportData()">Export Backup</button><label class="btn secondary" style="margin:0;cursor:pointer">Restore Backup<input type="file" accept="application/json" style="display:none" onchange="importData(event)"></label></div></section>
   <footer style="text-align:center;color:#66656d;font-size:11px;padding:22px">LIFORA · YOUR LIFE. ORGANIZED. · BY VR TECH SOLUTIONS</footer>
  </div>
  <nav class="bottomnav"><button class="active" onclick="goHome(this)">⌂ Home</button><button onclick="showForm();document.getElementById('formPanel').scrollIntoView({behavior:'smooth'});">＋ Add</button><button onclick="filterType('Reminder')">◷ Reminders</button><button onclick="document.getElementById('search').focus();document.getElementById('search').scrollIntoView({behavior:'smooth'});">⌕ Search</button></nav>
 </div>
 <div id="toast" class="toast hidden"></div>
 <script>
-const STORE='lifora_records', PINSTORE='lifora_pin';
-let records=[],activeType='All',editingId=null,setupPin=!localStorage.getItem(PINSTORE),pinStage='login',pinValue='',firstPin='';
+const STORE='lifora_records';
+let records=[],activeType='All',editingId=null;
 const $=id=>document.getElementById(id);
 function storageKey(){return window.liforaCurrentUid?'lifora_records_'+window.liforaCurrentUid:STORE}
 function load(){try{let key=storageKey();let raw=localStorage.getItem(key);if(raw===null&&window.liforaCurrentUid){raw=localStorage.getItem(STORE);if(raw!==null){localStorage.setItem(key,raw);localStorage.removeItem(STORE)}}const v=JSON.parse(raw||'[]');records=Array.isArray(v)?v:[]}catch(e){records=[]}}
 function persist(){localStorage.setItem(storageKey(),JSON.stringify(records));if(window.liforaCloudSave&&!window.liforaSyncing)window.liforaCloudSave(records)}
-function initLogin(){setupPin=!localStorage.getItem(PINSTORE);pinStage=setupPin?'create':'login';pinValue='';firstPin='';$('loginTitle').textContent=setupPin?'Create Your PIN':'Welcome Back';$('loginDesc').textContent=setupPin?'Choose a 4-digit PIN for this device.':'Enter your 4-digit PIN to unlock your personal space.';$('loginBtn').textContent=setupPin?'Continue':'Unlock LIFORA';$('resetPinBtn').classList.toggle('hidden',setupPin);$('pinStatus').textContent=setupPin?'Your records will stay on this device.':'Enter your PIN using the keypad below.';updatePinDots()}
-function updatePinDots(){$('pinDots').querySelectorAll('span').forEach((dot,i)=>dot.classList.toggle('filled',i<pinValue.length))}
-function pressPin(digit){if(pinValue.length>=4)return;pinValue+=digit;updatePinDots();$('pinStatus').textContent=pinValue.length===4?'Tap Continue to proceed.':'PIN digits entered: '+pinValue.length+' of 4'}
-function backspacePin(){pinValue=pinValue.slice(0,-1);updatePinDots()}
-function clearPin(){pinValue='';updatePinDots();$('pinStatus').textContent='PIN cleared.'}
-function loginAction(){if(!/^\\d{4}$/.test(pinValue)){ $('pinStatus').textContent='Please enter all 4 digits.';return}
- if(pinStage==='create'){firstPin=pinValue;pinValue='';pinStage='confirm';$('loginTitle').textContent='Confirm Your PIN';$('loginDesc').textContent='Enter the same 4-digit PIN once more.';$('loginBtn').textContent='Save PIN';$('pinStatus').textContent='Confirm your new PIN.';updatePinDots();return}
- if(pinStage==='confirm'){if(pinValue!==firstPin){pinValue='';firstPin='';pinStage='create';$('loginTitle').textContent='Create Your PIN';$('loginDesc').textContent='The PINs did not match. Choose a new 4-digit PIN.';$('loginBtn').textContent='Continue';$('pinStatus').textContent='Please try again.';updatePinDots();return}localStorage.setItem(PINSTORE,firstPin);setupPin=false;openApp();return}
- if(pinValue===localStorage.getItem(PINSTORE)){openApp()}else{pinValue='';updatePinDots();$('pinStatus').textContent='Incorrect PIN. Please try again.';toast('Incorrect PIN. Please try again.')}}
-function resetPin(){if(!confirm('Reset the PIN on this device? Only the saved PIN will be removed. Your LIFORA records will remain stored. Continue?'))return;localStorage.removeItem(PINSTORE);$('pinStatus').textContent='PIN reset. Create a new 4-digit PIN.'}
 function openApp(){$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');load();const h=new Date().getHours();$('greeting').textContent=h<12?'Good Morning.':h<17?'Good Afternoon.':'Good Evening.';$('monthLabel').textContent=new Date().toLocaleDateString('en-US',{month:'long',year:'numeric'});render();if(window.liforaCloudSync)window.liforaCloudSync()}
-function logout(){$('appView').classList.add('hidden');$('loginView').classList.remove('hidden');initLogin()}
-function changePin(){const old=prompt('Enter current PIN');if(old!==localStorage.getItem(PINSTORE)){toast('Current PIN is incorrect.');return}const next=prompt('Enter new 4-digit PIN');if(!/^\d{4}$/.test(next||'')){toast('PIN must contain 4 digits.');return}if(prompt('Confirm new PIN')!==next){toast('PIN confirmation did not match.');return}localStorage.setItem(PINSTORE,next);toast('PIN updated successfully.')}
 function showForm(){ $('formPanel').classList.remove('hidden');$('formPanel').scrollIntoView({behavior:'smooth'});$('title').focus()}
 function hideForm(){$('formPanel').classList.add('hidden')}
 function filterType(type){activeType=type;$('filter').value=type;$('listTitle').textContent=type==='All'?'Recent Records':type+' Records';renderRecords();$('recordsList').scrollIntoView({behavior:'smooth'})}
