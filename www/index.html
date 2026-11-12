@@ -50,6 +50,7 @@
 <div id="appView" class="hidden">
  <div class="wrap">
   <header class="top"><div class="brand"><div class="logo">L</div><div><h1>LIFORA</h1><small>YOUR LIFE. ORGANIZED.</small></div></div><div class="tools"><button class="btn ghost" onclick="showForm()">＋ Add New</button><button class="btn secondary" onclick="logout()">Lock</button></div></header>
+  <div id="cloudSyncStatus" class="cloud-status" role="status">Cloud backup: Connecting…</div>
   <section class="hero"><div class="eyebrow">YOUR PERSONAL COMMAND CENTER</div><h2 id="greeting">Good Evening.</h2><p>Keep your documents, finances, reminders and family essentials in one elegant place.</p></section>
   <section class="stats">
    <div class="stat"><div class="name">TOTAL RECORDS</div><div class="value" id="totalStat">0</div></div>
@@ -118,7 +119,7 @@ function showForm(){ $('formPanel').classList.remove('hidden');$('formPanel').sc
 function hideForm(){$('formPanel').classList.add('hidden')}
 function filterType(type){activeType=type;$('filter').value=type;$('listTitle').textContent=type==='All'?'Recent Records':type+' Records';renderRecords();$('recordsList').scrollIntoView({behavior:'smooth'})}
 function goHome(btn){activeType='All';$('filter').value='All';$('search').value='';$('listTitle').textContent='Recent Records';render();document.querySelectorAll('.bottomnav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
-function saveRecord(e){e.preventDefault();const item={id:editingId||('r_'+Date.now()),type:$('type').value,title:$('title').value.trim(),amount:Number($('amount').value)||0,date:$('date').value,notes:$('notes').value.trim(),created:Date.now()};if(!item.title){toast('Please enter a title.');return}if(editingId){records=records.map(r=>r.id===editingId?item:r)}else records.unshift(item);persist();$('recordForm').reset();editingId=null;$('formTitle').textContent='Quick Add Record';render();toast('Record saved successfully.')}
+function saveRecord(e){e.preventDefault();const item={id:editingId||('r_'+Date.now()),type:$('type').value,title:$('title').value.trim(),amount:Number($('amount').value)||0,date:$('date').value,notes:$('notes').value.trim(),created:Date.now(),updatedAt:Date.now()};if(!item.title){toast('Please enter a title.');return}if(editingId){records=records.map(r=>r.id===editingId?item:r)}else records.unshift(item);persist();$('recordForm').reset();editingId=null;$('formTitle').textContent='Quick Add Record';render();toast('Record saved successfully.')}
 function editRecord(id){const r=records.find(x=>x.id===id);if(!r)return;editingId=id;$('type').value=r.type;$('title').value=r.title;$('amount').value=r.amount||'';$('date').value=r.date||'';$('notes').value=r.notes||'';$('formTitle').textContent='Edit Record';showForm()}
 function deleteRecord(id){if(!confirm('Delete this record permanently?'))return;records=records.filter(r=>r.id!==id);persist();render();toast('Record deleted.')}
 function money(v){return '₹'+(Number(v)||0).toLocaleString('en-IN',{maximumFractionDigits:2})}
