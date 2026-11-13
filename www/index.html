@@ -72,7 +72,7 @@
    <div class="stat"><div class="name">MONTHLY INCOME</div><div class="value" id="incomeStat">₹0</div></div>
    <div class="stat"><div class="name">MONTHLY BALANCE</div><div class="value" id="balanceStat">₹0</div></div>
   </section>
-  <div class="section-head"><h3>Explore Your Space</h3><span class="pill">7 modules</span></div>
+  <div class="section-head"><h3>Explore Your Space</h3><span class="pill">8 modules</span></div>
   <div class="modules">
    <button class="module" onclick="filterType('Document')"><span class="ico">📁</span><strong>Documents</strong><small>Personal files & IDs</small></button>
    <button class="module" onclick="filterType('Bill')"><span class="ico">🧾</span><strong>Bills & Payments</strong><small>Track due dates</small></button>
@@ -141,10 +141,11 @@
   <div class="profile-avatar-wrap"><img class="profile-avatar" id="profileAvatar" src="lifora-icon.svg" alt="Profile photo"></div>
   <label for="profilePhoto">Profile Photo</label><input class="field" id="profilePhoto" type="file" accept="image/*">
   <label for="profileName">Your Name</label><input class="field" id="profileName" maxlength="50" placeholder="Enter your name">
+  <label>Date of Birth</label><input class="field" id="profileDob" type="date" autocomplete="bday">
   <label>Email</label><div class="field" id="profileEmail" aria-readonly="true"></div>
-  <div class="section-head"><h3>Reminder Settings</h3></div>
+  <div class="section-head"><h3>⚙️ App Settings · Reminder Ringtone</h3></div>
   <p style="color:var(--muted);font-size:13px">Allow notifications to receive reminder alerts while LIFORA is open or running in a supported browser.</p>
-  <div class="tools"><button class="btn" type="button" onclick="enableNotifications()">Enable Notifications</button><select class="field" id="reminderTone" style="width:auto;flex:1"><option value="chime">Golden Chime</option><option value="soft">Soft Bell</option><option value="pulse">Gentle Pulse</option></select></div>
+  <div class="tools"><button class="btn" type="button" onclick="enableNotifications()">Enable Notifications</button><select class="field" id="reminderTone" style="width:auto;flex:1"><option value="chime">Golden Chime</option><option value="soft">Soft Bell</option><option value="pulse">Gentle Pulse</option><option value="piano">Piano Notes</option><option value="digital">Digital Alert</option><option value="long">Long Melody</option></select></div>
   <div class="tools"><button class="btn" type="button" onclick="saveProfile()">Save Profile</button><button class="btn secondary" type="button" onclick="testReminderTone()">Test Ringtone</button></div>
   <p id="profileStatus" style="color:var(--muted);font-size:12px" role="status"></p>
  </section>
