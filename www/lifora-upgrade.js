@@ -141,7 +141,7 @@
         $('liforaDocList').innerHTML = items.map(function (doc) {
           return '<div class="upgrade-doc"><div style="min-width:0"><b>' + esc(doc.title) + '</b><small>' + esc(doc.category) + ' · ' + esc(new Date(doc.createdAt).toLocaleDateString()) + ' · ' + esc(doc.fileName) + '</small></div><div class="tools"><button class="btn ghost" type="button" data-open-doc="' + esc(doc.id) + '" style="padding:6px 9px;font-size:11px">Open</button><button class="btn danger" type="button" data-delete-doc="' + esc(doc.id) + '" style="padding:6px 9px;font-size:11px">Delete</button></div></div>';
         }).join('');
-        Array.prototype.forEach.call($('[id="liforaDocList"]').querySelectorAll('[data-open-doc]'), function (button) {
+        Array.prototype.forEach.call($('liforaDocList').querySelectorAll('[data-open-doc]'), function (button) {
           button.addEventListener('click', function () { openDocument(button.getAttribute('data-open-doc')); });
         });
         Array.prototype.forEach.call($('[id="liforaDocList"]').querySelectorAll('[data-delete-doc]'), function (button) {
@@ -264,13 +264,16 @@
         var title = $('title') && $('title').value.trim();
         var date = $('date') && $('date').value;
         var time = $('reminderTime') && $('reminderTime').value;
-        var id = window.__liforaEditingId || ('r_' + Date.now());
-        var before = records().length;
+        var editingId = typeof window.liforaGetEditingId === 'function' ? window.liforaGetEditingId() : null;
+        var startedAt = Date.now();
         var result = originalSave.apply(this, arguments);
-        var after = records();
-        if (after.length >= before && title && type) {
+        var saved = records().filter(function (r) {
+          return r.type === type && r.title === title && Number(r.updatedAt || r.created || 0) >= startedAt;
+        }).sort(function (a, b) { return Number(b.updatedAt || b.created || 0) - Number(a.updatedAt || a.created || 0); })[0];
+        if (saved && title && type) {
           if (type === 'Reminder') {
-            cancelReminder(id).then(function () { scheduleReminder(type, title, date, time, id); });
+            var recordId = saved.id || editingId;
+            cancelReminder(recordId).then(function () { scheduleReminder(type, title, date, time, recordId); });
           }
           refreshBudget();
         }
@@ -281,7 +284,7 @@
       var originalDelete = window.deleteRecord;
       window.deleteRecord = function (id) {
         var result = originalDelete.apply(this, arguments);
-        cancelReminder(id);
+        if (!records().some(function (r) { return r.id === id; })) cancelReminder(id);
         refreshBudget();
         return result;
       };
