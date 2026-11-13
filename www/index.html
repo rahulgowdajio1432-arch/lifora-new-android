@@ -50,6 +50,8 @@
 .greeting-name{display:block;color:#f2d99b;font-size:.72em;margin-top:4px}
 @media(max-width:520px){.profile-open span{display:none}.profile-open{padding:7px}.top .tools{gap:6px}}
 
+
+.support-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.faq-item{border-bottom:1px solid var(--line);padding:12px 0}.faq-item summary{cursor:pointer;color:var(--gold2);font-weight:650}.faq-item p{color:var(--muted);font-size:13px}.support-history-item{padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.support-history-item small{display:block;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -70,7 +72,7 @@
    <div class="stat"><div class="name">MONTHLY INCOME</div><div class="value" id="incomeStat">₹0</div></div>
    <div class="stat"><div class="name">MONTHLY BALANCE</div><div class="value" id="balanceStat">₹0</div></div>
   </section>
-  <div class="section-head"><h3>Explore Your Space</h3><span class="pill">6 modules</span></div>
+  <div class="section-head"><h3>Explore Your Space</h3><span class="pill">7 modules</span></div>
   <div class="modules">
    <button class="module" onclick="filterType('Document')"><span class="ico">📁</span><strong>Documents</strong><small>Personal files & IDs</small></button>
    <button class="module" onclick="filterType('Bill')"><span class="ico">🧾</span><strong>Bills & Payments</strong><small>Track due dates</small></button>
@@ -85,6 +87,7 @@
    <div class="month"><span>Expenses</span><b id="overviewExpense">₹0</b></div><div class="barline"><span id="expenseBar" style="width:0%"></span></div>
    <div class="month"><span>Net balance</span><b id="overviewBalance" style="color:var(--gold2)">₹0</b></div>
   </section>
+  <button class="module" type="button" onclick="openSupport()"><span class="ico">🛟</span><strong>Help & Support</strong><small>Customer support and FAQs</small></button>
   <section class="panel" id="formPanel">
    <div class="section-head" style="margin-top:0"><h3 id="formTitle">Quick Add Record</h3><button class="btn secondary" onclick="hideForm()">Close</button></div>
    <form id="recordForm" onsubmit="saveRecord(event)"><div class="formgrid">
@@ -103,6 +106,31 @@
    <div id="recordsList"></div>
   </section>
   <section class="panel"><div class="section-head" style="margin-top:0"><h3>Data & Cloud Backup</h3><span class="pill">Protected</span></div><p style="color:var(--muted);font-size:13px">Your records are backed up to your signed-in LIFORA account. Sync before changing devices. You can also export a separate offline backup.</p><div class="tools"><button class="btn" onclick="window.liforaCloudSync && window.liforaCloudSync()">↻ Sync Now</button><button class="btn secondary" onclick="exportData()">Export Backup</button><label class="btn secondary" style="margin:0;cursor:pointer">Restore Backup<input type="file" accept="application/json" style="display:none" onchange="importData(event)"></label></div></section>
+
+<section class="panel" id="supportPanel">
+<div class="section-head" style="margin-top:0"><h3>🛟 Customer Support</h3><span class="pill">LIFORA Help Center</span></div>
+<p style="color:var(--muted);font-size:13px">Get help with LIFORA through WhatsApp. Email support is not included.</p>
+<div class="tools">
+<button class="btn" type="button" onclick="openSupportWhatsApp('Hello LIFORA Support, I need help with the app.')">💬 WhatsApp Support</button>
+<button class="btn secondary" type="button" onclick="setSupportType('Complaint')">📝 Submit a Complaint</button>
+<button class="btn secondary" type="button" onclick="setSupportType('Technical Issue')">🛠️ Report Technical Issue</button>
+</div>
+<h3>Send a Support Request</h3>
+<form onsubmit="sendSupportRequest(event)">
+<label for="supportType">Request Type</label><select class="field" id="supportType"><option>General Help</option><option>Complaint</option><option>Technical Issue</option><option>Feature Request</option></select>
+<label for="supportName">Your Name (optional)</label><input class="field" id="supportName" maxlength="50" placeholder="Your name">
+<label for="supportDetails">Describe your issue</label><textarea class="field" id="supportDetails" rows="4" maxlength="1200" required placeholder="How can we help?"></textarea>
+<button class="btn" type="submit">Send via WhatsApp</button>
+</form>
+<h3>FAQs & App Guide</h3>
+<details class="faq-item"><summary>How do I add a record?</summary><p>Tap Add New, choose a record type, enter details and tap Save Record.</p></details>
+<details class="faq-item"><summary>How do I set a reminder?</summary><p>Choose Reminder, set a date and time, then save. Enable notifications in Profile. Reminder alerts currently work while LIFORA is open.</p></details>
+<details class="faq-item"><summary>How do I back up my records?</summary><p>Use Sync Now for cloud sync or Export Backup to save a separate backup file.</p></details>
+<details class="faq-item"><summary>How do I update my profile?</summary><p>Tap your profile button, update your name or photo and tap Save Profile.</p></details>
+<details class="faq-item"><summary>How do I report a problem?</summary><p>Complete the support form and send the prepared message in WhatsApp.</p></details>
+<h3>Support Request History <span class="pill">This device</span></h3><div id="supportHistory" class="empty">No support requests sent from this device yet.</div>
+<p style="color:var(--muted);font-size:11px">History is saved on this device only. Requests are sent through WhatsApp, not stored in an online ticket system.</p>
+</section>
   <footer style="text-align:center;color:#66656d;font-size:11px;padding:22px">LIFORA · YOUR LIFE. ORGANIZED. · BY VIDYA RAHUL TECH SOLUTIONS</footer>
  </div>
  <nav class="bottomnav"><button class="active" onclick="goHome(this)">⌂ Home</button><button onclick="showForm();document.getElementById('formPanel').scrollIntoView({behavior:'smooth'});">＋ Add</button><button onclick="filterType('Reminder')">◷ Reminders</button><button onclick="document.getElementById('search').focus();document.getElementById('search').scrollIntoView({behavior:'smooth'});">⌕ Search</button></nav>
@@ -156,6 +184,13 @@ function renderRecords(){let q=$('search').value.toLowerCase().trim(),f=$('filte
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function exportData(){const data={app:'LIFORA',version:1,exported:new Date().toISOString(),records};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lifora-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);toast('Backup exported.')}
 function importData(e){const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);const arr=Array.isArray(data)?data:data.records;if(!Array.isArray(arr))throw Error();if(!confirm('Restore backup? This will replace current records.'))return;records=arr;persist();render();toast('Backup restored.')}catch(err){toast('Invalid backup file.')}e.target.value=''};reader.readAsText(file)}
+
+function openSupport(){document.getElementById("supportPanel").scrollIntoView({behavior:"smooth"});renderSupportHistory()}
+function setSupportType(type){document.getElementById("supportType").value=type;document.getElementById("supportDetails").focus();document.getElementById("supportPanel").scrollIntoView({behavior:"smooth"})}
+function openSupportWhatsApp(message){window.open("https://wa.me/918970240304?text="+encodeURIComponent(message),"_blank","noopener,noreferrer")}
+function renderSupportHistory(){const key="lifora_support_history_"+(window.liforaCurrentUid||"guest");let a=[];try{a=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}const box=document.getElementById("supportHistory");if(!box)return;if(!a.length){box.className="empty";box.textContent="No support requests sent from this device yet.";return}box.className="";box.innerHTML=a.slice(0,10).map(x=>'<div class="support-history-item"><b>'+esc(x.type)+'</b> · '+esc(x.date)+'<small>'+esc(x.details)+'</small></div>').join("")}
+function sendSupportRequest(e){e.preventDefault();const type=document.getElementById("supportType").value,details=document.getElementById("supportDetails").value.trim(),name=document.getElementById("supportName").value.trim();if(!details){toast("Please describe your issue.");return}const user=window.firebase?.auth?.().currentUser;const account=(user&&user.email)||"Not available";const message="LIFORA Support Request\nType: "+type+"\nName: "+(name||"Not provided")+"\nAccount: "+account+"\nDetails: "+details;const key="lifora_support_history_"+(window.liforaCurrentUid||"guest");let a=[];try{a=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}a.unshift({type:type,details:details,date:new Date().toLocaleString()});localStorage.setItem(key,JSON.stringify(a.slice(0,30)));renderSupportHistory();openSupportWhatsApp(message);toast("WhatsApp opened. Tap Send to submit your request.");document.getElementById("supportDetails").value=""}
+
 function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2400)}
 $('date').value=new Date().toISOString().slice(0,10);toggleReminderTime();
 </script>
