@@ -4,10 +4,13 @@
   "private": true,
   "description": "LIFORA - Your Life. Organized. By Vidya Rahul Tech Solutions",
   "scripts": {
-    "build": "echo LIFORA build ready"
+    "build": "npx cap sync android",
+    "android:debug": "cd android && ./gradlew assembleDebug"
   },
   "dependencies": {
-    "@capacitor/core": "6.2.0"
+    "@capacitor/core": "6.2.0",
+    "@capacitor/android": "6.2.0",
+    "@capacitor/local-notifications": "6.0.2"
   },
   "devDependencies": {
     "@capacitor/cli": "6.2.0"
