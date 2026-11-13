@@ -52,7 +52,7 @@
     $("emailLoginBtn").textContent = mode === "register" ? "Create Account" : "Sign In";
     $("createAccountBtn").textContent = mode === "register" ? "Back to Sign In" : "Create New Account";
     $("forgotPasswordBtn").classList.toggle("hidden", mode === "register");
-    $("liforaPassword").autocomplete = mode === "register" ? "new-password" : "current-password";
+    $("liforaPassword").autocomplete = mode === "register" ? "new-password" : "current-password";\n    $("registerNameWrap").classList.toggle("hidden", mode !== "register");\n    $("registerName").required = mode === "register";
     status("");
   }
 
@@ -118,13 +118,13 @@
       $("emailLoginForm").addEventListener("submit", async event => {
         event.preventDefault();
         const email = $("liforaEmail").value.trim();
-        const password = $("liforaPassword").value;
+        const password = $("liforaPassword").value;\n        const displayName = $("registerName").value.trim();
         const button = $("emailLoginBtn");
         button.disabled = true;
         status(mode === "register" ? "Creating your account…" : "Signing in…");
         try {
           if (mode === "register") {
-            await auth.createUserWithEmailAndPassword(email, password);
+            const credential = await auth.createUserWithEmailAndPassword(email, password);\n            if (displayName) await credential.user.updateProfile({ displayName });
           } else {
             await auth.signInWithEmailAndPassword(email, password);
           }
@@ -173,7 +173,7 @@
         } else {
           $("appView").classList.add("hidden");
           $("loginView").classList.remove("hidden");
-          $("liforaPassword").value = "";
+          $("liforaPassword").value = "";\n          $("registerName").value = "";
           setMode("login");
         }
       });
