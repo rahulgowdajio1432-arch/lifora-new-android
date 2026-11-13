@@ -53,8 +53,8 @@ jobs:
           public class MainActivity extends BridgeActivity {
               @Override
               public void onCreate(Bundle savedInstanceState) {
-                  super.onCreate(savedInstanceState);
                   registerPlugin(DeviceRingtonePlugin.class);
+                  super.onCreate(savedInstanceState);
               }
           }
           EOF
