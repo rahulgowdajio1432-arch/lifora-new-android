@@ -52,7 +52,9 @@
     $("emailLoginBtn").textContent = mode === "register" ? "Create Account" : "Sign In";
     $("createAccountBtn").textContent = mode === "register" ? "Back to Sign In" : "Create New Account";
     $("forgotPasswordBtn").classList.toggle("hidden", mode === "register");
-    $("liforaPassword").autocomplete = mode === "register" ? "new-password" : "current-password";\n    $("registerNameWrap").classList.toggle("hidden", mode !== "register");\n    $("registerName").required = mode === "register";
+    $("liforaPassword").autocomplete = mode === "register" ? "new-password" : "current-password";
+    $("registerNameWrap").classList.toggle("hidden", mode !== "register");
+    $("registerName").required = mode === "register";
     status("");
   }
 
@@ -118,13 +120,15 @@
       $("emailLoginForm").addEventListener("submit", async event => {
         event.preventDefault();
         const email = $("liforaEmail").value.trim();
-        const password = $("liforaPassword").value;\n        const displayName = $("registerName").value.trim();
+        const password = $("liforaPassword").value;
+        const displayName = $("registerName").value.trim();
         const button = $("emailLoginBtn");
         button.disabled = true;
         status(mode === "register" ? "Creating your account…" : "Signing in…");
         try {
           if (mode === "register") {
-            const credential = await auth.createUserWithEmailAndPassword(email, password);\n            if (displayName) await credential.user.updateProfile({ displayName });
+            const credential = await auth.createUserWithEmailAndPassword(email, password);
+            if (displayName) await credential.user.updateProfile({ displayName });
           } else {
             await auth.signInWithEmailAndPassword(email, password);
           }
@@ -173,7 +177,8 @@
         } else {
           $("appView").classList.add("hidden");
           $("loginView").classList.remove("hidden");
-          $("liforaPassword").value = "";\n          $("registerName").value = "";
+          $("liforaPassword").value = "";
+          $("registerName").value = "";
           setMode("login");
         }
       });
