@@ -39,6 +39,17 @@
 .hero{box-shadow:inset 0 1px #fff1c20a,0 12px 28px #0003}
 @media(max-width:420px){.login-shell{padding:23px 17px 18px;border-radius:25px}.login-emblem{width:55px;height:55px}.login-wordmark{font-size:33px}.pin-keypad{gap:9px 10px}.pin-keypad button{width:58px;height:53px;border-radius:16px}}
 
+
+/* LIFORA premium profile and reminders */
+.profile-open{display:flex;align-items:center;gap:8px;border:1px solid #6f5934;background:#17140f;color:#f2d99b;border-radius:14px;padding:7px 11px}
+.profile-open img,.profile-avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1px solid #b58e4c;background:#272017;display:grid;place-items:center}
+.profile-modal{position:fixed;inset:0;background:#000b;z-index:30;display:grid;place-items:center;padding:18px;backdrop-filter:blur(8px)}
+.profile-card{width:min(460px,100%);max-height:90vh;overflow:auto;border:1px solid #80683d;border-radius:24px;background:linear-gradient(145deg,#211d16,#101013);padding:22px;box-shadow:0 24px 80px #000b}
+.profile-card h3{margin:0 0 15px;color:#f2d99b}.profile-avatar-wrap{display:flex;justify-content:center;margin:8px 0 15px}.profile-avatar{width:82px;height:82px;font-size:30px}.profile-card .field{margin-bottom:12px}.profile-card .tools{margin-top:10px}
+.reminder-time-wrap{display:none}.reminder-time-wrap.show{display:block}
+.greeting-name{display:block;color:#f2d99b;font-size:.72em;margin-top:4px}
+@media(max-width:520px){.profile-open span{display:none}.profile-open{padding:7px}.top .tools{gap:6px}}
+
 </style>
 </head>
 <body>
@@ -50,9 +61,9 @@
 <div class="login-footer"><span>PLAN</span><i>•</i><span>TRACK</span><i>•</i><span>ACHIEVE</span><small>POWERED BY VIDYA RAHUL TECH SOLUTIONS</small></div></main></div>
 <div id="appView" class="hidden">
  <div class="wrap">
-  <header class="top"><div class="brand"><div class="logo"><img src="lifora-icon.svg" alt="LIFORA"></div><div><h1>LIFORA</h1><small>YOUR LIFE. ORGANIZED.</small></div></div><div class="tools"><button class="btn ghost" onclick="showForm()">＋ Add New</button><button class="btn secondary" onclick="logout()">Lock</button></div></header>
+  <header class="top"><div class="brand"><div class="logo"><img src="lifora-icon.svg" alt="LIFORA"></div><div><h1>LIFORA</h1><small>YOUR LIFE. ORGANIZED.</small></div></div><div class="tools"><button class="profile-open" type="button" onclick="openProfile()" aria-label="Open profile"><img id="headerAvatar" src="lifora-icon.svg" alt=""><span id="headerProfileName">Profile</span></button><button class="btn ghost" onclick="showForm()">＋ Add New</button><button class="btn secondary" onclick="logout()">Lock</button></div></header>
   <div id="accountEmail" class="account-email"></div><div id="cloudSyncStatus" class="cloud-status" role="status">Cloud backup: Connecting…</div>
-  <section class="hero"><div class="eyebrow">YOUR PERSONAL COMMAND CENTER</div><h2 id="greeting">Good Evening.</h2><p>Keep your documents, finances, reminders and family essentials in one elegant place.</p></section>
+  <section class="hero"><div class="eyebrow">YOUR PERSONAL COMMAND CENTER</div><h2 id="greeting">Good Evening.<span class="greeting-name" id="greetingName">Welcome to LIFORA</span></h2><p>Explore your space. Organize your day, keep your important things close, and make every moment count.</p></section>
   <section class="stats">
    <div class="stat"><div class="name">TOTAL RECORDS</div><div class="value" id="totalStat">0</div></div>
    <div class="stat"><div class="name">MONTHLY EXPENSES</div><div class="value" id="expenseStat">₹0</div></div>
@@ -81,6 +92,7 @@
     <div><label>Title</label><input class="field" id="title" required maxlength="100" placeholder="e.g. Electricity bill"></div>
     <div><label>Amount (₹) — optional</label><input class="field" id="amount" type="number" min="0" step="0.01" placeholder="0"></div>
     <div><label>Date / Due Date</label><input class="field" id="date" type="date"></div>
+    <div class="reminder-time-wrap" id="reminderTimeWrap"><label>Reminder Time</label><input class="field" id="reminderTime" type="time"></div>
     <div class="full"><label>Details / Notes</label><textarea class="field" id="notes" rows="3" maxlength="1000" placeholder="Add important details..."></textarea></div>
     <div class="full tools"><button class="btn" type="submit">Save Record</button><button class="btn secondary" type="reset">Clear</button></div>
    </div></form>
@@ -95,6 +107,20 @@
  </div>
  <nav class="bottomnav"><button class="active" onclick="goHome(this)">⌂ Home</button><button onclick="showForm();document.getElementById('formPanel').scrollIntoView({behavior:'smooth'});">＋ Add</button><button onclick="filterType('Reminder')">◷ Reminders</button><button onclick="document.getElementById('search').focus();document.getElementById('search').scrollIntoView({behavior:'smooth'});">⌕ Search</button></nav>
 </div>
+<div id="profileModal" class="profile-modal hidden" role="dialog" aria-modal="true" aria-labelledby="profileHeading">
+ <section class="profile-card">
+  <div class="section-head" style="margin-top:0"><h3 id="profileHeading">Your Profile</h3><button class="btn secondary" type="button" onclick="closeProfile()">Close</button></div>
+  <div class="profile-avatar-wrap"><img class="profile-avatar" id="profileAvatar" src="lifora-icon.svg" alt="Profile photo"></div>
+  <label for="profilePhoto">Profile Photo</label><input class="field" id="profilePhoto" type="file" accept="image/*">
+  <label for="profileName">Your Name</label><input class="field" id="profileName" maxlength="50" placeholder="Enter your name">
+  <label>Email</label><div class="field" id="profileEmail" aria-readonly="true"></div>
+  <div class="section-head"><h3>Reminder Settings</h3></div>
+  <p style="color:var(--muted);font-size:13px">Allow notifications to receive reminder alerts while LIFORA is open or running in a supported browser.</p>
+  <div class="tools"><button class="btn" type="button" onclick="enableNotifications()">Enable Notifications</button><select class="field" id="reminderTone" style="width:auto;flex:1"><option value="chime">Golden Chime</option><option value="soft">Soft Bell</option><option value="pulse">Gentle Pulse</option></select></div>
+  <div class="tools"><button class="btn" type="button" onclick="saveProfile()">Save Profile</button><button class="btn secondary" type="button" onclick="testReminderTone()">Test Ringtone</button></div>
+  <p id="profileStatus" style="color:var(--muted);font-size:12px" role="status"></p>
+ </section>
+</div>
 <div id="toast" class="toast hidden"></div>
 <script>
 const STORE='lifora_records';
@@ -103,12 +129,25 @@ const $=id=>document.getElementById(id);
 function storageKey(){return window.liforaCurrentUid?'lifora_records_'+window.liforaCurrentUid:STORE}
 function load(){try{let key=storageKey();let raw=localStorage.getItem(key);if(raw===null&&window.liforaCurrentUid){raw=localStorage.getItem(STORE);if(raw!==null){localStorage.setItem(key,raw);localStorage.removeItem(STORE)}}const v=JSON.parse(raw||'[]');records=Array.isArray(v)?v:[]}catch(e){records=[]}}
 function persist(){localStorage.setItem(storageKey(),JSON.stringify(records));if(window.liforaCloudSave&&!window.liforaSyncing)window.liforaCloudSave(records)}
-function openApp(){$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');load();const h=new Date().getHours();$('greeting').textContent=h<12?'Good Morning.':h<17?'Good Afternoon.':'Good Evening.';$('monthLabel').textContent=new Date().toLocaleDateString('en-US',{month:'long',year:'numeric'});render();if(window.liforaCloudSync)window.liforaCloudSync()}
+function openApp(){$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');load();updateWelcome();loadProfile();$('monthLabel').textContent=new Date().toLocaleDateString('en-US',{month:'long',year:'numeric'});render();if(window.liforaCloudSync)window.liforaCloudSync();startReminderChecks()}
+function updateWelcome(){const h=new Date().getHours(),g=h<12?'Good Morning.':h<17?'Good Afternoon.':'Good Evening.';$('greeting').childNodes[0].textContent=g;const u=window.firebase?.auth?.().currentUser;const n=(u&&u.displayName)||((u&&u.email)||'').split('@')[0]||'Welcome';$('greetingName').textContent=n;$('headerProfileName').textContent=n;$('accountEmail').textContent=(u&&u.email)||''}
+function profileKey(){return 'lifora_profile_'+(window.liforaCurrentUid||'guest')}
+function loadProfile(){let p={};try{p=JSON.parse(localStorage.getItem(profileKey())||'{}')}catch(e){}const u=window.firebase?.auth?.().currentUser;const name=p.name||(u&&u.displayName)||((u&&u.email)||'').split('@')[0]||'';$('profileName').value=name;$('profileEmail').textContent=(u&&u.email)||'';const photo=p.photo||'';$('profileAvatar').src=photo||'lifora-icon.svg';$('headerAvatar').src=photo||'lifora-icon.svg';$('reminderTone').value=p.tone||'chime';updateWelcome()}
+function openProfile(){loadProfile();$('profileModal').classList.remove('hidden')}
+function closeProfile(){$('profileModal').classList.add('hidden')}
+$('profilePhoto').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){toast('Please choose an image.');return}if(f.size>2*1024*1024){toast('Choose a photo smaller than 2 MB.');return}const reader=new FileReader();reader.onload=()=>{$('profileAvatar').src=reader.result};reader.readAsDataURL(f)});
+async function saveProfile(){const name=$('profileName').value.trim();if(!name){$('profileStatus').textContent='Please enter your name.';return}const u=window.firebase?.auth?.().currentUser;if(!u){$('profileStatus').textContent='Please sign in again.';return}try{await u.updateProfile({displayName:name});let p={};try{p=JSON.parse(localStorage.getItem(profileKey())||'{}')}catch(e){}p.name=name;if($('profileAvatar').src.startsWith('data:image/'))p.photo=$('profileAvatar').src;p.tone=$('reminderTone').value;localStorage.setItem(profileKey(),JSON.stringify(p));$('headerAvatar').src=p.photo||'lifora-icon.svg';$('headerProfileName').textContent=name;$('greetingName').textContent=name;$('profileStatus').textContent='Profile saved successfully.';toast('Profile updated.')}catch(e){$('profileStatus').textContent='Could not save profile. Please try again.'}}
+async function enableNotifications(){if(!('Notification'in window)){$('profileStatus').textContent='Notifications are not supported in this browser.';return}try{const p=await Notification.requestPermission();$('profileStatus').textContent=p==='granted'?'Notifications enabled.':'Notification permission was not granted.'}catch(e){$('profileStatus').textContent='Could not request notification permission.'}}
+function playReminderTone(){const ctx=new(window.AudioContext||window.webkitAudioContext)();const tone=$('reminderTone')?.value||'chime';const seq=tone==='soft'?[660,880]:tone==='pulse'?[440,440,660]:[784,988,1175];seq.forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,ctx.currentTime+i*.22);g.gain.exponentialRampToValueAtTime(.12,ctx.currentTime+i*.22+.03);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+i*.22+.18);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+i*.22);o.stop(ctx.currentTime+i*.22+.2)});setTimeout(()=>ctx.close(),1600)}
+function testReminderTone(){try{playReminderTone();$('profileStatus').textContent='Playing selected ringtone.'}catch(e){$('profileStatus').textContent='Tap again to allow audio playback.'}}
+function startReminderChecks(){if(window.liforaReminderTimer)return;window.liforaReminderTimer=setInterval(()=>{const now=new Date(),today=now.toISOString().slice(0,10),time=now.toTimeString().slice(0,5);records.filter(r=>r.type==='Reminder'&&r.date===today&&r.time===time&&!r.notifiedAt).forEach(r=>{r.notifiedAt=Date.now();persist();try{playReminderTone()}catch(e){}if('Notification'in window&&Notification.permission==='granted')new Notification('LIFORA Reminder',{body:r.title||'You have a reminder'});else toast('Reminder: '+r.title)})},30000)}
+function toggleReminderTime(){const show=$('type').value==='Reminder';$('reminderTimeWrap').classList.toggle('show',show);$('reminderTime').required=show}
+$('type').addEventListener('change',toggleReminderTime);
 function showForm(){ $('formPanel').classList.remove('hidden');$('formPanel').scrollIntoView({behavior:'smooth'});$('title').focus()}
 function hideForm(){$('formPanel').classList.add('hidden')}
 function filterType(type){activeType=type;$('filter').value=type;$('listTitle').textContent=type==='All'?'Recent Records':type+' Records';renderRecords();$('recordsList').scrollIntoView({behavior:'smooth'})}
 function goHome(btn){activeType='All';$('filter').value='All';$('search').value='';$('listTitle').textContent='Recent Records';render();document.querySelectorAll('.bottomnav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
-function saveRecord(e){e.preventDefault();const item={id:editingId||('r_'+Date.now()),type:$('type').value,title:$('title').value.trim(),amount:Number($('amount').value)||0,date:$('date').value,notes:$('notes').value.trim(),created:Date.now(),updatedAt:Date.now()};if(!item.title){toast('Please enter a title.');return}if(editingId){records=records.map(r=>r.id===editingId?item:r)}else records.unshift(item);persist();$('recordForm').reset();editingId=null;$('formTitle').textContent='Quick Add Record';render();toast('Record saved successfully.')}
+function saveRecord(e){e.preventDefault();const item={id:editingId||('r_'+Date.now()),type:$('type').value,title:$('title').value.trim(),amount:Number($('amount').value)||0,date:$('date').value,time:$('type').value==='Reminder'?$('reminderTime').value:'',notes:$('notes').value.trim(),created:Date.now(),updatedAt:Date.now()};if(!item.title){toast('Please enter a title.');return}if(editingId){records=records.map(r=>r.id===editingId?item:r)}else records.unshift(item);persist();$('recordForm').reset();editingId=null;$('formTitle').textContent='Quick Add Record';render();toast('Record saved successfully.')}
 function editRecord(id){const r=records.find(x=>x.id===id);if(!r)return;editingId=id;$('type').value=r.type;$('title').value=r.title;$('amount').value=r.amount||'';$('date').value=r.date||'';$('notes').value=r.notes||'';$('formTitle').textContent='Edit Record';showForm()}
 function deleteRecord(id){if(!confirm('Delete this record permanently?'))return;records=records.filter(r=>r.id!==id);persist();render();toast('Record deleted.')}
 function money(v){return '₹'+(Number(v)||0).toLocaleString('en-IN',{maximumFractionDigits:2})}
@@ -118,7 +157,7 @@ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function exportData(){const data={app:'LIFORA',version:1,exported:new Date().toISOString(),records};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lifora-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);toast('Backup exported.')}
 function importData(e){const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);const arr=Array.isArray(data)?data:data.records;if(!Array.isArray(arr))throw Error();if(!confirm('Restore backup? This will replace current records.'))return;records=arr;persist();render();toast('Backup restored.')}catch(err){toast('Invalid backup file.')}e.target.value=''};reader.readAsText(file)}
 function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2400)}
-$('date').value=new Date().toISOString().slice(0,10);
+$('date').value=new Date().toISOString().slice(0,10);toggleReminderTime();
 </script>
 <script src="firebase-auth.js"></script>
 </body>
