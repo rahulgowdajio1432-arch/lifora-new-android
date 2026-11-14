@@ -115,6 +115,13 @@
           window.liforaSyncing = false;
         }
       };
+      window.liforaAcceptTerms = async function(uid, version) {
+        await db.collection("liforaUserProfiles").doc(uid).set({
+          termsAccepted: true,
+          termsVersion: version,
+          termsAcceptedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+      };
       await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
 
       $("emailLoginForm").addEventListener("submit", async event => {
@@ -127,12 +134,22 @@
         status(mode === "register" ? "Creating your account…" : "Signing in…");
         try {
           if (mode === "register") {
+            // Mark this account as a first-time registration before Firebase emits auth state.
+            localStorage.setItem("lifora_pending_terms_registration", "1");
             const credential = await auth.createUserWithEmailAndPassword(email, password);
+            localStorage.setItem("lifora_pending_terms_" + credential.user.uid, "1");
+            await db.collection("liforaUserProfiles").doc(credential.user.uid).set({
+              termsAccepted: false,
+              termsVersion: "1.0",
+              createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            }, { merge: true });
+            localStorage.removeItem("lifora_pending_terms_registration");
             if (displayName) await credential.user.updateProfile({ displayName });
           } else {
             await auth.signInWithEmailAndPassword(email, password);
           }
         } catch (error) {
+          localStorage.removeItem("lifora_pending_terms_registration");
           status(friendlyError(error), true);
         } finally {
           button.disabled = false;
@@ -166,15 +183,33 @@
         }
       };
 
-      auth.onAuthStateChanged(user => {
+      auth.onAuthStateChanged(async user => {
         window.liforaCurrentUid = user ? user.uid : null;
         if (user) {
-          $("loginView").classList.add("hidden");
-          $("appView").classList.remove("hidden");
-          const account = document.getElementById("accountEmail");
-          if (account) account.textContent = user.email || "";
-          if (typeof openApp === "function") openApp();
+          const pending = localStorage.getItem("lifora_pending_terms_" + user.uid) === "1";
+          if (pending) {
+            showTermsGate();
+          } else {
+            try {
+              const termsDoc = await db.collection("liforaUserProfiles").doc(user.uid).get();
+              if (termsDoc.exists && termsDoc.data().termsAccepted !== true) {
+                showTermsGate();
+                return;
+              }
+            } catch (error) {
+              console.error("Could not verify LIFORA terms status", error);
+              status("Could not verify Terms & Conditions. Please check your connection.", true);
+              return;
+            }
+            $("termsView").classList.add("hidden");
+            $("loginView").classList.add("hidden");
+            $("appView").classList.remove("hidden");
+            const account = document.getElementById("accountEmail");
+            if (account) account.textContent = user.email || "";
+            if (typeof openApp === "function") openApp();
+          }
         } else {
+          $("termsView").classList.add("hidden");
           $("appView").classList.add("hidden");
           $("loginView").classList.remove("hidden");
           $("liforaPassword").value = "";
