@@ -123,6 +123,22 @@
         }, { merge: true });
       };
       await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+      // Show the welcome page on every fresh app launch.
+      window.liforaWelcomePassed = false;
+      window.continueFromLiforaWelcome = function () {
+        window.liforaWelcomePassed = true;
+        const welcome = $("welcomeView");
+        if (welcome) welcome.classList.add("hidden");
+        if (auth && auth.currentUser) {
+          $("termsView").classList.add("hidden");
+          $("loginView").classList.add("hidden");
+          $("appView").classList.remove("hidden");
+          if (typeof window.openApp === "function") window.openApp();
+        } else {
+          $("appView").classList.add("hidden");
+          $("loginView").classList.remove("hidden");
+        }
+      };
 
       $("emailLoginForm").addEventListener("submit", async event => {
         event.preventDefault();
@@ -201,6 +217,14 @@
               status("Could not verify Terms & Conditions. Please check your connection.", true);
               return;
             }
+            if (!window.liforaWelcomePassed) {
+              $("termsView").classList.add("hidden");
+              $("loginView").classList.add("hidden");
+              $("appView").classList.add("hidden");
+              $("welcomeView").classList.remove("hidden");
+              return;
+            }
+            $("welcomeView").classList.add("hidden");
             $("termsView").classList.add("hidden");
             $("loginView").classList.add("hidden");
             $("appView").classList.remove("hidden");
@@ -211,7 +235,13 @@
         } else {
           $("termsView").classList.add("hidden");
           $("appView").classList.add("hidden");
-          $("loginView").classList.remove("hidden");
+          if (!window.liforaWelcomePassed) {
+            $("loginView").classList.add("hidden");
+            $("welcomeView").classList.remove("hidden");
+          } else {
+            $("welcomeView").classList.add("hidden");
+            $("loginView").classList.remove("hidden");
+          }
           $("liforaPassword").value = "";
           $("registerName").value = "";
           setMode("login");
