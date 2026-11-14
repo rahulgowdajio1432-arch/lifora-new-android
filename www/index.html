@@ -287,7 +287,7 @@ function persist(){localStorage.setItem(storageKey(),JSON.stringify(records));if
 function openApp(){$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');load();updateWelcome();loadProfile();$('monthLabel').textContent=new Date().toLocaleDateString('en-US',{month:'long',year:'numeric'});render();if(window.liforaCloudSync)window.liforaCloudSync();startReminderChecks();setTimeout(()=>checkLiforaUpdates(false),1800)}
 
 const LIFORA_APP_VERSION='1.0.0';
-const LIFORA_UPDATE_MANIFEST='https://www.vrtechsolutions24.in/lifora-update.json';
+const LIFORA_UPDATE_MANIFEST='https://raw.githubusercontent.com/rahulgowdajio1432-arch/lifora-new-android/main/lifora-update.json';
 let liforaLatestUpdate=null;
 function compareLiforaVersions(a,b){const x=String(a||'0').split('.').map(v=>parseInt(v,10)||0),y=String(b||'0').split('.').map(v=>parseInt(v,10)||0);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d!==0)return d}return 0}
 async function checkLiforaUpdates(showMessage=false){
