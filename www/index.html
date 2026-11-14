@@ -116,10 +116,36 @@ body{background:radial-gradient(ellipse at 12% -10%,rgba(98,76,39,.24),transpare
 .tour-actions{display:flex;align-items:center;gap:9px;margin-top:24px}.tour-actions .btn{flex:1}.tour-actions .tour-skip{flex:0 0 auto;padding:10px 12px}
 @media(max-width:380px){.tour-card{padding:21px 17px}.tour-card h2{font-size:21px}}
 
+
+/* LIFORA English welcome screen */
+.welcome-screen{min-height:100svh;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;padding:28px 20px;background:radial-gradient(ellipse at 50% 18%,#3a2c19 0,transparent 43%),linear-gradient(155deg,#10131b,#08090d 72%)}
+.welcome-screen:before,.welcome-screen:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(226,190,117,.17);border-radius:50%;width:300px;height:300px;box-shadow:0 0 0 35px rgba(226,190,117,.025),0 0 0 75px rgba(226,190,117,.018)}
+.welcome-screen:before{top:-205px;right:-115px}.welcome-screen:after{bottom:-225px;left:-140px}
+.welcome-card{width:min(460px,100%);text-align:center;padding:42px 27px 30px;border:1px solid rgba(226,190,117,.42);border-radius:30px;background:linear-gradient(150deg,rgba(31,28,23,.94),rgba(13,15,21,.97));box-shadow:0 28px 90px #0009,inset 0 1px rgba(255,255,255,.08)}
+.welcome-emblem{width:94px;height:94px;margin:0 auto 19px;border:1px solid #b9914b;border-radius:27px;overflow:hidden;background:#080809;box-shadow:0 0 38px #d8ae5c2b}.welcome-emblem img{width:100%;height:100%;object-fit:cover}
+.welcome-wordmark{font:700 39px/1 Georgia,serif;letter-spacing:6px;color:#f2d18b}.welcome-kicker{margin-top:11px;font-size:10px;letter-spacing:2.5px;color:#bba16e}
+.welcome-rule{display:flex;align-items:center;justify-content:center;gap:13px;margin:25px 0;color:#d6b36d}.welcome-rule span{width:65px;height:1px;background:linear-gradient(90deg,transparent,#b58a43)}
+.welcome-card h1{font:600 clamp(27px,6vw,34px)/1.2 Georgia,serif;color:#fff4db;margin:0 0 12px}.welcome-card p{color:#b9b4a9;font-size:14px;line-height:1.7;margin:0 auto 27px;max-width:330px}
+.welcome-card .btn{width:100%;min-height:52px;border-radius:15px;letter-spacing:1px}.welcome-powered{margin-top:25px;color:#9b8b6c;font-size:9px;letter-spacing:1.8px}
+.welcome-card{animation:liforaWelcomeIn .75s ease both}@keyframes liforaWelcomeIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:390px){.welcome-card{padding:34px 20px 25px}.welcome-emblem{width:78px;height:78px}.welcome-wordmark{font-size:34px}}
+
 </style>
 </head>
 <body>
-<div id="loginView" class="login-screen"><main class="login-shell">
+<div id="welcomeView" class="welcome-screen">
+ <main class="welcome-card">
+  <div class="welcome-emblem"><img src="lifora-icon.svg" alt="LIFORA app icon"></div>
+  <div class="welcome-wordmark">LIFORA</div>
+  <div class="welcome-kicker">YOUR LIFE. ORGANIZED.</div>
+  <div class="welcome-rule"><span></span>✦<span></span></div>
+  <h1>Welcome to LIFORA</h1>
+  <p>Your personal space to organize your everyday life. Keep your important records, reminders and details together in one simple place.</p>
+  <button class="btn" type="button" onclick="continueFromLiforaWelcome()">GET STARTED&nbsp; →</button>
+  <div class="welcome-powered">POWERED BY VIDYA RAHUL TECH SOLUTIONS</div>
+ </main>
+</div>
+<div id="loginView" class="login-screen hidden"><main class="login-shell">
 <div class="login-brand-mark"><div class="login-emblem"><img src="lifora-icon.svg" alt="LIFORA"></div><div class="login-wordmark">LIFORA</div><div class="login-tagline">YOUR LIFE. ORGANIZED.</div><div class="login-divider"><span></span> ✦ <span></span></div></div>
 <div class="login-content"><div class="login-kicker">PRIVATE LIFE ORGANIZER</div><h2 id="authTitle">Welcome to LIFORA</h2><p id="authDesc">Sign in with your email and password.</p>
 <form id="emailLoginForm"><div id="registerNameWrap" class="hidden"><label for="registerName">Your Name</label><input class="field" id="registerName" type="text" maxlength="50" autocomplete="name" placeholder="Enter your name"></div><label for="liforaEmail">Email address</label><input class="field" id="liforaEmail" type="email" autocomplete="email" placeholder="you@example.com" required><label for="liforaPassword">Password</label><input class="field" id="liforaPassword" type="password" autocomplete="current-password" placeholder="Enter password" minlength="6" required><button class="btn login-unlock" id="emailLoginBtn" type="submit">Sign In</button></form>
