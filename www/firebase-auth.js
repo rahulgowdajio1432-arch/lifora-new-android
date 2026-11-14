@@ -186,13 +186,13 @@
       auth.onAuthStateChanged(async user => {
         window.liforaCurrentUid = user ? user.uid : null;
         if (user) {
-          const pending = localStorage.getItem("lifora_pending_terms_" + user.uid) === "1";
+          const pending = localStorage.getItem("lifora_pending_terms_" + user.uid) === "1" || localStorage.getItem("lifora_pending_terms_registration") === "1";
           if (pending) {
             showTermsGate();
           } else {
             try {
               const termsDoc = await db.collection("liforaUserProfiles").doc(user.uid).get();
-              if (termsDoc.exists && termsDoc.data().termsAccepted !== true) {
+              if (termsDoc.exists && (termsDoc.data().termsAccepted !== true || termsDoc.data().termsVersion !== "1.0")) {
                 showTermsGate();
                 return;
               }
