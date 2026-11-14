@@ -61,6 +61,15 @@ jobs:
           }
           EOF
 
+      - name: Allow Android in-app APK installation
+        run: |
+          python3 - <<'PY'
+          p = 'android/app/src/main/AndroidManifest.xml'
+          s = open(p, encoding='utf-8').read()
+          permission = '<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />'
+          if permission not in s: s = s.replace('<application', permission + '\n    <application', 1)
+          open(p, 'w', encoding='utf-8').write(s)
+          PY
       - name: Build debug APK
         run: |
           cd android
