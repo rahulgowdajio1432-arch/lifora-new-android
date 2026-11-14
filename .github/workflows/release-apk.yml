@@ -139,3 +139,26 @@ jobs:
           name: LIFORA v\${{ inputs.version_name }}
           generate_release_notes: true
           files: android/app/build/outputs/apk/release/LIFORA.apk
+
+      - name: Publish latest version information for in-app updates
+        env:
+          VERSION_NAME: ${{ inputs.version_name }}
+          VERSION_CODE: ${{ inputs.version_code }}
+        run: |
+          python3 - <<'PY'
+          import json, os, datetime
+          path = 'lifora-update.json'
+          data = json.load(open(path, encoding='utf-8'))
+          data['latestVersion'] = os.environ['VERSION_NAME']
+          data['versionCode'] = int(os.environ['VERSION_CODE'])
+          data['downloadReady'] = True
+          data['releaseNotes'] = 'LIFORA ' + os.environ['VERSION_NAME'] + ' is now available.'
+          data['updatedAt'] = datetime.date.today().isoformat()
+          with open(path, 'w', encoding='utf-8') as f: json.dump(data, f, ensure_ascii=False, indent=2)
+          with open(path, 'a', encoding='utf-8') as f: f.write('\n')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add lifora-update.json
+          git commit -m "Update LIFORA release manifest to $VERSION_NAME"
+          git push origin HEAD:main
