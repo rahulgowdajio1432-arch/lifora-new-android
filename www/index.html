@@ -97,6 +97,13 @@ body{background:radial-gradient(ellipse at 12% -10%,rgba(98,76,39,.24),transpare
 #termsKannada{font-family:system-ui,"Noto Sans Kannada",sans-serif}#termsKannada p{line-height:1.85}
 
 
+
+.app-update-check{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:-16px 0 18px;padding:9px 12px;border:1px solid rgba(216,180,106,.14);border-radius:12px;background:rgba(20,20,23,.7);color:var(--muted);font-size:12px}
+.app-update-check button{border:0;background:transparent;color:var(--gold2);font-weight:700;padding:5px}
+.app-update{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:-8px 0 20px;padding:15px;border:1px solid rgba(139,214,165,.45);border-radius:16px;background:linear-gradient(120deg,rgba(139,214,165,.12),rgba(216,180,106,.08))}
+.app-update strong{display:block;color:var(--gold2);font-size:14px}.app-update small{display:block;color:var(--muted);margin-top:4px;font-size:12px}
+.app-update .btn{white-space:nowrap}
+@media(max-width:520px){.app-update{align-items:flex-start;flex-direction:column}.app-update .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -153,6 +160,11 @@ body{background:radial-gradient(ellipse at 12% -10%,rgba(98,76,39,.24),transpare
  <div class="wrap">
   <header class="top"><div class="brand"><div class="logo"><img src="lifora-icon.svg" alt="LIFORA"></div><div><h1>LIFORA</h1><small>YOUR LIFE. ORGANIZED.</small></div></div><div class="tools"><button class="profile-open" type="button" onclick="openProfile()" aria-label="Open profile"><img id="headerAvatar" src="lifora-icon.svg" alt=""><span id="headerProfileName">Profile</span></button><button class="btn ghost" onclick="showForm()">＋ Add New</button><button class="btn secondary" onclick="logout()">Lock</button></div></header>
   <div id="cloudSyncStatus" class="cloud-status" role="status">Cloud backup: Connecting…</div>
+  <div class="app-update-check"><span id="appUpdateHint">LIFORA version 1.0.0</span><button type="button" onclick="checkLiforaUpdates(true)">Check for updates</button></div>
+  <div id="appUpdatePanel" class="app-update hidden" role="status" aria-live="polite">
+   <div><strong id="appUpdateTitle">New LIFORA update available</strong><small id="appUpdateText">A newer version is ready.</small></div>
+   <button type="button" class="btn" id="appUpdateButton" onclick="installLiforaUpdate()">Update now</button>
+  </div>
   <section class="hero lifora-hero">
    <div class="hero-topline"><span class="hero-chip"><i></i> YOUR PERSONAL SPACE</span><span class="hero-date" id="heroDate">YOUR DAY</span></div>
    <div class="hero-copy"><div class="eyebrow">A LITTLE MORE CLARITY. A LOT MORE LIFE.</div><h2 id="greeting">Good Evening.<span class="greeting-name" id="greetingName">Welcome to LIFORA</span></h2><p>Your life, beautifully organized. Keep your plans, memories and important details all in one calm space.</p></div>
@@ -272,7 +284,47 @@ const $=id=>document.getElementById(id);
 function storageKey(){return window.liforaCurrentUid?'lifora_records_'+window.liforaCurrentUid:STORE}
 function load(){try{let key=storageKey();let raw=localStorage.getItem(key);if(raw===null&&window.liforaCurrentUid){raw=localStorage.getItem(STORE);if(raw!==null){localStorage.setItem(key,raw);localStorage.removeItem(STORE)}}const v=JSON.parse(raw||'[]');records=Array.isArray(v)?v:[]}catch(e){records=[]}}
 function persist(){localStorage.setItem(storageKey(),JSON.stringify(records));if(window.liforaCloudSave&&!window.liforaSyncing)window.liforaCloudSave(records)}
-function openApp(){$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');load();updateWelcome();loadProfile();$('monthLabel').textContent=new Date().toLocaleDateString('en-US',{month:'long',year:'numeric'});render();if(window.liforaCloudSync)window.liforaCloudSync();startReminderChecks()}
+function openApp(){$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');load();updateWelcome();loadProfile();$('monthLabel').textContent=new Date().toLocaleDateString('en-US',{month:'long',year:'numeric'});render();if(window.liforaCloudSync)window.liforaCloudSync();startReminderChecks();setTimeout(()=>checkLiforaUpdates(false),1800)}
+
+const LIFORA_APP_VERSION='1.0.0';
+const LIFORA_UPDATE_MANIFEST='https://www.vrtechsolutions24.in/lifora-update.json';
+let liforaLatestUpdate=null;
+function compareLiforaVersions(a,b){const x=String(a||'0').split('.').map(v=>parseInt(v,10)||0),y=String(b||'0').split('.').map(v=>parseInt(v,10)||0);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d!==0)return d}return 0}
+async function checkLiforaUpdates(showMessage=false){
+ try{
+  const response=await fetch(LIFORA_UPDATE_MANIFEST+'?t='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('Update information is not available');
+  const info=await response.json();
+  $('appUpdateHint').textContent='Installed version '+LIFORA_APP_VERSION;
+  if(info.downloadReady===true&&info.apkUrl&&compareLiforaVersions(info.latestVersion,LIFORA_APP_VERSION)>0){
+   liforaLatestUpdate=info;
+   $('appUpdateTitle').textContent='LIFORA '+info.latestVersion+' update available';
+   $('appUpdateText').textContent=info.releaseNotes||'Update LIFORA to enjoy the latest improvements.';
+   $('appUpdatePanel').classList.remove('hidden');
+   $('appUpdateButton').disabled=false;
+   if(showMessage)toast('New LIFORA update is available.');
+  }else{
+   liforaLatestUpdate=null;
+   $('appUpdatePanel').classList.add('hidden');
+   if(showMessage)toast('You are using the latest LIFORA version.');
+  }
+ }catch(error){if(showMessage)toast('Could not check for updates. Please try again later.');console.warn('LIFORA update check:',error)}
+}
+async function installLiforaUpdate(){
+ if(!liforaLatestUpdate||!liforaLatestUpdate.apkUrl){toast('No update is ready to install.');return}
+ const plugin=window.Capacitor?.Plugins?.AppUpdater;
+ if(!plugin){window.open(liforaLatestUpdate.apkUrl,'_blank','noopener');toast('Download the update and open the APK file to install.');return}
+ try{
+  const permission=await plugin.checkInstallPermission();
+  if(!permission.allowed){await plugin.requestInstallPermission();toast('Allow LIFORA to install updates, then tap Update now again.');return}
+  $('appUpdateButton').disabled=true;
+  $('appUpdateButton').textContent='Downloading…';
+  await plugin.downloadAndInstall({url:liforaLatestUpdate.apkUrl});
+  $('appUpdateText').textContent='Downloading update. Android will ask you to confirm installation when it finishes.';
+  toast('LIFORA update download started.');
+ }catch(error){$('appUpdateButton').disabled=false;$('appUpdateButton').textContent='Update now';toast(error?.message||'Could not start the update download.')}
+}
+
 const LIFORA_TERMS_VERSION='1.0';
 function setTermsLanguage(lang){
  const kn=lang==='kn';
