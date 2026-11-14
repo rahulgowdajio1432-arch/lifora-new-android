@@ -93,6 +93,9 @@ body{background:radial-gradient(ellipse at 12% -10%,rgba(98,76,39,.24),transpare
 .terms-actions{display:flex;gap:10px;flex-wrap:wrap}
 .terms-actions .btn{flex:1;min-width:150px}
 .terms-actions .btn:disabled{opacity:.4;cursor:not-allowed}
+.terms-language{display:flex;gap:8px;margin:14px 0 4px}.terms-language button{flex:1;border:1px solid rgba(220,190,130,.28);border-radius:11px;background:#11141b;color:#e8d3a7;padding:10px;font-weight:700}.terms-language button.active{background:linear-gradient(120deg,#d7b46d,#b38c4b);color:#17130c;border-color:#d7b46d}
+#termsKannada{font-family:system-ui,"Noto Sans Kannada",sans-serif}#termsKannada p{line-height:1.85}
+
 
 </style>
 </head>
@@ -106,24 +109,43 @@ body{background:radial-gradient(ellipse at 12% -10%,rgba(98,76,39,.24),transpare
 <div id="termsView" class="terms-screen hidden">
  <main class="terms-card">
   <div class="eyebrow">WELCOME TO LIFORA</div>
-  <h2>Terms &amp; Conditions</h2>
-  <p>Please read these terms before using LIFORA. You must accept them once after creating your account.</p>
+  <h2>Terms &amp; Conditions / ನಿಯಮಗಳು ಮತ್ತು ಷರತ್ತುಗಳು</h2>
+  <p id="termsIntro">Please read these terms before using LIFORA. You must accept them once after creating your account.</p>
+  <div class="terms-language" role="group" aria-label="Terms language">
+   <button type="button" id="termsEnglishBtn" class="active" aria-pressed="true" onclick="setTermsLanguage('en')">English</button>
+   <button type="button" id="termsKannadaBtn" aria-pressed="false" onclick="setTermsLanguage('kn')">ಕನ್ನಡ</button>
+  </div>
   <details class="terms-read">
-   <summary>Read Full Terms &amp; Conditions</summary>
-   <h3>1. About LIFORA</h3><p>LIFORA is a personal organization app designed to help you manage records such as documents, bills, payments, income, expenses, reminders and family information.</p>
-   <h3>2. Your account</h3><p>You are responsible for providing accurate account information, keeping your password secure and all activity carried out through your account. Contact support if you suspect unauthorized access.</p>
-   <h3>3. Your information and content</h3><p>You remain responsible for the information, files and records you add. Keep your own copies of important documents. Do not upload unlawful, harmful or third-party information unless you have the right to do so.</p>
-   <h3>4. Storage and cloud backup</h3><p>Some information may be stored on your device and, when cloud sync is enabled, in your account's cloud backup. Syncing depends on internet access and service availability. Do not assume that every item has synced until the app confirms it.</p>
-   <h3>5. Reminders and notifications</h3><p>Reminders depend on device settings, permissions, battery controls and operating-system behavior. LIFORA cannot guarantee that every reminder or notification will be delivered at an exact time. Do not rely on the app for emergency or critical alerts.</p>
-   <h3>6. Acceptable use</h3><p>Use LIFORA lawfully. Do not attempt to disrupt, reverse engineer, misuse or gain unauthorized access to the app, its services or another person's account.</p>
-   <h3>7. Availability and updates</h3><p>Features may change, be temporarily unavailable or require updates. We may improve, modify or discontinue features to maintain or improve the app.</p>
-   <h3>8. Important limitation</h3><p>LIFORA is an organizational tool, not a substitute for professional, legal, financial or medical advice. To the extent permitted by applicable law, the app is provided without a guarantee that it will always be uninterrupted or error-free. You are responsible for maintaining independent backups of important information.</p>
-   <h3>9. Support</h3><p>For app support, contact us through WhatsApp at +91 89702 40304.</p>
-   <h3>10. Changes and acceptance</h3><p>These terms may be updated when the app changes. If a new version requires acceptance, the app will ask you to review it. By ticking the box and continuing, you confirm that you have read and agree to these Terms &amp; Conditions.</p>
-   <p><strong>Terms version: 1.0 · Effective: 14 November 2026</strong></p>
+   <summary id="termsReadSummary">Read Full Terms &amp; Conditions</summary>
+   <div id="termsEnglish">
+    <h3>1. About LIFORA</h3><p>LIFORA is a personal organization app designed to help you manage records such as documents, bills, payments, income, expenses, reminders and family information.</p>
+    <h3>2. Your account</h3><p>You are responsible for providing accurate account information, keeping your password secure and all activity carried out through your account. Contact support if you suspect unauthorized access.</p>
+    <h3>3. Your information and content</h3><p>You remain responsible for the information, files and records you add. Keep your own copies of important documents. Do not upload unlawful, harmful or third-party information unless you have the right to do so.</p>
+    <h3>4. Storage and cloud backup</h3><p>Some information may be stored on your device and, when cloud sync is enabled, in your account's cloud backup. Syncing depends on internet access and service availability. Do not assume that every item has synced until the app confirms it.</p>
+    <h3>5. Reminders and notifications</h3><p>Reminders depend on device settings, permissions, battery controls and operating-system behavior. LIFORA cannot guarantee that every reminder or notification will be delivered at an exact time. Do not rely on the app for emergency or critical alerts.</p>
+    <h3>6. Acceptable use</h3><p>Use LIFORA lawfully. Do not attempt to disrupt, reverse engineer, misuse or gain unauthorized access to the app, its services or another person's account.</p>
+    <h3>7. Availability and updates</h3><p>Features may change, be temporarily unavailable or require updates. We may improve, modify or discontinue features to maintain or improve the app.</p>
+    <h3>8. Important limitation</h3><p>LIFORA is an organizational tool, not a substitute for professional, legal, financial or medical advice. To the extent permitted by applicable law, the app is provided without a guarantee that it will always be uninterrupted or error-free. You are responsible for maintaining independent backups of important information.</p>
+    <h3>9. Support</h3><p>For app support, contact us through WhatsApp at +91 89702 40304.</p>
+    <h3>10. Changes and acceptance</h3><p>These terms may be updated when the app changes. If a new version requires acceptance, the app will ask you to review it. By ticking the box and continuing, you confirm that you have read and agree to these Terms &amp; Conditions.</p>
+    <p><strong>Terms version: 1.0 · Effective: 14 November 2026</strong></p>
+   </div>
+   <div id="termsKannada" class="hidden" lang="kn">
+    <h3>1. LIFORA ಕುರಿತು</h3><p>LIFORA ವೈಯಕ್ತಿಕ ಮಾಹಿತಿಯನ್ನು ವ್ಯವಸ್ಥಿತವಾಗಿ ನಿರ್ವಹಿಸಲು ಸಹಾಯ ಮಾಡುವ ಆಪ್ ಆಗಿದೆ. ದಾಖಲೆಗಳು, ಬಿಲ್‌ಗಳು, ಪಾವತಿಗಳು, ಆದಾಯ, ಖರ್ಚುಗಳು, ನೆನಪ提醒ಿಕೆಗಳು ಮತ್ತು ಕುಟುಂಬದ ಮಾಹಿತಿಯನ್ನು ನಿರ್ವಹಿಸಲು ಇದು ಸಹಾಯ ಮಾಡುತ್ತದೆ.</p>
+    <h3>2. ನಿಮ್ಮ ಖಾತೆ</h3><p>ನಿಮ್ಮ ಖಾತೆಯ ಮಾಹಿತಿಯನ್ನು ಸರಿಯಾಗಿ ನೀಡುವುದು, ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು ಸುರಕ್ಷಿತವಾಗಿಡುವುದು ಮತ್ತು ನಿಮ್ಮ ಖಾತೆಯ ಮೂಲಕ ನಡೆಯುವ ಚಟುವಟಿಕೆಗಳಿಗೆ ನೀವೇ ಜವಾಬ್ದಾರರು. ಅನುಮತಿಯಿಲ್ಲದ ಪ್ರವೇಶದ ಅನುಮಾನವಿದ್ದರೆ ಬೆಂಬಲವನ್ನು ಸಂಪರ್ಕಿಸಿ.</p>
+    <h3>3. ನಿಮ್ಮ ಮಾಹಿತಿ ಮತ್ತು ವಿಷಯ</h3><p>ನೀವು ಸೇರಿಸುವ ಮಾಹಿತಿ, ಫೈಲ್‌ಗಳು ಮತ್ತು ದಾಖಲೆಗಳಿಗೆ ನೀವೇ ಜವಾಬ್ದಾರರು. ಮುಖ್ಯ ದಾಖಲೆಗಳ ಪ್ರತಿಗಳನ್ನು ನಿಮ್ಮಲ್ಲಿಯೂ ಇಟ್ಟುಕೊಳ್ಳಿ. ಕಾನೂನುಬಾಹಿರ ಅಥವಾ ಹಾನಿಕಾರಕ ಮಾಹಿತಿಯನ್ನು, ಅಥವಾ ಹಕ್ಕಿಲ್ಲದ ಇತರರ ಮಾಹಿತಿಯನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಬೇಡಿ.</p>
+    <h3>4. ಸಂಗ್ರಹಣೆ ಮತ್ತು ಕ್ಲೌಡ್ ಬ್ಯಾಕಪ್</h3><p>ಕೆಲವು ಮಾಹಿತಿ ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ ಮತ್ತು ಕ್ಲೌಡ್ ಸಿಂಕ್ ಸಕ್ರಿಯವಾಗಿದ್ದರೆ ನಿಮ್ಮ ಖಾತೆಯ ಕ್ಲೌಡ್ ಬ್ಯಾಕಪ್‌ನಲ್ಲಿ ಸಂಗ್ರಹವಾಗಬಹುದು. ಸಿಂಕ್ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಮತ್ತು ಸೇವೆಯ ಲಭ್ಯತೆಯನ್ನು ಅವಲಂಬಿಸಿರುತ್ತದೆ. ಆಪ್ ಸಿಂಕ್ ಆಗಿದೆ ಎಂದು ದೃಢಪಡಿಸುವವರೆಗೆ ಎಲ್ಲ ಮಾಹಿತಿಯೂ ಸಿಂಕ್ ಆಗಿದೆ ಎಂದು ಊಹಿಸಬೇಡಿ.</p>
+    <h3>5. ನೆನಪ提醒ಿಕೆಗಳು ಮತ್ತು ಅಧಿಸೂಚನೆಗಳು</h3><p>ನೆನಪ提醒ಿಕೆಗಳು ಸಾಧನದ ಸೆಟ್ಟಿಂಗ್‌ಗಳು, ಅನುಮತಿಗಳು, ಬ್ಯಾಟರಿ ನಿಯಂತ್ರಣಗಳು ಮತ್ತು ಆಪರೇಟಿಂಗ್ ಸಿಸ್ಟಮ್‌ನ ಕಾರ್ಯವಿಧಾನವನ್ನು ಅವಲಂಬಿಸಿರುತ್ತವೆ. ಪ್ರತಿಯೊಂದು提醒ಿಕೆ ಅಥವಾ ಅಧಿಸೂಚನೆಯೂ ನಿಖರ ಸಮಯಕ್ಕೆ ತಲುಪುತ್ತದೆ ಎಂದು LIFORA ಖಚಿತಪಡಿಸುವುದಿಲ್ಲ. ತುರ್ತು ಅಥವಾ ಅತ್ಯಂತ ಮಹತ್ವದ ಎಚ್ಚರಿಕೆಗಳಿಗೆ ಈ ಆಪ್ ಮೇಲೆ ಮಾತ್ರ ಅವಲಂಬಿಸಬೇಡಿ.</p>
+    <h3>6. ಸ್ವೀಕಾರಾರ್ಹ ಬಳಕೆ</h3><p>LIFORA ಅನ್ನು ಕಾನೂನುಬದ್ಧವಾಗಿ ಬಳಸಿ. ಆಪ್ ಅಥವಾ ಅದರ ಸೇವೆಗಳಿಗೆ ಅಡ್ಡಿಪಡಿಸುವುದು, ರಿವರ್ಸ್ ಎಂಜಿನಿಯರಿಂಗ್ ಮಾಡುವುದು, ದುರುಪಯೋಗ ಮಾಡುವುದು ಅಥವಾ ಇತರರ ಖಾತೆಗೆ ಅನುಮತಿಯಿಲ್ಲದೆ ಪ್ರವೇಶಿಸುವ ಪ್ರಯತ್ನ ಮಾಡಬೇಡಿ.</p>
+    <h3>7. ಲಭ್ಯತೆ ಮತ್ತು ನವೀಕರಣಗಳು</h3><p>ವೈಶಿಷ್ಟ್ಯಗಳು ಬದಲಾಗಬಹುದು, ತಾತ್ಕಾಲಿಕವಾಗಿ ಲಭ್ಯವಿಲ್ಲದಿರಬಹುದು ಅಥವಾ ನವೀಕರಣ ಅಗತ್ಯವಿರಬಹುದು. ಆಪ್ ಅನ್ನು ಸುಧಾರಿಸಲು ಕೆಲವು ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ಬದಲಾಯಿಸಬಹುದು ಅಥವಾ ಸ್ಥಗಿತಗೊಳಿಸಬಹುದು.</p>
+    <h3>8. ಪ್ರಮುಖ ಮಿತಿ</h3><p>LIFORA ಮಾಹಿತಿ ವ್ಯವಸ್ಥಿತಗೊಳಿಸುವ ಸಾಧನ ಮಾತ್ರ; ಇದು ವೃತ್ತಿಪರ, ಕಾನೂನು, ಹಣಕಾಸು ಅಥವಾ ವೈದ್ಯಕೀಯ ಸಲಹೆಗೆ ಪರ್ಯಾಯವಲ್ಲ. ಅನ್ವಯಿಸುವ ಕಾನೂನು ಅನುಮತಿಸುವ ಮಟ್ಟಿಗೆ, ಆಪ್ ಯಾವಾಗಲೂ ನಿರಂತರವಾಗಿ ಅಥವಾ ದೋಷರಹಿತವಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ ಎಂಬ ಖಾತರಿ ಇಲ್ಲ. ಮುಖ್ಯ ಮಾಹಿತಿಯ ಸ್ವತಂತ್ರ ಬ್ಯಾಕಪ್‌ಗಳನ್ನು ಇಟ್ಟುಕೊಳ್ಳುವುದು ನಿಮ್ಮ ಜವಾಬ್ದಾರಿ.</p>
+    <h3>9. ಬೆಂಬಲ</h3><p>ಆಪ್‌ಗೆ ಸಂಬಂಧಿಸಿದ ಸಹಾಯಕ್ಕಾಗಿ WhatsApp ಮೂಲಕ +91 89702 40304 ಸಂಖ್ಯೆಯನ್ನು ಸಂಪರ್ಕಿಸಿ.</p>
+    <h3>10. ಬದಲಾವಣೆಗಳು ಮತ್ತು ಒಪ್ಪಿಗೆ</h3><p>ಆಪ್‌ನಲ್ಲಿ ಬದಲಾವಣೆಗಳಾದಾಗ ಈ ನಿಯಮಗಳನ್ನು ನವೀಕರಿಸಬಹುದು. ಹೊಸ ಆವೃತ್ತಿಗೆ ಮತ್ತೆ ಒಪ್ಪಿಗೆ ಅಗತ್ಯವಿದ್ದರೆ, ಅದನ್ನು ಓದಿ ಪರಿಶೀಲಿಸಲು ಆಪ್ ಕೇಳುತ್ತದೆ. ಚೆಕ್‌ಬಾಕ್ಸ್ ಆಯ್ಕೆಮಾಡಿ ಮುಂದುವರಿಯುವ ಮೂಲಕ, ನೀವು ಈ ನಿಯಮಗಳನ್ನು ಓದಿ ಒಪ್ಪಿಕೊಂಡಿದ್ದೀರಿ ಎಂದು ದೃಢಪಡಿಸುತ್ತೀರಿ.</p>
+    <p><strong>ನಿಯಮಗಳ ಆವೃತ್ತಿ: 1.0 · ಜಾರಿಗೆ ಬಂದ ದಿನಾಂಕ: 14 ನವೆಂಬರ್ 2026</strong></p>
+   </div>
   </details>
-  <label class="terms-agree"><input id="termsAgree" type="checkbox"><span>I have read and agree to the Terms &amp; Conditions.</span></label>
-  <div class="terms-actions"><button id="acceptTermsBtn" class="btn" type="button" disabled onclick="acceptLiforaTerms()">Agree &amp; Continue</button><button class="btn secondary" type="button" onclick="logout()">Sign Out</button></div>
+  <label class="terms-agree"><input id="termsAgree" type="checkbox"><span id="termsAgreeText">I have read and agree to the Terms &amp; Conditions.</span></label>
+  <div class="terms-actions"><button id="acceptTermsBtn" class="btn" type="button" disabled onclick="acceptLiforaTerms()">Agree &amp; Continue</button><button id="termsSignOutBtn" class="btn secondary" type="button" onclick="logout()">Sign Out</button></div>
   <p id="termsStatus" role="status" aria-live="polite"></p>
  </main>
 </div>
@@ -252,7 +274,21 @@ function load(){try{let key=storageKey();let raw=localStorage.getItem(key);if(ra
 function persist(){localStorage.setItem(storageKey(),JSON.stringify(records));if(window.liforaCloudSave&&!window.liforaSyncing)window.liforaCloudSave(records)}
 function openApp(){$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');load();updateWelcome();loadProfile();$('monthLabel').textContent=new Date().toLocaleDateString('en-US',{month:'long',year:'numeric'});render();if(window.liforaCloudSync)window.liforaCloudSync();startReminderChecks()}
 const LIFORA_TERMS_VERSION='1.0';
-function showTermsGate(){ $('loginView').classList.add('hidden'); $('appView').classList.add('hidden'); $('termsView').classList.remove('hidden'); $('termsAgree').checked=false; $('acceptTermsBtn').disabled=true; $('termsStatus').textContent=''; }
+function setTermsLanguage(lang){
+ const kn=lang==='kn';
+ $('termsEnglish').classList.toggle('hidden',kn);
+ $('termsKannada').classList.toggle('hidden',!kn);
+ $('termsEnglishBtn').classList.toggle('active',!kn);
+ $('termsKannadaBtn').classList.toggle('active',kn);
+ $('termsEnglishBtn').setAttribute('aria-pressed',String(!kn));
+ $('termsKannadaBtn').setAttribute('aria-pressed',String(kn));
+ $('termsIntro').textContent=kn?'LIFORA ಬಳಸುವ ಮೊದಲು ದಯವಿಟ್ಟು ಈ ನಿಯಮಗಳನ್ನು ಓದಿ. ಖಾತೆ ರಚಿಸಿದ ನಂತರ ಒಮ್ಮೆ ನೀವು ಒಪ್ಪಿಗೆ ನೀಡಬೇಕು.':'Please read these terms before using LIFORA. You must accept them once after creating your account.';
+ $('termsReadSummary').textContent=kn?'ಪೂರ್ಣ ನಿಯಮಗಳು ಮತ್ತು ಷರತ್ತುಗಳನ್ನು ಓದಿ':'Read Full Terms & Conditions';
+ $('termsAgreeText').textContent=kn?'ನಾನು ನಿಯಮಗಳು ಮತ್ತು ಷರತ್ತುಗಳನ್ನು ಓದಿ ಒಪ್ಪಿಕೊಂಡಿದ್ದೇನೆ.':'I have read and agree to the Terms & Conditions.';
+ $('acceptTermsBtn').textContent=kn?'ಒಪ್ಪಿ ಮುಂದುವರಿಯಿರಿ':'Agree & Continue';
+ $('termsSignOutBtn').textContent=kn?'ಸೈನ್ ಔಟ್':'Sign Out';
+}
+function showTermsGate(){ $('loginView').classList.add('hidden'); $('appView').classList.add('hidden'); $('termsView').classList.remove('hidden'); $('termsAgree').checked=false; $('acceptTermsBtn').disabled=true; $('termsStatus').textContent=''; setTermsLanguage('en'); }
 $('termsAgree').addEventListener('change',e=>{$('acceptTermsBtn').disabled=!e.target.checked;});
 async function acceptLiforaTerms(){
  const user=window.firebase?.auth?.().currentUser;
