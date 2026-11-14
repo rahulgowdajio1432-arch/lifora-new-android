@@ -79,6 +79,21 @@ body{background:radial-gradient(ellipse at 12% -10%,rgba(98,76,39,.24),transpare
 .section-page.open{display:block}.section-shell{max-width:900px;margin:0 auto}.section-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:10px 0 16px;background:rgba(9,11,16,.92);backdrop-filter:blur(18px);border-bottom:1px solid rgba(220,190,130,.16)}
 .section-back{border:1px solid rgba(220,190,130,.25);border-radius:12px;background:#171a21;color:#f1d69e;padding:10px 13px}.section-heading{font:600 26px Georgia,serif;color:#f5e4c2;margin:20px 0 5px}.section-subtitle{color:#9ca3b1;font-size:13px;margin:0 0 18px}.section-toolbar{display:flex;gap:9px;margin:14px 0}.section-toolbar .field{flex:1}.section-records{border:1px solid rgba(220,190,130,.16);border-radius:18px;background:#11141b;padding:8px 15px}.section-page .record{padding:15px 0}
 
+
+/* First-registration Terms & Conditions gate */
+.terms-screen{position:fixed;inset:0;z-index:40;overflow:auto;padding:24px 16px;background:radial-gradient(ellipse at 50% 0%,#302619 0,#0b0c11 65%);display:grid;place-items:center}
+.terms-card{width:min(620px,100%);max-height:calc(100vh - 48px);overflow:auto;border:1px solid rgba(221,184,111,.45);border-radius:24px;padding:24px;background:linear-gradient(145deg,#1b1915,#101218);box-shadow:0 25px 80px #0009}
+.terms-card h2{font:600 27px Georgia,serif;color:#f5dfaa;margin:8px 0}
+.terms-card p,.terms-card li{color:#c2c2c5;font-size:13px;line-height:1.65}
+.terms-read{display:block;margin:16px 0;padding:13px;border:1px solid rgba(220,190,130,.2);border-radius:14px;background:#0d1017;color:#e8d3a7}
+.terms-read summary{cursor:pointer;font-weight:700}
+.terms-read h3{font-size:14px;color:#f2d99b;margin:14px 0 4px}
+.terms-agree{display:flex;align-items:flex-start;gap:10px;margin:18px 0;color:#f0e5cd;font-size:13px;line-height:1.5}
+.terms-agree input{width:19px;height:19px;accent-color:#d8b46a;flex-shrink:0;margin-top:1px}
+.terms-actions{display:flex;gap:10px;flex-wrap:wrap}
+.terms-actions .btn{flex:1;min-width:150px}
+.terms-actions .btn:disabled{opacity:.4;cursor:not-allowed}
+
 </style>
 </head>
 <body>
@@ -88,6 +103,30 @@ body{background:radial-gradient(ellipse at 12% -10%,rgba(98,76,39,.24),transpare
 <form id="emailLoginForm"><div id="registerNameWrap" class="hidden"><label for="registerName">Your Name</label><input class="field" id="registerName" type="text" maxlength="50" autocomplete="name" placeholder="Enter your name"></div><label for="liforaEmail">Email address</label><input class="field" id="liforaEmail" type="email" autocomplete="email" placeholder="you@example.com" required><label for="liforaPassword">Password</label><input class="field" id="liforaPassword" type="password" autocomplete="current-password" placeholder="Enter password" minlength="6" required><button class="btn login-unlock" id="emailLoginBtn" type="submit">Sign In</button></form>
 <button class="login-reset" id="forgotPasswordBtn" type="button">Forgot Password?</button><button class="login-reset" id="createAccountBtn" type="button">Create New Account</button><div id="authStatus" class="pin-status" role="status" aria-live="polite"></div></div>
 <div class="login-footer"><span>PLAN</span><i>•</i><span>TRACK</span><i>•</i><span>ACHIEVE</span><small>POWERED BY VIDYA RAHUL TECH SOLUTIONS</small></div></main></div>
+<div id="termsView" class="terms-screen hidden">
+ <main class="terms-card">
+  <div class="eyebrow">WELCOME TO LIFORA</div>
+  <h2>Terms &amp; Conditions</h2>
+  <p>Please read these terms before using LIFORA. You must accept them once after creating your account.</p>
+  <details class="terms-read">
+   <summary>Read Full Terms &amp; Conditions</summary>
+   <h3>1. About LIFORA</h3><p>LIFORA is a personal organization app designed to help you manage records such as documents, bills, payments, income, expenses, reminders and family information.</p>
+   <h3>2. Your account</h3><p>You are responsible for providing accurate account information, keeping your password secure and all activity carried out through your account. Contact support if you suspect unauthorized access.</p>
+   <h3>3. Your information and content</h3><p>You remain responsible for the information, files and records you add. Keep your own copies of important documents. Do not upload unlawful, harmful or third-party information unless you have the right to do so.</p>
+   <h3>4. Storage and cloud backup</h3><p>Some information may be stored on your device and, when cloud sync is enabled, in your account's cloud backup. Syncing depends on internet access and service availability. Do not assume that every item has synced until the app confirms it.</p>
+   <h3>5. Reminders and notifications</h3><p>Reminders depend on device settings, permissions, battery controls and operating-system behavior. LIFORA cannot guarantee that every reminder or notification will be delivered at an exact time. Do not rely on the app for emergency or critical alerts.</p>
+   <h3>6. Acceptable use</h3><p>Use LIFORA lawfully. Do not attempt to disrupt, reverse engineer, misuse or gain unauthorized access to the app, its services or another person's account.</p>
+   <h3>7. Availability and updates</h3><p>Features may change, be temporarily unavailable or require updates. We may improve, modify or discontinue features to maintain or improve the app.</p>
+   <h3>8. Important limitation</h3><p>LIFORA is an organizational tool, not a substitute for professional, legal, financial or medical advice. To the extent permitted by applicable law, the app is provided without a guarantee that it will always be uninterrupted or error-free. You are responsible for maintaining independent backups of important information.</p>
+   <h3>9. Support</h3><p>For app support, contact us through WhatsApp at +91 89702 40304.</p>
+   <h3>10. Changes and acceptance</h3><p>These terms may be updated when the app changes. If a new version requires acceptance, the app will ask you to review it. By ticking the box and continuing, you confirm that you have read and agree to these Terms &amp; Conditions.</p>
+   <p><strong>Terms version: 1.0 · Effective: 14 November 2026</strong></p>
+  </details>
+  <label class="terms-agree"><input id="termsAgree" type="checkbox"><span>I have read and agree to the Terms &amp; Conditions.</span></label>
+  <div class="terms-actions"><button id="acceptTermsBtn" class="btn" type="button" disabled onclick="acceptLiforaTerms()">Agree &amp; Continue</button><button class="btn secondary" type="button" onclick="logout()">Sign Out</button></div>
+  <p id="termsStatus" role="status" aria-live="polite"></p>
+ </main>
+</div>
 <div id="appView" class="hidden">
  <div class="wrap">
   <header class="top"><div class="brand"><div class="logo"><img src="lifora-icon.svg" alt="LIFORA"></div><div><h1>LIFORA</h1><small>YOUR LIFE. ORGANIZED.</small></div></div><div class="tools"><button class="profile-open" type="button" onclick="openProfile()" aria-label="Open profile"><img id="headerAvatar" src="lifora-icon.svg" alt=""><span id="headerProfileName">Profile</span></button><button class="btn ghost" onclick="showForm()">＋ Add New</button><button class="btn secondary" onclick="logout()">Lock</button></div></header>
@@ -212,6 +251,19 @@ function storageKey(){return window.liforaCurrentUid?'lifora_records_'+window.li
 function load(){try{let key=storageKey();let raw=localStorage.getItem(key);if(raw===null&&window.liforaCurrentUid){raw=localStorage.getItem(STORE);if(raw!==null){localStorage.setItem(key,raw);localStorage.removeItem(STORE)}}const v=JSON.parse(raw||'[]');records=Array.isArray(v)?v:[]}catch(e){records=[]}}
 function persist(){localStorage.setItem(storageKey(),JSON.stringify(records));if(window.liforaCloudSave&&!window.liforaSyncing)window.liforaCloudSave(records)}
 function openApp(){$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');load();updateWelcome();loadProfile();$('monthLabel').textContent=new Date().toLocaleDateString('en-US',{month:'long',year:'numeric'});render();if(window.liforaCloudSync)window.liforaCloudSync();startReminderChecks()}
+const LIFORA_TERMS_VERSION='1.0';
+function showTermsGate(){ $('loginView').classList.add('hidden'); $('appView').classList.add('hidden'); $('termsView').classList.remove('hidden'); $('termsAgree').checked=false; $('acceptTermsBtn').disabled=true; $('termsStatus').textContent=''; }
+$('termsAgree').addEventListener('change',e=>{$('acceptTermsBtn').disabled=!e.target.checked;});
+async function acceptLiforaTerms(){
+ const user=window.firebase?.auth?.().currentUser;
+ if(!user){$('termsStatus').textContent='Please sign in again.';return;}
+ const button=$('acceptTermsBtn');button.disabled=true;$('termsStatus').textContent='Saving your acceptance…';
+ try{
+  await window.liforaAcceptTerms(user.uid,LIFORA_TERMS_VERSION);
+  localStorage.removeItem('lifora_pending_terms_'+user.uid);
+  $('termsView').classList.add('hidden');openApp();
+ }catch(error){$('termsStatus').textContent='Could not save your acceptance. Check your internet connection and try again.';button.disabled=!$('termsAgree').checked;console.error('LIFORA terms acceptance failed',error);}
+}
 function updateWelcome(){const now=new Date(),h=now.getHours(),g=h<12?'Good Morning.':h<17?'Good Afternoon.':'Good Evening.';$('greeting').childNodes[0].textContent=g;const u=window.firebase?.auth?.().currentUser;let p={};try{p=JSON.parse(localStorage.getItem(profileKey())||'{}')}catch(e){}const n=p.name||(u&&u.displayName)||((u&&u.email)||'').split('@')[0]||'Welcome';$('greetingName').textContent=n;$('headerProfileName').textContent=n;const dateEl=$('heroDate');if(dateEl)dateEl.textContent=now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'}).toUpperCase()}
 function profileKey(){return 'lifora_profile_'+(window.liforaCurrentUid||'guest')}
 function loadProfile(){let p={};try{p=JSON.parse(localStorage.getItem(profileKey())||'{}')}catch(e){}const u=window.firebase?.auth?.().currentUser;const name=p.name||(u&&u.displayName)||((u&&u.email)||'').split('@')[0]||'';$('profileName').value=name;$('profileDob').value=p.dob||'';const photo=p.photo||'';$('profileAvatar').src=photo||'lifora-icon.svg';$('headerAvatar').src=photo||'lifora-icon.svg';$('reminderTone').value=p.tone||'chime';$('deviceRingtoneLabel').textContent=p.deviceRingtoneTitle?'Phone sound: '+p.deviceRingtoneTitle:'Using LIFORA generated ringtone';updateWelcome()}
