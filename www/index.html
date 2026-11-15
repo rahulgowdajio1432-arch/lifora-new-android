@@ -1,493 +1,66 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0b0d">
-<title>LIFORA — Your Life, Organized</title>
-<link rel="icon" type="image/svg+xml" href="lifora-icon.svg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10121b">
+<title>LIFORA — Life, in focus</title>
 <style>
-:root{--bg:#0b0b0d;--panel:#141417;--panel2:#1b1b1f;--gold:#d8b46a;--gold2:#f2d99b;--muted:#9999a3;--line:#2b2b30;--white:#f7f5f0;--green:#8bd6a5;--red:#e58b8b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#191714 0,#0b0b0d 45%);color:var(--white);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer} .hidden{display:none!important}
-.wrap{max-width:1100px;margin:auto;padding:20px 16px 90px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border:1px solid #8f7443;border-radius:13px;display:grid;place-items:center;overflow:hidden;background:#080809}.logo img{width:100%;height:100%;object-fit:cover}.brand h1{font-size:18px;letter-spacing:3px;margin:0}.brand small{display:block;color:var(--muted);letter-spacing:.7px;font-size:11px;margin-top:2px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:28px}.btn{border:1px solid #5b4a2d;background:linear-gradient(145deg,#d9b76f,#b18a43);color:#16120b;padding:11px 16px;border-radius:12px;font-weight:700}.btn.secondary{background:#19191d;color:var(--white);border-color:var(--line)}.btn.ghost{background:transparent;color:var(--gold2);border-color:#51432c}.btn.danger{background:#2a1717;color:#f1aaaa;border-color:#593030}.hero{padding:24px;border:1px solid #3b3223;border-radius:22px;background:linear-gradient(125deg,#211d16,#151518 62%);margin-bottom:18px}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h2{font-size:clamp(24px,5vw,36px);margin:8px 0}.hero p{color:var(--muted);margin:0}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px}.stat .name{color:var(--muted);font-size:12px}.stat .value{font-size:24px;font-weight:750;margin-top:7px;color:var(--gold2);overflow-wrap:anywhere}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 12px}.section-head h3{margin:0;font-size:17px}.modules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.module{border:1px solid var(--line);border-radius:17px;padding:17px;background:linear-gradient(145deg,#18181b,#111113);text-align:left;color:var(--white)}.module:hover{border-color:#80683d}.module .ico{font-size:21px}.module strong{display:block;margin:10px 0 3px}.module small{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin-top:14px}.tools{display:flex;gap:9px;flex-wrap:wrap}.field{width:100%;background:#0f0f12;color:var(--white);border:1px solid #34343a;border-radius:11px;padding:12px;outline:none}.field:focus{border-color:#8e7140}label{display:block;color:#b7b5bd;font-size:12px;margin:0 0 6px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.formgrid .full{grid-column:1/-1}.record{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);align-items:center}.record:last-child{border:0}.record b{display:block}.record small{color:var(--muted)}.amount{color:var(--gold2);font-weight:750}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#2b2418;color:var(--gold2);font-size:11px}.empty{padding:22px;text-align:center;color:var(--muted)}.barline{height:8px;background:#29292e;border-radius:99px;overflow:hidden;margin:10px 0}.barline span{display:block;height:100%;background:linear-gradient(90deg,#a9833e,#efd28a);border-radius:99px}.login-screen{min-height:100vh;display:grid;place-items:center;padding:18px}.login-card{width:min(420px,100%);background:linear-gradient(145deg,#1b1915,#111114 65%);border:1px solid #51432b;border-radius:25px;padding:28px;box-shadow:0 25px 80px #0009}.login-brand{display:flex;justify-content:center;margin-bottom:20px}.login-card h2{text-align:center;font-size:27px;margin:8px 0}.login-card p{text-align:center;color:var(--muted);margin:0 0 24px}.login-card .field{margin-bottom:12px}.login-card .btn{width:100%;margin-top:6px}.login-note{text-align:center;color:#85838b;font-size:11px;margin-top:16px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#24221d;border:1px solid #6a5430;color:var(--gold2);padding:11px 16px;border-radius:12px;z-index:10;box-shadow:0 10px 35px #0008}.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#101013ed;border-top:1px solid var(--line);display:flex;justify-content:center;gap:6px;padding:10px 8px calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(16px);z-index:5}.bottomnav button{background:transparent;border:0;color:var(--muted);padding:8px 12px;border-radius:10px;font-size:12px}.bottomnav button.active{background:#2a241a;color:var(--gold2)}.month{display:flex;justify-content:space-between;align-items:center;color:var(--muted)}@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.modules{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid{grid-template-columns:1fr}.top{align-items:flex-start}.hero{padding:20px}.wrap{padding-top:15px}}@media(max-width:380px){.modules{grid-template-columns:1fr}.brand h1{letter-spacing:2px}}
-
-/* Premium LIFORA login refresh */
-.login-screen{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;padding:26px 16px;background:radial-gradient(ellipse at 50% 8%,#302619 0,#14110d 34%,#080809 76%);display:grid;place-items:center}
-.login-screen:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.38;background:repeating-linear-gradient(132deg,transparent 0 48px,rgba(218,181,105,.055) 49px,transparent 51px 96px)}
-.login-aura{position:absolute;z-index:-1;width:300px;height:300px;border-radius:50%;filter:blur(80px);pointer-events:none}
-.login-aura-one{top:-170px;left:-130px;background:#9d702a;opacity:.24}.login-aura-two{bottom:-190px;right:-120px;background:#8e682c;opacity:.2}
-.login-shell{width:min(440px,100%);border:1px solid rgba(221,184,111,.52);border-radius:30px;padding:28px 26px 22px;background:linear-gradient(150deg,rgba(31,27,21,.96),rgba(11,11,13,.98) 62%);box-shadow:0 28px 90px #000b,inset 0 1px rgba(255,231,181,.12);position:relative}
-.login-shell:before{content:"";position:absolute;inset:7px;border:1px solid rgba(221,184,111,.12);border-radius:24px;pointer-events:none}
-.login-brand-mark{text-align:center;padding:3px 0 20px}.login-emblem{width:76px;height:76px;margin:0 auto 10px;border:1px solid #b9914b;border-radius:22px;overflow:hidden;background:#080809;box-shadow:0 0 30px #c79b4a22,inset 0 1px #ffe4a544}.login-emblem img{width:100%;height:100%;object-fit:cover}
-.login-wordmark{font:700 37px/1 Georgia,serif;letter-spacing:5px;color:#f2d18b;text-shadow:0 2px 20px #d8ae5c33}.login-tagline{font-size:10px;letter-spacing:2px;color:#bba16e;margin-top:8px}
-.login-divider{display:flex;align-items:center;justify-content:center;gap:12px;color:#d6b36d;margin:15px auto 0;font-size:13px}.login-divider span{height:1px;width:72px;background:linear-gradient(90deg,transparent,#b58a43)}
-.login-divider span:last-child{transform:rotate(180deg)}
-.login-content{position:relative;text-align:center}.login-kicker{font-size:10px;font-weight:800;letter-spacing:2.3px;color:#c9a45f}.login-content h2{font:600 25px Georgia,serif;color:#fff4db;margin:8px 0}.login-content>p{font-size:13px;line-height:1.5;color:#a8a39a;margin:0 auto 18px;max-width:300px}
-.pin-dots{display:flex;justify-content:center;gap:15px;margin:20px 0 8px}.pin-dots span{width:13px;height:13px;border:1px solid #8f713e;border-radius:50%;background:#17130e;box-shadow:inset 0 1px 4px #000}
-.pin-dots span.filled{background:radial-gradient(circle at 35% 30%,#fff1c5,#e0b75e 58%,#9c6c29);border-color:#f5d58e;box-shadow:0 0 14px #e1b95e77}
-.pin-status{min-height:20px;font-size:11px;color:#c7b58e;margin:8px 0 13px}
-.pin-keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 16px;max-width:270px;margin:0 auto 17px}
-.pin-keypad button{width:62px;height:56px;justify-self:center;border:1px solid #765c31;border-radius:18px;background:linear-gradient(145deg,#211d17,#111114);color:#f9e8c1;font-size:20px;font-weight:600;box-shadow:inset 0 1px #fff1c20d,0 6px 14px #0005;transition:transform .12s,border-color .12s,background .12s}
-.pin-keypad button:active{transform:scale(.94);border-color:#f0cd83;background:linear-gradient(145deg,#40301a,#17130d)}
-.pin-keypad button.key-action{font-size:14px;color:#d4b36e;letter-spacing:.5px}
-.login-unlock{width:100%;min-height:49px;border-radius:14px;letter-spacing:.6px;box-shadow:0 8px 24px #b98a3c2c}
-.login-reset{margin:12px auto 0;display:block;border:0;background:transparent;color:#d5b675;text-decoration:underline;text-underline-offset:4px;font-size:12px;padding:6px 12px}
-.login-footer{text-align:center;border-top:1px solid #6d542d55;margin-top:22px;padding-top:16px;color:#dfc17f;font-size:10px;letter-spacing:2px;display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
-.login-footer i{font-style:normal;color:#9a7639}.login-footer small{display:block;flex-basis:100%;font-size:9px;letter-spacing:1.5px;color:#77716a;margin-top:7px}
-.stat{background:linear-gradient(145deg,#1d1a15,#121215);border-color:#403522;box-shadow:inset 0 1px #fff1c208,0 9px 25px #0003}
-.module{background:linear-gradient(145deg,#1d1a15,#111114);border-color:#443923;box-shadow:inset 0 1px #fff1c208,0 9px 24px #0003;transition:transform .18s,border-color .18s}
-.module:active{transform:scale(.98)}.module:hover{border-color:#b08b4a;transform:translateY(-2px)}
-.hero{box-shadow:inset 0 1px #fff1c20a,0 12px 28px #0003}
-@media(max-width:420px){.login-shell{padding:23px 17px 18px;border-radius:25px}.login-emblem{width:55px;height:55px}.login-wordmark{font-size:33px}.pin-keypad{gap:9px 10px}.pin-keypad button{width:58px;height:53px;border-radius:16px}}
-
-
-/* LIFORA premium profile and reminders */
-.profile-open{display:flex;align-items:center;gap:8px;border:1px solid #6f5934;background:#17140f;color:#f2d99b;border-radius:14px;padding:7px 11px}
-.profile-open img,.profile-avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1px solid #b58e4c;background:#272017;display:grid;place-items:center}
-.profile-modal{position:fixed;inset:0;background:#000b;z-index:30;display:grid;place-items:center;padding:18px;backdrop-filter:blur(8px)}
-.profile-card{width:min(460px,100%);max-height:90vh;overflow:auto;border:1px solid #80683d;border-radius:24px;background:linear-gradient(145deg,#211d16,#101013);padding:22px;box-shadow:0 24px 80px #000b}
-.profile-card h3{margin:0 0 15px;color:#f2d99b}.profile-avatar-wrap{display:flex;justify-content:center;margin:8px 0 15px}.profile-avatar{width:82px;height:82px;font-size:30px}.profile-card .field{margin-bottom:12px}.profile-card .tools{margin-top:10px}
-.reminder-time-wrap{display:none}.reminder-time-wrap.show{display:block}
-.greeting-name{display:block;color:#f2d99b;font-size:.72em;margin-top:4px}
-@media(max-width:520px){.profile-open span{display:none}.profile-open{padding:7px}.top .tools{gap:6px}}
-
-
-.support-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.faq-item{border-bottom:1px solid var(--line);padding:12px 0}.faq-item summary{cursor:pointer;color:var(--gold2);font-weight:650}.faq-item p{color:var(--muted);font-size:13px}.support-history-item{padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.support-history-item small{display:block;color:var(--muted)}
-
-
-/* LIFORA 2026 premium dashboard experience */
-:root{--bg:#08090d;--panel:#11141b;--panel2:#171b24;--gold:#d9b66f;--gold2:#f5dfaa;--muted:#9ca3b1;--line:rgba(220,190,130,.16);--white:#f7f4ed}
-body{background:radial-gradient(ellipse at 12% -10%,rgba(98,76,39,.24),transparent 34%),radial-gradient(ellipse at 100% 28%,rgba(40,72,91,.17),transparent 32%),linear-gradient(160deg,#090b10,#0b0d12 58%,#090a0e);background-attachment:fixed}
-.wrap{max-width:1160px;padding:22px 20px 112px}
-.top{padding:11px 14px;border:1px solid rgba(225,197,143,.13);border-radius:20px;background:rgba(16,19,26,.76);backdrop-filter:blur(20px);box-shadow:0 12px 36px #0003;margin-bottom:20px}
-.brand h1{font-size:20px;letter-spacing:4px;color:#f4dfb0}.brand small{font-size:10px;letter-spacing:1.4px;color:#a9a08e}
-.lifora-hero{position:relative;isolation:isolate;overflow:hidden;min-height:248px;padding:24px 26px 18px;border:1px solid rgba(226,190,117,.35);border-radius:28px;background:radial-gradient(ellipse at 82% 16%,rgba(201,162,88,.19),transparent 34%),linear-gradient(120deg,#211d17 0%,#171820 52%,#111923 100%);box-shadow:0 22px 55px #0005,inset 0 1px rgba(255,255,255,.08);display:flex;flex-direction:column;justify-content:space-between}
-.lifora-hero:before{content:"✧";position:absolute;z-index:-1;right:7%;top:10px;font:180px/1 Georgia,serif;color:rgba(239,208,147,.08);transform:rotate(12deg)}
-.lifora-hero:after{content:"";position:absolute;z-index:-1;width:210px;height:210px;right:9%;bottom:-145px;border:1px solid rgba(235,199,130,.22);border-radius:50%;box-shadow:0 0 0 22px rgba(235,199,130,.035),0 0 0 46px rgba(235,199,130,.025)}
-.hero-topline,.hero-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}.hero-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(230,195,127,.24);border-radius:99px;padding:7px 11px;color:#e8d4aa;font-size:10px;font-weight:800;letter-spacing:1.5px;background:#090b1080}.hero-chip i{width:6px;height:6px;border-radius:50%;background:#9cdbad;box-shadow:0 0 12px #9cdbad}.hero-date{font-size:10px;letter-spacing:1.5px;color:#b8b3a9}.hero-copy{max-width:670px;padding:24px 0 20px}.hero-copy .eyebrow{color:#d7b878}.hero-copy h2{font:600 clamp(29px,5vw,43px)/1.12 Georgia,serif;letter-spacing:-.6px;color:#fff4dc;margin:11px 0 9px}.hero-copy .greeting-name{font:500 15px/1.5 Inter,system-ui,sans-serif;letter-spacing:.2px;color:#e0c58f;margin-top:7px}.hero-copy p{max-width:570px;color:#c1c0c1;font-size:14px;line-height:1.7}.hero-bottom{padding-top:13px;border-top:1px solid rgba(226,190,117,.15);color:#bcb3a2;font-size:11px;letter-spacing:.5px}.hero-brand{letter-spacing:3px;color:#e8d3a7;font-weight:800}.hero-brand b{color:#c6a15b}
-.stats{gap:13px;margin:16px 0}.stat{position:relative;overflow:hidden;padding:16px 17px 14px;border-radius:19px;background:linear-gradient(145deg,rgba(26,29,37,.96),rgba(15,17,23,.96));border:1px solid rgba(224,193,133,.15);box-shadow:0 10px 26px #0003}.stat:after{content:"";position:absolute;width:74px;height:74px;right:-31px;top:-34px;border:1px solid rgba(226,190,117,.14);border-radius:50%;box-shadow:0 0 0 12px rgba(226,190,117,.025)}.stat-icon{font-size:18px;color:#e0bf7e;margin-bottom:9px}.stat .name{font-size:10px;letter-spacing:1.3px;color:#aaa99f}.stat .value{font-size:clamp(20px,3vw,25px);margin-top:5px;color:#f2dca8}.stat small{display:block;color:#777f8b;font-size:10px;margin-top:4px}
-.daily-panel{padding:19px;border-radius:22px;border:1px solid rgba(224,193,133,.18);background:linear-gradient(115deg,rgba(25,28,35,.96),rgba(15,20,27,.96));box-shadow:0 14px 34px #0003;margin:16px 0 28px}.daily-heading{display:flex;align-items:center;justify-content:space-between}.daily-heading h3{font:600 21px Georgia,serif;color:#f3e4c4;margin:5px 0 0}.daily-spark{font-size:27px;color:#d9b66f}.daily-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}.daily-item{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid rgba(224,193,133,.12);border-radius:15px;background:rgba(7,10,15,.42)}.daily-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:rgba(216,180,106,.12);color:#e8cb91;font-size:18px}.daily-item b{display:block;color:#f5e4c1;font-size:20px}.daily-item small{display:block;color:#969ba5;font-size:11px}.daily-actions{display:flex;gap:9px;flex-wrap:wrap}.daily-action{border:1px solid rgba(222,188,121,.35);background:linear-gradient(120deg,#d7b46d,#b38c4b);color:#17130c;padding:10px 14px;border-radius:12px;font-size:12px;font-weight:750}.daily-action.secondary{background:rgba(9,12,18,.45);color:#e8d3a7;border-color:rgba(222,188,121,.22)}
-.explore-heading{align-items:flex-end;margin-top:30px}.explore-heading h3{font:600 23px Georgia,serif;color:#f1e3c6;margin:5px 0 0}.explore-heading .eyebrow{font-size:9px}.explore-heading .pill{background:rgba(218,183,112,.1);border:1px solid rgba(218,183,112,.18);letter-spacing:1px;font-size:9px}
-.space-group{margin:16px 0 23px;padding:15px;border:1px solid rgba(220,190,130,.12);border-radius:22px;background:linear-gradient(145deg,rgba(20,23,30,.65),rgba(12,15,21,.5))}
-.space-title{margin:0 0 12px}.space-title h3{font:600 21px Georgia,serif;color:#f1e3c6;margin:5px 0 0}.space-group .modules{grid-template-columns:1fr}.space-group .module{min-height:94px;display:grid;grid-template-columns:46px 1fr;grid-template-rows:auto auto;column-gap:12px;align-content:center;align-items:center}.space-group .module .ico{grid-row:1/3;grid-column:1}.space-group .module strong{margin:0;grid-column:2}.space-group .module small{grid-column:2}.payment-field{min-width:0}
-.modules{gap:13px}.module{position:relative;overflow:hidden;min-height:136px;padding:17px;border-radius:19px;background:linear-gradient(145deg,rgba(28,30,38,.98),rgba(14,17,23,.98));border:1px solid rgba(220,190,130,.15);box-shadow:0 10px 24px #0002}.module:after{content:"↗";position:absolute;right:13px;top:12px;color:rgba(226,190,117,.42);font-size:13px}.module .ico{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:rgba(216,180,106,.1);border:1px solid rgba(216,180,106,.12);font-size:20px}.module strong{font-size:14px;margin:12px 0 4px}.module small{font-size:11px;color:#9da3ad}.module:hover{background:linear-gradient(145deg,#29251d,#151923);border-color:rgba(220,190,130,.5)}
-.panel{border-radius:20px;background:linear-gradient(145deg,rgba(24,27,34,.96),rgba(15,17,23,.96));border-color:rgba(220,190,130,.15);box-shadow:0 12px 30px #0002}.section-head h3{color:#f0e2c6}.bottomnav{background:rgba(12,15,21,.91);border-top:1px solid rgba(220,190,130,.16);backdrop-filter:blur(22px);padding-top:11px}.bottomnav button{min-width:68px}.bottomnav button.active{background:rgba(216,180,106,.14);color:#f0d69f}
-@media(max-width:700px){.wrap{padding:12px 13px 110px}.top{padding:9px 10px;border-radius:17px;margin-bottom:14px}.brand{gap:8px}.brand h1{font-size:17px}.brand small{font-size:9px}.top .btn{padding:9px 10px;font-size:11px}.lifora-hero{min-height:240px;padding:18px;border-radius:23px}.hero-copy{padding:23px 0 19px}.hero-copy h2{font-size:31px}.hero-copy p{font-size:12px}.hero-date{font-size:8px}.stats{gap:9px}.stat{padding:13px;border-radius:16px}.stat .value{font-size:21px}.daily-panel{padding:15px;border-radius:19px}.daily-grid{gap:8px}.daily-item{padding:10px;gap:8px}.daily-item small{font-size:10px}.modules{gap:9px}.module{min-height:130px;padding:13px;border-radius:16px}.module .ico{width:37px;height:37px}.explore-heading h3{font-size:21px}}
-@media(max-width:380px){.hero-copy h2{font-size:27px}.hero-chip{font-size:8px}.daily-action{font-size:10px;padding:9px}.daily-item{align-items:flex-start;flex-direction:column}.module{min-height:120px}}
-
-/* Dedicated full-screen section pages */
-.section-page{position:fixed;inset:0;z-index:25;display:none;overflow:auto;background:radial-gradient(ellipse at 90% 0%,rgba(174,135,67,.14),transparent 35%),linear-gradient(160deg,#090b10,#0d1017);padding:calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
-.section-page.open{display:block}.section-shell{max-width:900px;margin:0 auto}.section-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:10px 0 16px;background:rgba(9,11,16,.92);backdrop-filter:blur(18px);border-bottom:1px solid rgba(220,190,130,.16)}
-.section-back{border:1px solid rgba(220,190,130,.25);border-radius:12px;background:#171a21;color:#f1d69e;padding:10px 13px}.section-heading{font:600 26px Georgia,serif;color:#f5e4c2;margin:20px 0 5px}.section-subtitle{color:#9ca3b1;font-size:13px;margin:0 0 18px}.section-toolbar{display:flex;gap:9px;margin:14px 0}.section-toolbar .field{flex:1}.section-records{border:1px solid rgba(220,190,130,.16);border-radius:18px;background:#11141b;padding:8px 15px}.section-page .record{padding:15px 0}
-
-
-/* First-registration Terms & Conditions gate */
-.terms-screen{position:fixed;inset:0;z-index:40;overflow:auto;padding:24px 16px;background:radial-gradient(ellipse at 50% 0%,#302619 0,#0b0c11 65%);display:grid;place-items:center}
-.terms-card{width:min(620px,100%);max-height:calc(100vh - 48px);overflow:auto;border:1px solid rgba(221,184,111,.45);border-radius:24px;padding:24px;background:linear-gradient(145deg,#1b1915,#101218);box-shadow:0 25px 80px #0009}
-.terms-card h2{font:600 27px Georgia,serif;color:#f5dfaa;margin:8px 0}
-.terms-card p,.terms-card li{color:#c2c2c5;font-size:13px;line-height:1.65}
-.terms-read{display:block;margin:16px 0;padding:13px;border:1px solid rgba(220,190,130,.2);border-radius:14px;background:#0d1017;color:#e8d3a7}
-.terms-read summary{cursor:pointer;font-weight:700}
-.terms-read h3{font-size:14px;color:#f2d99b;margin:14px 0 4px}
-.terms-agree{display:flex;align-items:flex-start;gap:10px;margin:18px 0;color:#f0e5cd;font-size:13px;line-height:1.5}
-.terms-agree input{width:19px;height:19px;accent-color:#d8b46a;flex-shrink:0;margin-top:1px}
-.terms-actions{display:flex;gap:10px;flex-wrap:wrap}
-.terms-actions .btn{flex:1;min-width:150px}
-.terms-actions .btn:disabled{opacity:.4;cursor:not-allowed}
-.terms-language{display:flex;gap:8px;margin:14px 0 4px}.terms-language button{flex:1;border:1px solid rgba(220,190,130,.28);border-radius:11px;background:#11141b;color:#e8d3a7;padding:10px;font-weight:700}.terms-language button.active{background:linear-gradient(120deg,#d7b46d,#b38c4b);color:#17130c;border-color:#d7b46d}
-#termsKannada{font-family:system-ui,"Noto Sans Kannada",sans-serif}#termsKannada p{line-height:1.85}
-
-
-
-.app-update-check{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:-16px 0 18px;padding:9px 12px;border:1px solid rgba(216,180,106,.14);border-radius:12px;background:rgba(20,20,23,.7);color:var(--muted);font-size:12px}
-.app-update-check button{border:0;background:transparent;color:var(--gold2);font-weight:700;padding:5px}
-.app-update{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:-8px 0 20px;padding:15px;border:1px solid rgba(139,214,165,.45);border-radius:16px;background:linear-gradient(120deg,rgba(139,214,165,.12),rgba(216,180,106,.08))}
-.app-update strong{display:block;color:var(--gold2);font-size:14px}.app-update small{display:block;color:var(--muted);margin-top:4px;font-size:12px}
-.app-update .btn{white-space:nowrap}
-@media(max-width:520px){.app-update{align-items:flex-start;flex-direction:column}.app-update .btn{width:100%}}
-
-/* LIFORA guided app tour */
-.tour-overlay{position:fixed;inset:0;z-index:10050;background:rgba(5,5,8,.78);backdrop-filter:blur(9px);display:grid;place-items:center;padding:18px}
-.tour-card{width:min(440px,100%);border:1px solid rgba(216,180,106,.55);border-radius:26px;padding:25px 22px 20px;background:linear-gradient(150deg,#211d17,#111114 72%);box-shadow:0 28px 90px #000b,inset 0 1px rgba(255,235,190,.12);color:#f7f5f0}
-.tour-brand{display:flex;align-items:center;justify-content:space-between;color:#d8b46a;font-size:11px;font-weight:800;letter-spacing:2px}
-.tour-step-count{color:#aaa5a0;letter-spacing:.5px;font-weight:600}
-.tour-progress{height:5px;border-radius:99px;background:#343036;margin:15px 0 22px;overflow:hidden}.tour-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#b18a43,#f2d99b);transition:width .2s}
-.tour-icon{width:58px;height:58px;display:grid;place-items:center;border-radius:18px;background:#332919;border:1px solid #735a31;font-size:27px;margin-bottom:15px}
-.tour-card h2{font-size:23px;line-height:1.25;margin:0 0 8px;color:#fff2d5}.tour-card p{font-size:14px;line-height:1.65;color:#c2bdaf;margin:0;white-space:pre-line}.tour-kannada{color:#f0d9a9!important;margin-bottom:7px!important;font-weight:600}
-.tour-actions{display:flex;align-items:center;gap:9px;margin-top:24px}.tour-actions .btn{flex:1}.tour-actions .tour-skip{flex:0 0 auto;padding:10px 12px}
-@media(max-width:380px){.tour-card{padding:21px 17px}.tour-card h2{font-size:21px}}
-
-
-/* LIFORA English welcome screen */
-.welcome-screen{min-height:100svh;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;padding:28px 20px;background:radial-gradient(ellipse at 50% 18%,#3a2c19 0,transparent 43%),linear-gradient(155deg,#10131b,#08090d 72%)}
-.welcome-screen:before,.welcome-screen:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(226,190,117,.17);border-radius:50%;width:300px;height:300px;box-shadow:0 0 0 35px rgba(226,190,117,.025),0 0 0 75px rgba(226,190,117,.018)}
-.welcome-screen:before{top:-205px;right:-115px}.welcome-screen:after{bottom:-225px;left:-140px}
-.welcome-card{width:min(460px,100%);text-align:center;padding:42px 27px 30px;border:1px solid rgba(226,190,117,.42);border-radius:30px;background:linear-gradient(150deg,rgba(31,28,23,.94),rgba(13,15,21,.97));box-shadow:0 28px 90px #0009,inset 0 1px rgba(255,255,255,.08)}
-.welcome-emblem{width:94px;height:94px;margin:0 auto 19px;border:1px solid #b9914b;border-radius:27px;overflow:hidden;background:#080809;box-shadow:0 0 38px #d8ae5c2b}.welcome-emblem img{width:100%;height:100%;object-fit:cover}
-.welcome-wordmark{font:700 39px/1 Georgia,serif;letter-spacing:6px;color:#f2d18b}.welcome-kicker{margin-top:11px;font-size:10px;letter-spacing:2.5px;color:#bba16e}
-.welcome-rule{display:flex;align-items:center;justify-content:center;gap:13px;margin:25px 0;color:#d6b36d}.welcome-rule span{width:65px;height:1px;background:linear-gradient(90deg,transparent,#b58a43)}
-.welcome-card h1{font:600 clamp(27px,6vw,34px)/1.2 Georgia,serif;color:#fff4db;margin:0 0 12px}.welcome-card p{color:#b9b4a9;font-size:14px;line-height:1.7;margin:0 auto 27px;max-width:330px}
-.welcome-card .btn{width:100%;min-height:52px;border-radius:15px;letter-spacing:1px}.welcome-powered{margin-top:25px;color:#9b8b6c;font-size:9px;letter-spacing:1.8px}
-.welcome-card{animation:liforaWelcomeIn .75s ease both}@keyframes liforaWelcomeIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(max-width:390px){.welcome-card{padding:34px 20px 25px}.welcome-emblem{width:78px;height:78px}.welcome-wordmark{font-size:34px}}
-
+:root{color-scheme:dark;--bg:#10121b;--surface:#191c28;--surface2:#202434;--text:#f4f4fb;--muted:#a3a6b8;--line:#303449;--primary:#9a83ff;--cyan:#6bd9d0;--gold:#f2c879;--red:#ff8293;--green:#73d8a4;--shadow:0 18px 50px #0003}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#34305a 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}body.light{color-scheme:light;--bg:#f4f5fb;--surface:#fff;--surface2:#f0f1f8;--text:#202236;--muted:#6d7187;--line:#e4e5ef;--shadow:0 14px 40px #36365b12;background:radial-gradient(ellipse at 85% -10%,#e0dcff 0,transparent 38%),var(--bg)}button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}.shell{max-width:1120px;padding:20px 20px 108px;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0 20px}.brand{display:flex;align-items:center;gap:11px}.mark{width:44px;height:44px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,var(--primary),#6c58d7);color:white;font-size:23px;box-shadow:0 8px 24px #7861ed55}.brand b{display:block;font-size:18px;letter-spacing:2px}.brand small{color:var(--muted);font-size:10px;letter-spacing:1.5px}.actions{display:flex;gap:9px;align-items:center}.icon-btn,.soft-btn{border:1px solid var(--line);border-radius:13px;background:var(--surface);padding:10px 12px}.icon-btn{width:43px;height:43px}.primary{border:0;border-radius:13px;background:linear-gradient(135deg,var(--primary),#7059df);color:#fff;font-weight:750;padding:12px 16px;box-shadow:0 8px 24px #7861ed40}.hero{position:relative;overflow:hidden;padding:28px;border:1px solid #a798ff55;border-radius:26px;background:linear-gradient(118deg,#282449,#222d43 65%,#1d3941);box-shadow:var(--shadow)}.hero:after{content:"✦";position:absolute;right:6%;top:-39px;font-size:190px;color:#ffffff0b;pointer-events:none}.eyebrow{font-size:10px;letter-spacing:1.8px;font-weight:800;color:var(--cyan)}.hero h1{font-size:clamp(28px,5vw,39px);line-height:1.12;margin:10px 0 8px;max-width:620px}.hero p{margin:0;color:#d0d1e0;max-width:540px}.hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;position:relative;z-index:1}.date-chip{white-space:nowrap;padding:9px 12px;border:1px solid #ffffff24;background:#ffffff0c;border-radius:99px;color:#e5e1ff;font-size:12px}.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:15px 0}.card{background:var(--surface);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}.stat{padding:16px}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{color:var(--primary);font-size:18px}.stat strong{display:block;font-size:24px;margin-top:8px}.stat small{color:var(--muted)}.columns{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.8fr);gap:14px;margin-top:14px}.section{padding:18px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.section-head h2{font-size:17px;margin:0}.section-head p{font-size:12px;margin:3px 0 0;color:var(--muted)}.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.quick{border:1px solid var(--line);border-radius:15px;background:var(--surface2);padding:12px 9px;text-align:left;transition:transform .16s,border-color .16s}.quick:hover{transform:translateY(-2px);border-color:var(--primary)}.quick i{font-style:normal;font-size:20px;display:block;margin-bottom:8px}.quick b{font-size:12px}.task-list,.record-list{display:grid;gap:9px}.task,.record{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface2)}.task input{accent-color:var(--primary);width:18px;height:18px}.task-text{flex:1;min-width:0}.task-text b,.record-main b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.task-text small,.record-main small{display:block;color:var(--muted);font-size:11px}.task.done .task-text b{text-decoration:line-through;color:var(--muted)}.record-main{flex:1;min-width:0}.record-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:12px;background:#9a83ff1c;font-size:18px}.tag{border-radius:99px;padding:4px 8px;background:#9a83ff1a;color:var(--primary);font-size:10px;font-weight:700;white-space:nowrap}.record-tools{display:flex;gap:5px}.tiny{border:0;background:transparent;padding:6px;color:var(--muted)}.toolbar{display:flex;gap:8px;margin-bottom:12px}.field{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--surface2);padding:11px 12px;color:var(--text);outline:none}.field:focus{border-color:var(--primary);box-shadow:0 0 0 3px #9a83ff22}.toolbar .field:first-child{flex:1}.toolbar select{width:auto;min-width:112px}.goal{margin:12px 0}.goal-row{display:flex;justify-content:space-between;gap:10px;font-size:12px}.goal-row small{color:var(--muted)}.progress{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:8px}.progress span{height:100%;display:block;border-radius:inherit;background:linear-gradient(90deg,var(--primary),var(--cyan))}.insight{display:grid;grid-template-columns:1fr 1fr;gap:10px}.insight-box{padding:13px;background:var(--surface2);border-radius:14px}.insight-box small{color:var(--muted)}.insight-box b{display:block;font-size:19px;margin-top:5px}.bar{height:8px;border-radius:9px;background:var(--surface2);overflow:hidden;margin-top:8px}.bar span{display:block;height:100%;background:var(--cyan)}.empty{text-align:center;padding:24px 12px;color:var(--muted);font-size:13px}.bottomnav{position:fixed;z-index:4;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:5px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(18px);border-top:1px solid var(--line)}.bottomnav button{flex:1;max-width:160px;border:0;border-radius:13px;background:transparent;padding:9px 4px;color:var(--muted);font-size:11px}.bottomnav button.active{background:#9a83ff1b;color:var(--primary);font-weight:750}.fab{position:fixed;right:max(22px,calc((100vw - 1120px)/2));bottom:82px;z-index:3;width:58px;height:58px;border:0;border-radius:20px;background:linear-gradient(140deg,var(--primary),#6e58d9);color:white;font-size:27px;box-shadow:0 10px 30px #7861ed66}.modal{position:fixed;inset:0;z-index:10;background:#080912b8;backdrop-filter:blur(7px);display:grid;place-items:center;padding:16px}.dialog{width:min(500px,100%);max-height:90vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow)}.dialog h2{margin:0 0 15px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.form-grid label{display:block;font-size:11px;color:var(--muted);margin:0 0 5px}.wide{grid-column:1/-1}.dialog-actions{display:flex;gap:9px;justify-content:flex-end;margin-top:16px}.toast{position:fixed;z-index:15;bottom:90px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:11px 16px;border-radius:12px;box-shadow:var(--shadow);font-size:13px}.hidden{display:none!important}.subtle{color:var(--muted);font-size:12px}.focus-ring:focus-visible,button:focus-visible{outline:3px solid #9a83ff88;outline-offset:2px}
+@media(max-width:760px){.shell{padding:12px 13px 104px}.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.columns{grid-template-columns:1fr}.hero{padding:22px 19px}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.brand b{font-size:16px}.actions .primary{padding:10px 12px;font-size:12px}.hero-row{display:block}.date-chip{display:inline-block;margin-top:16px}}@media(max-width:400px){.stat{padding:12px}.stat strong{font-size:20px}.icon-btn{width:39px;height:39px}.brand small{font-size:8px}.section{padding:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div id="welcomeView" class="welcome-screen">
- <main class="welcome-card">
-  <div class="welcome-emblem"><img src="lifora-icon.svg" alt="LIFORA app icon"></div>
-  <div class="welcome-wordmark">LIFORA</div>
-  <div class="welcome-kicker">YOUR LIFE. ORGANIZED.</div>
-  <div class="welcome-rule"><span></span>✦<span></span></div>
-  <h1>Welcome to LIFORA</h1>
-  <p>Your personal space to organize your everyday life. Keep your important records, reminders and details together in one simple place.</p>
-  <button class="btn" type="button" onclick="continueFromLiforaWelcome()">GET STARTED&nbsp; →</button>
-  <div class="welcome-powered">POWERED BY VIDYA RAHUL TECH SOLUTIONS</div>
- </main>
-</div>
-<div id="loginView" class="login-screen hidden"><main class="login-shell">
-<div class="login-brand-mark"><div class="login-emblem"><img src="lifora-icon.svg" alt="LIFORA"></div><div class="login-wordmark">LIFORA</div><div class="login-tagline">YOUR LIFE. ORGANIZED.</div><div class="login-divider"><span></span> ✦ <span></span></div></div>
-<div class="login-content"><div class="login-kicker">PRIVATE LIFE ORGANIZER</div><h2 id="authTitle">Welcome to LIFORA</h2><p id="authDesc">Sign in with your email and password.</p>
-<form id="emailLoginForm"><div id="registerNameWrap" class="hidden"><label for="registerName">Your Name</label><input class="field" id="registerName" type="text" maxlength="50" autocomplete="name" placeholder="Enter your name"></div><label for="liforaEmail">Email address</label><input class="field" id="liforaEmail" type="email" autocomplete="email" placeholder="you@example.com" required><label for="liforaPassword">Password</label><input class="field" id="liforaPassword" type="password" autocomplete="current-password" placeholder="Enter password" minlength="6" required><button class="btn login-unlock" id="emailLoginBtn" type="submit">Sign In</button></form>
-<button class="login-reset" id="forgotPasswordBtn" type="button">Forgot Password?</button><button class="login-reset" id="createAccountBtn" type="button">Create New Account</button><div id="authStatus" class="pin-status" role="status" aria-live="polite"></div></div>
-<div class="login-footer"><span>PLAN</span><i>•</i><span>TRACK</span><i>•</i><span>ACHIEVE</span><small>POWERED BY VIDYA RAHUL TECH SOLUTIONS</small></div></main></div>
-<div id="termsView" class="terms-screen hidden">
- <main class="terms-card">
-  <div class="eyebrow">WELCOME TO LIFORA</div>
-  <h2>Terms &amp; Conditions / ನಿಯಮಗಳು ಮತ್ತು ಷರತ್ತುಗಳು</h2>
-  <p id="termsIntro">Please read these terms before using LIFORA. You must accept them once after creating your account.</p>
-  <div class="terms-language" role="group" aria-label="Terms language">
-   <button type="button" id="termsEnglishBtn" class="active" aria-pressed="true" onclick="setTermsLanguage('en')">English</button>
-   <button type="button" id="termsKannadaBtn" aria-pressed="false" onclick="setTermsLanguage('kn')">ಕನ್ನಡ</button>
-  </div>
-  <details class="terms-read">
-   <summary id="termsReadSummary">Read Full Terms &amp; Conditions</summary>
-   <div id="termsEnglish">
-    <h3>1. About LIFORA</h3><p>LIFORA is a personal organization app designed to help you manage records such as documents, bills, payments, income, expenses, reminders and family information.</p>
-    <h3>2. Your account</h3><p>You are responsible for providing accurate account information, keeping your password secure and all activity carried out through your account. Contact support if you suspect unauthorized access.</p>
-    <h3>3. Your information and content</h3><p>You remain responsible for the information, files and records you add. Keep your own copies of important documents. Do not upload unlawful, harmful or third-party information unless you have the right to do so.</p>
-    <h3>4. Storage and cloud backup</h3><p>Some information may be stored on your device and, when cloud sync is enabled, in your account's cloud backup. Syncing depends on internet access and service availability. Do not assume that every item has synced until the app confirms it.</p>
-    <h3>5. Reminders and notifications</h3><p>Reminders depend on device settings, permissions, battery controls and operating-system behavior. LIFORA cannot guarantee that every reminder or notification will be delivered at an exact time. Do not rely on the app for emergency or critical alerts.</p>
-    <h3>6. Acceptable use</h3><p>Use LIFORA lawfully. Do not attempt to disrupt, reverse engineer, misuse or gain unauthorized access to the app, its services or another person's account.</p>
-    <h3>7. Availability and updates</h3><p>Features may change, be temporarily unavailable or require updates. We may improve, modify or discontinue features to maintain or improve the app.</p>
-    <h3>8. Important limitation</h3><p>LIFORA is an organizational tool, not a substitute for professional, legal, financial or medical advice. To the extent permitted by applicable law, the app is provided without a guarantee that it will always be uninterrupted or error-free. You are responsible for maintaining independent backups of important information.</p>
-    <h3>9. Support</h3><p>For app support, contact us through WhatsApp at +91 89702 40304.</p>
-    <h3>10. Changes and acceptance</h3><p>These terms may be updated when the app changes. If a new version requires acceptance, the app will ask you to review it. By ticking the box and continuing, you confirm that you have read and agree to these Terms &amp; Conditions.</p>
-    <p><strong>Terms version: 1.0 · Effective: 14 November 2026</strong></p>
-   </div>
-   <div id="termsKannada" class="hidden" lang="kn">
-    <h3>1. LIFORA ಕುರಿತು</h3><p>LIFORA ವೈಯಕ್ತಿಕ ಮಾಹಿತಿಯನ್ನು ವ್ಯವಸ್ಥಿತವಾಗಿ ನಿರ್ವಹಿಸಲು ಸಹಾಯ ಮಾಡುವ ಆಪ್ ಆಗಿದೆ. ದಾಖಲೆಗಳು, ಬಿಲ್‌ಗಳು, ಪಾವತಿಗಳು, ಆದಾಯ, ಖರ್ಚುಗಳು, ಜ್ಞಾಪನೆಗಳು ಮತ್ತು ಕುಟುಂಬದ ಮಾಹಿತಿಯನ್ನು ನಿರ್ವಹಿಸಲು ಇದು ಸಹಾಯ ಮಾಡುತ್ತದೆ.</p>
-    <h3>2. ನಿಮ್ಮ ಖಾತೆ</h3><p>ನಿಮ್ಮ ಖಾತೆಯ ಮಾಹಿತಿಯನ್ನು ಸರಿಯಾಗಿ ನೀಡುವುದು, ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು ಸುರಕ್ಷಿತವಾಗಿಡುವುದು ಮತ್ತು ನಿಮ್ಮ ಖಾತೆಯ ಮೂಲಕ ನಡೆಯುವ ಚಟುವಟಿಕೆಗಳಿಗೆ ನೀವೇ ಜವಾಬ್ದಾರರು. ಅನುಮತಿಯಿಲ್ಲದ ಪ್ರವೇಶದ ಅನುಮಾನವಿದ್ದರೆ ಬೆಂಬಲವನ್ನು ಸಂಪರ್ಕಿಸಿ.</p>
-    <h3>3. ನಿಮ್ಮ ಮಾಹಿತಿ ಮತ್ತು ವಿಷಯ</h3><p>ನೀವು ಸೇರಿಸುವ ಮಾಹಿತಿ, ಫೈಲ್‌ಗಳು ಮತ್ತು ದಾಖಲೆಗಳಿಗೆ ನೀವೇ ಜವಾಬ್ದಾರರು. ಮುಖ್ಯ ದಾಖಲೆಗಳ ಪ್ರತಿಗಳನ್ನು ನಿಮ್ಮಲ್ಲಿಯೂ ಇಟ್ಟುಕೊಳ್ಳಿ. ಕಾನೂನುಬಾಹಿರ ಅಥವಾ ಹಾನಿಕಾರಕ ಮಾಹಿತಿಯನ್ನು, ಅಥವಾ ಹಕ್ಕಿಲ್ಲದ ಇತರರ ಮಾಹಿತಿಯನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಬೇಡಿ.</p>
-    <h3>4. ಸಂಗ್ರಹಣೆ ಮತ್ತು ಕ್ಲೌಡ್ ಬ್ಯಾಕಪ್</h3><p>ಕೆಲವು ಮಾಹಿತಿ ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ ಮತ್ತು ಕ್ಲೌಡ್ ಸಿಂಕ್ ಸಕ್ರಿಯವಾಗಿದ್ದರೆ ನಿಮ್ಮ ಖಾತೆಯ ಕ್ಲೌಡ್ ಬ್ಯಾಕಪ್‌ನಲ್ಲಿ ಸಂಗ್ರಹವಾಗಬಹುದು. ಸಿಂಕ್ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಮತ್ತು ಸೇವೆಯ ಲಭ್ಯತೆಯನ್ನು ಅವಲಂಬಿಸಿರುತ್ತದೆ. ಆಪ್ ಸಿಂಕ್ ಆಗಿದೆ ಎಂದು ದೃಢಪಡಿಸುವವರೆಗೆ ಎಲ್ಲ ಮಾಹಿತಿಯೂ ಸಿಂಕ್ ಆಗಿದೆ ಎಂದು ಊಹಿಸಬೇಡಿ.</p>
-    <h3>5. ಜ್ಞಾಪನೆಗಳು ಮತ್ತು ಅಧಿಸೂಚನೆಗಳು</h3><p>ಜ್ಞಾಪನೆಗಳು ಸಾಧನದ ಸೆಟ್ಟಿಂಗ್‌ಗಳು, ಅನುಮತಿಗಳು, ಬ್ಯಾಟರಿ ನಿಯಂತ್ರಣಗಳು ಮತ್ತು ಆಪರೇಟಿಂಗ್ ಸಿಸ್ಟಮ್‌ನ ಕಾರ್ಯವಿಧಾನವನ್ನು ಅವಲಂಬಿಸಿರುತ್ತವೆ. ಪ್ರತಿಯೊಂದು ಜ್ಞಾಪನೆ ಅಥವಾ ಅಧಿಸೂಚನೆಯೂ ನಿಖರ ಸಮಯಕ್ಕೆ ತಲುಪುತ್ತದೆ ಎಂದು LIFORA ಖಚಿತಪಡಿಸುವುದಿಲ್ಲ. ತುರ್ತು ಅಥವಾ ಅತ್ಯಂತ ಮಹತ್ವದ ಎಚ್ಚರಿಕೆಗಳಿಗೆ ಈ ಆಪ್ ಮೇಲೆ ಮಾತ್ರ ಅವಲಂಬಿಸಬೇಡಿ.</p>
-    <h3>6. ಸ್ವೀಕಾರಾರ್ಹ ಬಳಕೆ</h3><p>LIFORA ಅನ್ನು ಕಾನೂನುಬದ್ಧವಾಗಿ ಬಳಸಿ. ಆಪ್ ಅಥವಾ ಅದರ ಸೇವೆಗಳಿಗೆ ಅಡ್ಡಿಪಡಿಸುವುದು, ರಿವರ್ಸ್ ಎಂಜಿನಿಯರಿಂಗ್ ಮಾಡುವುದು, ದುರುಪಯೋಗ ಮಾಡುವುದು ಅಥವಾ ಇತರರ ಖಾತೆಗೆ ಅನುಮತಿಯಿಲ್ಲದೆ ಪ್ರವೇಶಿಸುವ ಪ್ರಯತ್ನ ಮಾಡಬೇಡಿ.</p>
-    <h3>7. ಲಭ್ಯತೆ ಮತ್ತು ನವೀಕರಣಗಳು</h3><p>ವೈಶಿಷ್ಟ್ಯಗಳು ಬದಲಾಗಬಹುದು, ತಾತ್ಕಾಲಿಕವಾಗಿ ಲಭ್ಯವಿಲ್ಲದಿರಬಹುದು ಅಥವಾ ನವೀಕರಣ ಅಗತ್ಯವಿರಬಹುದು. ಆಪ್ ಅನ್ನು ಸುಧಾರಿಸಲು ಕೆಲವು ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ಬದಲಾಯಿಸಬಹುದು ಅಥವಾ ಸ್ಥಗಿತಗೊಳಿಸಬಹುದು.</p>
-    <h3>8. ಪ್ರಮುಖ ಮಿತಿ</h3><p>LIFORA ಮಾಹಿತಿ ವ್ಯವಸ್ಥಿತಗೊಳಿಸುವ ಸಾಧನ ಮಾತ್ರ; ಇದು ವೃತ್ತಿಪರ, ಕಾನೂನು, ಹಣಕಾಸು ಅಥವಾ ವೈದ್ಯಕೀಯ ಸಲಹೆಗೆ ಪರ್ಯಾಯವಲ್ಲ. ಅನ್ವಯಿಸುವ ಕಾನೂನು ಅನುಮತಿಸುವ ಮಟ್ಟಿಗೆ, ಆಪ್ ಯಾವಾಗಲೂ ನಿರಂತರವಾಗಿ ಅಥವಾ ದೋಷರಹಿತವಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ ಎಂಬ ಖಾತರಿ ಇಲ್ಲ. ಮುಖ್ಯ ಮಾಹಿತಿಯ ಸ್ವತಂತ್ರ ಬ್ಯಾಕಪ್‌ಗಳನ್ನು ಇಟ್ಟುಕೊಳ್ಳುವುದು ನಿಮ್ಮ ಜವಾಬ್ದಾರಿ.</p>
-    <h3>9. ಬೆಂಬಲ</h3><p>ಆಪ್‌ಗೆ ಸಂಬಂಧಿಸಿದ ಸಹಾಯಕ್ಕಾಗಿ WhatsApp ಮೂಲಕ +91 89702 40304 ಸಂಖ್ಯೆಯನ್ನು ಸಂಪರ್ಕಿಸಿ.</p>
-    <h3>10. ಬದಲಾವಣೆಗಳು ಮತ್ತು ಒಪ್ಪಿಗೆ</h3><p>ಆಪ್‌ನಲ್ಲಿ ಬದಲಾವಣೆಗಳಾದಾಗ ಈ ನಿಯಮಗಳನ್ನು ನವೀಕರಿಸಬಹುದು. ಹೊಸ ಆವೃತ್ತಿಗೆ ಮತ್ತೆ ಒಪ್ಪಿಗೆ ಅಗತ್ಯವಿದ್ದರೆ, ಅದನ್ನು ಓದಿ ಪರಿಶೀಲಿಸಲು ಆಪ್ ಕೇಳುತ್ತದೆ. ಚೆಕ್‌ಬಾಕ್ಸ್ ಆಯ್ಕೆಮಾಡಿ ಮುಂದುವರಿಯುವ ಮೂಲಕ, ನೀವು ಈ ನಿಯಮಗಳನ್ನು ಓದಿ ಒಪ್ಪಿಕೊಂಡಿದ್ದೀರಿ ಎಂದು ದೃಢಪಡಿಸುತ್ತೀರಿ.</p>
-    <p><strong>ನಿಯಮಗಳ ಆವೃತ್ತಿ: 1.0 · ಜಾರಿಗೆ ಬಂದ ದಿನಾಂಕ: 14 ನವೆಂಬರ್ 2026</strong></p>
-   </div>
-  </details>
-  <label class="terms-agree"><input id="termsAgree" type="checkbox"><span id="termsAgreeText">I have read and agree to the Terms &amp; Conditions.</span></label>
-  <div class="terms-actions"><button id="acceptTermsBtn" class="btn" type="button" disabled onclick="acceptLiforaTerms()">Agree &amp; Continue</button><button id="termsSignOutBtn" class="btn secondary" type="button" onclick="logout()">Sign Out</button></div>
-  <p id="termsStatus" role="status" aria-live="polite"></p>
- </main>
-</div>
-<div id="appView" class="hidden">
- <div class="wrap">
-  <header class="top"><div class="brand"><div class="logo"><img src="lifora-icon.svg" alt="LIFORA"></div><div><h1>LIFORA</h1><small>YOUR LIFE. ORGANIZED.</small></div></div><div class="tools"><button class="profile-open" type="button" onclick="openProfile()" aria-label="Open profile"><img id="headerAvatar" src="lifora-icon.svg" alt=""><span id="headerProfileName">Profile</span></button><button class="btn secondary" type="button" onclick="startAppTour(true)">ⓘ App Guide</button><button class="btn ghost" onclick="showForm()">＋ Add New</button><button class="btn secondary" onclick="logout()">Lock</button></div></header>
-  <div id="cloudSyncStatus" class="cloud-status" role="status">Cloud backup: Connecting…</div>
-  <div class="app-update-check"><span id="appUpdateHint">LIFORA version 1.0.0</span><button type="button" onclick="checkLiforaUpdates(true)">Check for updates</button></div>
-  <div id="appUpdatePanel" class="app-update hidden" role="status" aria-live="polite">
-   <div><strong id="appUpdateTitle">New LIFORA update available</strong><small id="appUpdateText">A newer version is ready.</small></div>
-   <button type="button" class="btn" id="appUpdateButton" onclick="installLiforaUpdate()">Update now</button>
-  </div>
-  <section class="hero lifora-hero">
-   <div class="hero-topline"><span class="hero-chip"><i></i> YOUR PERSONAL SPACE</span><span class="hero-date" id="heroDate">YOUR DAY</span></div>
-   <div class="hero-copy"><div class="eyebrow">A LITTLE MORE CLARITY. A LOT MORE LIFE.</div><h2 id="greeting">Good Evening.<span class="greeting-name" id="greetingName">Welcome to LIFORA</span></h2><p>Your life, beautifully organized. Keep your plans, memories and important details all in one calm space.</p></div>
-   <div class="hero-bottom"><span>✦ Make today meaningful</span><span class="hero-brand">LIFORA <b>✧</b></span></div>
-  </section>
-  <section class="stats">
-   <div class="stat"><div class="stat-icon">✧</div><div class="name">TOTAL RECORDS</div><div class="value" id="totalStat">0</div><small>Everything in one place</small></div>
-   <div class="stat"><div class="stat-icon">◈</div><div class="name">MONTHLY EXPENSES</div><div class="value" id="expenseStat">₹0</div><small>Stay aware, spend wisely</small></div>
-   <div class="stat"><div class="stat-icon">↗</div><div class="name">MONTHLY INCOME</div><div class="value" id="incomeStat">₹0</div><small>Track your progress</small></div>
-   <div class="stat"><div class="stat-icon">◇</div><div class="name">MONTHLY BALANCE</div><div class="value" id="balanceStat">₹0</div><small>Your monthly overview</small></div>
-  </section>
-  <section class="daily-panel" aria-label="Today's overview">
-   <div class="daily-heading"><div><span class="eyebrow">YOUR DAY, AT A GLANCE</span><h3>Today in LIFORA</h3></div><span class="daily-spark">✦</span></div>
-   <div class="daily-grid">
-    <div class="daily-item"><span class="daily-icon">⏰</span><div><b id="todayReminderCount">0</b><small>Today's reminders</small></div></div>
-    <div class="daily-item"><span class="daily-icon">▤</span><div><b id="todayRecordCount">0</b><small>Records added today</small></div></div>
-   </div>
-   <div class="daily-actions"><button class="daily-action" type="button" onclick="showForm()">＋ Add something important</button><button class="daily-action secondary" type="button" onclick="filterType('Reminder')">View reminders →</button></div>
-  </section>
-  <div class="section-head explore-heading"><div><span class="eyebrow">MADE FOR YOUR EVERYDAY</span><h3>Explore Your Space</h3></div><span class="pill">YOUR LIFORA</span></div>
-  <div class="space-group"><div class="section-head space-title"><div><span class="eyebrow">YOUR PERSONAL FILES</span><h3>Documents</h3></div><span class="pill">DOCUMENTS</span></div><div class="modules"><button class="module" onclick="filterType('Document')"><span class="ico">📁</span><strong>All Documents</strong><small>Personal files, IDs & records</small></button></div></div>
-  <div class="space-group"><div class="section-head space-title"><div><span class="eyebrow">DUE DATES & TRACKING</span><h3>Bills</h3></div><span class="pill">BILLS</span></div><div class="modules"><button class="module" onclick="filterType('Bill')"><span class="ico">🧾</span><strong>All Bills</strong><small>Track bills and due dates</small></button></div></div>
-  <div class="space-group"><div class="section-head space-title"><div><span class="eyebrow">MONEY MOVEMENT</span><h3>Payments</h3></div><span class="pill">PAYMENTS</span></div><div class="modules"><button class="module" onclick="filterType('Payment')"><span class="ico">💸</span><strong>All Payments</strong><small>Payment history, method & status</small></button></div></div>
-  <div class="space-group"><div class="section-head space-title"><div><span class="eyebrow">MORE PERSONAL TOOLS</span><h3>Your Everyday</h3></div></div><div class="modules">
-   <button class="module" onclick="filterType('Warranty')"><span class="ico">🛡️</span><strong>Warranties</strong><small>Product protection</small></button>
-   <button class="module" onclick="filterType('Expense')"><span class="ico">💳</span><strong>Expenses</strong><small>Manage spending</small></button>
-   <button class="module" onclick="filterType('Reminder')"><span class="ico">⏰</span><strong>Reminders</strong><small>Never miss a task</small></button>
-   <button class="module" onclick="filterType('Family')"><span class="ico">🏡</span><strong>Family</strong><small>Family information</small></button>
-   <button class="module" onclick="openSettings()"><span class="ico">⚙️</span><strong>Settings</strong><small>Profile & ringtone preferences</small></button>
-  </div></div>
-  <section class="panel">
-   <div class="section-head" style="margin-top:0"><h3>Monthly Overview</h3><span class="pill" id="monthLabel"></span></div>
-   <div class="month"><span>Income</span><b id="overviewIncome">₹0</b></div><div class="barline"><span id="incomeBar" style="width:0%"></span></div>
-   <div class="month"><span>Expenses</span><b id="overviewExpense">₹0</b></div><div class="barline"><span id="expenseBar" style="width:0%"></span></div>
-   <div class="month"><span>Net balance</span><b id="overviewBalance" style="color:var(--gold2)">₹0</b></div>
-  </section>
-  <button class="module" type="button" onclick="openSupport()"><span class="ico">🛟</span><strong>Help & Support</strong><small>Customer support and FAQs</small></button>
-  <section class="panel" id="formPanel">
-   <div class="section-head" style="margin-top:0"><h3 id="formTitle">Quick Add Record</h3><button class="btn secondary" onclick="hideForm()">Close</button></div>
-   <form id="recordForm" onsubmit="saveRecord(event)"><div class="formgrid">
-    <div><label>Record Type</label><select class="field" id="type" required><option>Document</option><option>Bill</option><option>Payment</option><option>Warranty</option><option>Expense</option><option>Income</option><option>Reminder</option><option>Family</option></select></div>
-    <div><label>Title</label><input class="field" id="title" required maxlength="100" placeholder="e.g. Electricity bill"></div>
-    <div><label>Amount (₹) — optional</label><input class="field" id="amount" type="number" min="0" step="0.01" placeholder="0"></div>
-    <div><label>Date / Due Date</label><input class="field" id="date" type="date"></div>
-    <div class="reminder-time-wrap" id="reminderTimeWrap"><label>Reminder Time</label><input class="field" id="reminderTime" type="time"></div>
-     <div class="payment-field hidden" id="paymentMethodWrap"><label>Payment Method</label><select class="field" id="paymentMethod"><option value="">Select method</option><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Card</option><option>Cheque</option><option>Other</option></select></div>
-     <div class="payment-field hidden" id="paymentStatusWrap"><label>Payment Status</label><select class="field" id="paymentStatus"><option>Paid</option><option>Pending</option><option>Failed</option></select></div>
-    <div class="full"><label>Details / Notes</label><textarea class="field" id="notes" rows="3" maxlength="1000" placeholder="Add important details..."></textarea></div>
-    <div class="full tools"><button class="btn" type="submit">Save Record</button><button class="btn secondary" type="reset">Clear</button></div>
-   </div></form>
-  </section>
-  <section class="panel">
-   <div class="section-head" style="margin-top:0"><h3 id="listTitle">Recent Records</h3><span class="pill" id="recordCount">0 items</span></div>
-   <div class="tools" style="margin-bottom:12px"><input class="field" id="search" style="flex:1;min-width:160px" placeholder="Search your records..." oninput="renderRecords()"><select class="field" id="filter" style="width:auto;min-width:130px" onchange="renderRecords()"><option value="All">All Records</option><option>Document</option><option>Bill</option><option>Payment</option><option>Warranty</option><option>Expense</option><option>Income</option><option>Reminder</option><option>Family</option></select></div>
-   <div id="recordsList"></div>
-  </section>
-  <section class="panel"><div class="section-head" style="margin-top:0"><h3>Data & Cloud Backup</h3><span class="pill">Protected</span></div><p style="color:var(--muted);font-size:13px">Your records are backed up to your signed-in LIFORA account. Sync before changing devices. You can also export a separate offline backup.</p><div class="tools"><button class="btn" onclick="window.liforaCloudSync && window.liforaCloudSync()">↻ Sync Now</button><button class="btn secondary" onclick="exportData()">Export Backup</button><label class="btn secondary" style="margin:0;cursor:pointer">Restore Backup<input type="file" accept="application/json" style="display:none" onchange="importData(event)"></label></div></section>
-
-<section class="panel" id="supportPanel">
-<div class="section-head" style="margin-top:0"><h3>🛟 Customer Support</h3><span class="pill">LIFORA Help Center</span></div>
-<p style="color:var(--muted);font-size:13px">Get help with LIFORA through WhatsApp. Email support is not included.</p>
-<div class="tools">
-<button class="btn" type="button" onclick="openSupportWhatsApp('Hello LIFORA Support, I need help with the app.')">💬 WhatsApp Support</button>
-<button class="btn secondary" type="button" onclick="setSupportType('Complaint')">📝 Submit a Complaint</button>
-<button class="btn secondary" type="button" onclick="setSupportType('Technical Issue')">🛠️ Report Technical Issue</button>
-</div>
-<h3>Send a Support Request</h3>
-<form onsubmit="sendSupportRequest(event)">
-<label for="supportType">Request Type</label><select class="field" id="supportType"><option>General Help</option><option>Complaint</option><option>Technical Issue</option><option>Feature Request</option></select>
-<label for="supportName">Your Name (optional)</label><input class="field" id="supportName" maxlength="50" placeholder="Your name">
-<label for="supportDetails">Describe your issue</label><textarea class="field" id="supportDetails" rows="4" maxlength="1200" required placeholder="How can we help?"></textarea>
-<button class="btn" type="submit">Send via WhatsApp</button>
-</form>
-<h3>FAQs & App Guide</h3>
-<details class="faq-item"><summary>How do I add a record?</summary><p>Tap Add New, choose a record type, enter details and tap Save Record.</p></details>
-<details class="faq-item"><summary>How do I set a reminder?</summary><p>Choose Reminder, set a date and time, then save. Enable notifications in Profile. Reminder alerts currently work while LIFORA is open.</p></details>
-<details class="faq-item"><summary>How do I back up my records?</summary><p>Use Sync Now for cloud sync or Export Backup to save a separate backup file.</p></details>
-<details class="faq-item"><summary>How do I update my profile?</summary><p>Tap your profile button, update your name or photo and tap Save Profile.</p></details>
-<details class="faq-item"><summary>How do I report a problem?</summary><p>Complete the support form and send the prepared message in WhatsApp.</p></details>
-<h3>Support Request History <span class="pill">This device</span></h3><div id="supportHistory" class="empty">No support requests sent from this device yet.</div>
-<p style="color:var(--muted);font-size:11px">History is saved on this device only. Requests are sent through WhatsApp, not stored in an online ticket system.</p>
-</section>
-  <footer style="text-align:center;color:#66656d;font-size:11px;padding:22px">LIFORA · YOUR LIFE. ORGANIZED. · BY VIDYA RAHUL TECH SOLUTIONS</footer>
- </div>
- <nav class="bottomnav"><button class="active" onclick="goHome(this)">⌂ Home</button><button onclick="showForm();document.getElementById('formPanel').scrollIntoView({behavior:'smooth'});">＋ Add</button><button onclick="filterType('Reminder')">◷ Reminders</button><button onclick="document.getElementById('search').focus();document.getElementById('search').scrollIntoView({behavior:'smooth'});">⌕ Search</button></nav>
-</div>
-<section id="sectionPage" class="section-page" aria-modal="true" role="dialog">
- <div class="section-shell">
-  <header class="section-top"><button class="section-back" type="button" onclick="closeSection()">← Back</button><div style="flex:1"><b style="letter-spacing:2px;color:#f2d99b">LIFORA</b><small style="display:block;color:#969ba5">YOUR PERSONAL SPACE</small></div><button class="btn ghost" type="button" onclick="goHomeFromSection()">⌂ Home</button></header>
-  <div class="eyebrow" id="sectionEyebrow">YOUR SPACE</div><h1 class="section-heading" id="sectionTitle">Documents</h1><p class="section-subtitle" id="sectionSubtitle">Your important records, organized beautifully.</p>
-  <div class="section-toolbar"><input class="field" id="sectionSearch" placeholder="Search this section..." oninput="renderSectionRecords()"><button class="btn" type="button" onclick="addToCurrentSection()">＋ Add</button></div>
-  <div class="section-records"><div id="sectionRecords"></div></div>
- </div>
-</section>
-<div id="profileModal" class="profile-modal hidden" role="dialog" aria-modal="true" aria-labelledby="profileHeading">
- <section class="profile-card">
-  <div class="section-head" style="margin-top:0"><h3 id="profileHeading">Your Profile</h3><button class="btn secondary" type="button" onclick="closeProfile()">Close</button></div>
-  <div class="profile-avatar-wrap"><img class="profile-avatar" id="profileAvatar" src="lifora-icon.svg" alt="Profile photo"></div>
-  <label for="profilePhoto">Profile Photo</label><input class="field" id="profilePhoto" type="file" accept="image/*">
-  <label for="profileName">Your Name</label><input class="field" id="profileName" maxlength="50" placeholder="Enter your name">
-  <label>Date of Birth</label><input class="field" id="profileDob" type="date" autocomplete="bday">
-  <div class="hidden" id="profileEmail" aria-hidden="true"></div>
-  <div class="section-head"><h3>⚙️ App Settings · Reminder Ringtone</h3></div>
-  <p style="color:var(--muted);font-size:13px">Allow notifications to receive reminder alerts while LIFORA is open or running in a supported browser.</p>
-  <div class="tools"><button class="btn" type="button" onclick="enableNotifications()">Enable Notifications</button><select class="field" id="reminderTone" style="width:auto;flex:1"><option value="chime">Golden Chime</option><option value="soft">Soft Bell</option><option value="pulse">Gentle Pulse</option><option value="piano">Piano Notes</option><option value="digital">Digital Alert</option><option value="long">Long Melody</option></select></div>
-  <div class="tools"><button class="btn secondary" type="button" onclick="chooseDeviceRingtone()">Choose Phone Ringtone / Song</button><button class="btn ghost" type="button" onclick="useAppRingtone()">Use LIFORA Tone</button></div>
-  <small id="deviceRingtoneLabel" style="color:var(--muted)">Using LIFORA generated ringtone</small>
-  <div class="tools"><button class="btn" type="button" onclick="saveProfile()">Save Profile</button><button class="btn secondary" type="button" onclick="testReminderTone()">Test Ringtone</button></div>
-  <p id="profileStatus" style="color:var(--muted);font-size:12px" role="status"></p>
- </section>
-</div>
-<div id="toast" class="toast hidden"></div>
+<main class="shell">
+<header class="topbar"><div class="brand"><div class="mark" aria-hidden="true">✦</div><div><b>LIFORA</b><small>YOUR LIFE, IN FOCUS</small></div></div><div class="actions"><button class="icon-btn" id="themeBtn" aria-label="Switch theme" title="Switch theme">☼</button><button class="soft-btn" id="exportBtn" title="Export your backup">↧ <span class="optional">Backup</span></button><button class="primary" id="addTop">＋ Add new</button></div></header>
+<section class="hero"><div class="hero-row"><div><div class="eyebrow">A CALMER WAY TO KEEP UP</div><h1 id="greeting">Make room for what matters.</h1><p>Your life, thoughtfully organized. See what needs attention and keep your important things close.</p></div><span class="date-chip" id="todayLabel"></span></div></section>
+<section class="stat-grid" aria-label="Monthly summary"><article class="card stat"><div class="stat-top"><span>All records</span><span class="stat-icon">▤</span></div><strong id="totalStat">0</strong><small>Saved in your space</small></article><article class="card stat"><div class="stat-top"><span>Income this month</span><span class="stat-icon">↗</span></div><strong id="incomeStat">₹0</strong><small>Money in</small></article><article class="card stat"><div class="stat-top"><span>Expenses this month</span><span class="stat-icon">↘</span></div><strong id="expenseStat">₹0</strong><small>Money out</small></article><article class="card stat"><div class="stat-top"><span>Monthly balance</span><span class="stat-icon">◈</span></div><strong id="balanceStat">₹0</strong><small>Income minus expenses</small></article></section>
+<div class="columns"><div>
+<section class="card section"><div class="section-head"><div><h2>Quick actions</h2><p>Jump straight to what you need</p></div></div><div class="quick-grid"><button class="quick" data-type="Document"><i>📁</i><b>Documents</b></button><button class="quick" data-type="Bill"><i>🧾</i><b>Bills</b></button><button class="quick" data-type="Payment"><i>💳</i><b>Payments</b></button><button class="quick" data-type="Reminder"><i>⏰</i><b>Reminders</b></button><button class="quick" data-type="Expense"><i>🪙</i><b>Expenses</b></button><button class="quick" data-type="Income"><i>🌱</i><b>Income</b></button><button class="quick" data-type="Warranty"><i>🛡️</i><b>Warranties</b></button><button class="quick" data-type="Family"><i>🏡</i><b>Family</b></button></div></section>
+<section class="card section" style="margin-top:14px"><div class="section-head"><div><h2>Today & coming up</h2><p>Keep the next few things in view</p></div><button class="soft-btn" id="addTask">＋ Task</button></div><div id="taskList" class="task-list"></div></section>
+<section class="card section" id="recordsPanel" style="margin-top:14px"><div class="section-head"><div><h2 id="recordsHeading">Your records</h2><p>Search, filter, favorite or update an item</p></div><span class="tag" id="recordCount">0 items</span></div><div class="toolbar"><input class="field" id="search" type="search" placeholder="Search records…" aria-label="Search records"><select class="field" id="filter" aria-label="Filter record type"><option>All</option><option>Document</option><option>Bill</option><option>Payment</option><option>Reminder</option><option>Expense</option><option>Income</option><option>Warranty</option><option>Family</option><option>Note</option></select></div><div id="recordList" class="record-list"></div></section>
+</div><aside>
+<section class="card section"><div class="section-head"><div><h2>Monthly money</h2><p id="monthName"></p></div><span class="stat-icon">✧</span></div><div class="goal-row"><span>Income</span><b id="overviewIncome">₹0</b></div><div class="bar"><span id="incomeBar" style="width:0%"></span></div><div class="goal-row" style="margin-top:13px"><span>Expenses</span><b id="overviewExpense">₹0</b></div><div class="bar"><span id="expenseBar" style="width:0%;background:var(--gold)"></span></div><div class="insight" style="margin-top:14px"><div class="insight-box"><small>Due soon</small><b id="dueCount">0</b></div><div class="insight-box"><small>Favorites</small><b id="favoriteCount">0</b></div></div></section>
+<section class="card section" style="margin-top:14px"><div class="section-head"><div><h2>Personal goals</h2><p>Small steps add up</p></div><button class="tiny" id="newGoal" aria-label="Add goal">＋</button></div><div id="goalList"></div></section>
+<section class="card section" style="margin-top:14px"><div class="section-head"><div><h2>Your data</h2><p>Private to this device unless you export it</p></div></div><p class="subtle">Use a backup file to keep a copy or move your records to another device.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="soft-btn" id="exportBtn2">Export backup</button><label class="soft-btn" for="importFile">Import backup</label><input id="importFile" type="file" accept="application/json,.json" class="hidden"></div></section>
+<section class="card section" style="margin-top:14px"><div class="section-head"><div><h2>Focus tip</h2><p>A little clarity for today</p></div><span class="stat-icon">✦</span></div><p id="tipText" class="subtle">Choose one small thing you can finish today. Progress beats perfect plans.</p><button class="tiny" id="newTip">Show another tip ↗</button></section>
+</aside></div>
+<footer class="subtle" style="text-align:center;padding:24px 5px">LIFORA · Your life, thoughtfully organized</footer></main>
+<button class="fab" id="fab" aria-label="Add a record">＋</button><nav class="bottomnav" aria-label="Main navigation"><button class="active" data-nav="home">⌂<br>Home</button><button data-nav="tasks">✓<br>Today</button><button data-nav="records">▤<br>Records</button><button data-nav="goals">◎<br>Goals</button></nav>
+<div id="recordModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="recordDialogTitle"><form id="recordForm" class="dialog"><div class="section-head"><h2 id="recordDialogTitle">Add to your space</h2><button type="button" class="tiny" data-close="recordModal" aria-label="Close">✕</button></div><div class="form-grid"><div><label for="recordType">Type</label><select class="field" id="recordType"><option>Document</option><option>Bill</option><option>Payment</option><option>Reminder</option><option>Expense</option><option>Income</option><option>Warranty</option><option>Family</option><option>Note</option></select></div><div><label for="recordTitle">Title</label><input class="field" id="recordTitle" maxlength="100" required placeholder="e.g. Internet bill"></div><div><label for="recordAmount">Amount (₹), optional</label><input class="field" id="recordAmount" type="number" min="0" step="0.01" placeholder="0"></div><div><label for="recordDate">Date / due date</label><input class="field" id="recordDate" type="date"></div><div id="timeWrap" class="hidden"><label for="recordTime">Reminder time</label><input class="field" id="recordTime" type="time"></div><div class="wide"><label for="recordNotes">Notes</label><textarea class="field" id="recordNotes" rows="3" maxlength="1000" placeholder="Details to remember…"></textarea></div></div><div class="dialog-actions"><button type="button" class="soft-btn" data-close="recordModal">Cancel</button><button class="primary" type="submit">Save record</button></div></form></div>
+<div id="taskModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="taskDialogTitle"><form id="taskForm" class="dialog"><div class="section-head"><h2 id="taskDialogTitle">Add a task</h2><button type="button" class="tiny" data-close="taskModal" aria-label="Close">✕</button></div><label for="taskTitle">What would you like to do?</label><input class="field" id="taskTitle" maxlength="100" required placeholder="e.g. Call the dentist"><label for="taskDate" style="display:block;margin-top:12px">When?</label><input class="field" id="taskDate" type="date"><div class="dialog-actions"><button type="button" class="soft-btn" data-close="taskModal">Cancel</button><button class="primary">Save task</button></div></form></div>
+<div id="goalModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="goalDialogTitle"><form id="goalForm" class="dialog"><div class="section-head"><h2 id="goalDialogTitle">Create a goal</h2><button type="button" class="tiny" data-close="goalModal" aria-label="Close">✕</button></div><label for="goalTitle">Goal</label><input class="field" id="goalTitle" maxlength="70" required placeholder="e.g. Build an emergency fund"><div class="form-grid" style="margin-top:12px"><div><label for="goalTarget">Target amount / steps</label><input class="field" id="goalTarget" type="number" min="1" value="10" required></div><div><label for="goalProgress">Already done</label><input class="field" id="goalProgress" type="number" min="0" value="0" required></div></div><div class="dialog-actions"><button type="button" class="soft-btn" data-close="goalModal">Cancel</button><button class="primary">Save goal</button></div></form></div>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 <script>
-const STORE='lifora_records';
-let records=[],activeType='All',editingId=null;
-const $=id=>document.getElementById(id);
-function storageKey(){return window.liforaCurrentUid?'lifora_records_'+window.liforaCurrentUid:STORE}
-function load(){try{let key=storageKey();let raw=localStorage.getItem(key);if(raw===null&&window.liforaCurrentUid){raw=localStorage.getItem(STORE);if(raw!==null){localStorage.setItem(key,raw);localStorage.removeItem(STORE)}}const v=JSON.parse(raw||'[]');records=Array.isArray(v)?v:[]}catch(e){records=[]}}
-function persist(){localStorage.setItem(storageKey(),JSON.stringify(records));if(window.liforaCloudSave&&!window.liforaSyncing)window.liforaCloudSave(records)}
-function openApp(){$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');load();updateWelcome();loadProfile();$('monthLabel').textContent=new Date().toLocaleDateString('en-US',{month:'long',year:'numeric'});render();if(window.liforaCloudSync)window.liforaCloudSync();startReminderChecks();setTimeout(()=>checkLiforaUpdates(false),1800);setTimeout(()=>{try{if(!localStorage.getItem('lifora_tour_seen_v1'))startAppTour(false)}catch(e){}},1100)}
-
-const LIFORA_APP_VERSION='1.0.0';
-const LIFORA_UPDATE_MANIFEST='https://raw.githubusercontent.com/rahulgowdajio1432-arch/lifora-new-android/main/lifora-update.json';
-let liforaLatestUpdate=null;
-function compareLiforaVersions(a,b){const x=String(a||'0').split('.').map(v=>parseInt(v,10)||0),y=String(b||'0').split('.').map(v=>parseInt(v,10)||0);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d!==0)return d}return 0}
-async function checkLiforaUpdates(showMessage=false){
- try{
-  const response=await fetch(LIFORA_UPDATE_MANIFEST+'?t='+Date.now(),{cache:'no-store'});
-  if(!response.ok)throw new Error('Update information is not available');
-  const info=await response.json();
-  $('appUpdateHint').textContent='Installed version '+LIFORA_APP_VERSION;
-  if(info.downloadReady===true&&info.apkUrl&&compareLiforaVersions(info.latestVersion,LIFORA_APP_VERSION)>0){
-   liforaLatestUpdate=info;
-   $('appUpdateTitle').textContent='LIFORA '+info.latestVersion+' update available';
-   $('appUpdateText').textContent=info.releaseNotes||'Update LIFORA to enjoy the latest improvements.';
-   $('appUpdatePanel').classList.remove('hidden');
-   $('appUpdateButton').disabled=false;
-   if(showMessage)toast('New LIFORA update is available.');
-  }else{
-   liforaLatestUpdate=null;
-   $('appUpdatePanel').classList.add('hidden');
-   if(showMessage)toast('You are using the latest LIFORA version.');
-  }
- }catch(error){if(showMessage)toast('Could not check for updates. Please try again later.');console.warn('LIFORA update check:',error)}
-}
-async function installLiforaUpdate(){
- if(!liforaLatestUpdate||!liforaLatestUpdate.apkUrl){toast('No update is ready to install.');return}
- const plugin=window.Capacitor?.Plugins?.AppUpdater;
- if(!plugin){window.open(liforaLatestUpdate.apkUrl,'_blank','noopener');toast('Download the update and open the APK file to install.');return}
- try{
-  const permission=await plugin.checkInstallPermission();
-  if(!permission.allowed){await plugin.requestInstallPermission();toast('Allow LIFORA to install updates, then tap Update now again.');return}
-  $('appUpdateButton').disabled=true;
-  $('appUpdateButton').textContent='Downloading…';
-  await plugin.downloadAndInstall({url:liforaLatestUpdate.apkUrl});
-  $('appUpdateText').textContent='Downloading update. Android will ask you to confirm installation when it finishes.';
-  toast('LIFORA update download started.');
- }catch(error){$('appUpdateButton').disabled=false;$('appUpdateButton').textContent='Update now';toast(error?.message||'Could not start the update download.')}
-}
-
-const LIFORA_TERMS_VERSION='1.0';
-function setTermsLanguage(lang){
- const kn=lang==='kn';
- $('termsEnglish').classList.toggle('hidden',kn);
- $('termsKannada').classList.toggle('hidden',!kn);
- $('termsEnglishBtn').classList.toggle('active',!kn);
- $('termsKannadaBtn').classList.toggle('active',kn);
- $('termsEnglishBtn').setAttribute('aria-pressed',String(!kn));
- $('termsKannadaBtn').setAttribute('aria-pressed',String(kn));
- $('termsIntro').textContent=kn?'LIFORA ಬಳಸುವ ಮೊದಲು ದಯವಿಟ್ಟು ಈ ನಿಯಮಗಳನ್ನು ಓದಿ. ಖಾತೆ ರಚಿಸಿದ ನಂತರ ಒಮ್ಮೆ ನೀವು ಒಪ್ಪಿಗೆ ನೀಡಬೇಕು.':'Please read these terms before using LIFORA. You must accept them once after creating your account.';
- $('termsReadSummary').textContent=kn?'ಪೂರ್ಣ ನಿಯಮಗಳು ಮತ್ತು ಷರತ್ತುಗಳನ್ನು ಓದಿ':'Read Full Terms & Conditions';
- $('termsAgreeText').textContent=kn?'ನಾನು ನಿಯಮಗಳು ಮತ್ತು ಷರತ್ತುಗಳನ್ನು ಓದಿ ಒಪ್ಪಿಕೊಂಡಿದ್ದೇನೆ.':'I have read and agree to the Terms & Conditions.';
- $('acceptTermsBtn').textContent=kn?'ಒಪ್ಪಿ ಮುಂದುವರಿಯಿರಿ':'Agree & Continue';
- $('termsSignOutBtn').textContent=kn?'ಸೈನ್ ಔಟ್':'Sign Out';
-}
-function showTermsGate(){ $('loginView').classList.add('hidden'); $('appView').classList.add('hidden'); $('termsView').classList.remove('hidden'); $('termsAgree').checked=false; $('acceptTermsBtn').disabled=true; $('termsStatus').textContent=''; setTermsLanguage('en'); }
-$('termsAgree').addEventListener('change',e=>{$('acceptTermsBtn').disabled=!e.target.checked;});
-async function acceptLiforaTerms(){
- const user=window.firebase?.auth?.().currentUser;
- if(!user){$('termsStatus').textContent='Please sign in again.';return;}
- const button=$('acceptTermsBtn');button.disabled=true;$('termsStatus').textContent='Saving your acceptance…';
- try{
-  await window.liforaAcceptTerms(user.uid,LIFORA_TERMS_VERSION);
-  localStorage.removeItem('lifora_pending_terms_'+user.uid);
-  $('termsView').classList.add('hidden');openApp();
- }catch(error){$('termsStatus').textContent='Could not save your acceptance. Check your internet connection and try again.';button.disabled=!$('termsAgree').checked;console.error('LIFORA terms acceptance failed',error);}
-}
-function updateWelcome(){const now=new Date(),h=now.getHours(),g=h<12?'Good Morning.':h<17?'Good Afternoon.':'Good Evening.';$('greeting').childNodes[0].textContent=g;const u=window.firebase?.auth?.().currentUser;let p={};try{p=JSON.parse(localStorage.getItem(profileKey())||'{}')}catch(e){}const n=p.name||(u&&u.displayName)||((u&&u.email)||'').split('@')[0]||'Welcome';$('greetingName').textContent=n;$('headerProfileName').textContent=n;const dateEl=$('heroDate');if(dateEl)dateEl.textContent=now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'}).toUpperCase()}
-function profileKey(){return 'lifora_profile_'+(window.liforaCurrentUid||'guest')}
-function loadProfile(){let p={};try{p=JSON.parse(localStorage.getItem(profileKey())||'{}')}catch(e){}const u=window.firebase?.auth?.().currentUser;const name=p.name||(u&&u.displayName)||((u&&u.email)||'').split('@')[0]||'';$('profileName').value=name;$('profileDob').value=p.dob||'';const photo=p.photo||'';$('profileAvatar').src=photo||'lifora-icon.svg';$('headerAvatar').src=photo||'lifora-icon.svg';$('reminderTone').value=p.tone||'chime';$('deviceRingtoneLabel').textContent=p.deviceRingtoneTitle?'Phone sound: '+p.deviceRingtoneTitle:'Using LIFORA generated ringtone';updateWelcome()}
-function openProfile(){loadProfile();$('profileModal').classList.remove('hidden')}
-function openSettings(){openProfile();setTimeout(()=>$('reminderTone').scrollIntoView({behavior:'smooth',block:'center'}),120)}
-function closeProfile(){$('profileModal').classList.add('hidden')}
-$('profilePhoto').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){toast('Please choose an image.');return}if(f.size>2*1024*1024){toast('Choose a photo smaller than 2 MB.');return}const reader=new FileReader();reader.onload=()=>{$('profileAvatar').src=reader.result};reader.readAsDataURL(f)});
-async function saveProfile(){const name=$('profileName').value.trim();if(!name){$('profileStatus').textContent='Please enter your name.';return}const u=window.firebase?.auth?.().currentUser;if(!u){$('profileStatus').textContent='Please sign in again.';return}try{await u.updateProfile({displayName:name});let p={};try{p=JSON.parse(localStorage.getItem(profileKey())||'{}')}catch(e){}p.name=name;p.dob=$('profileDob').value;if($('profileAvatar').src.startsWith('data:image/'))p.photo=$('profileAvatar').src;p.tone=$('reminderTone').value;localStorage.setItem(profileKey(),JSON.stringify(p));$('headerAvatar').src=p.photo||'lifora-icon.svg';$('headerProfileName').textContent=name;$('greetingName').textContent=name;$('profileStatus').textContent='Profile saved successfully.';toast('Profile updated.')}catch(e){$('profileStatus').textContent='Could not save profile. Please try again.'}}
-async function enableNotifications(){if(!('Notification'in window)){$('profileStatus').textContent='Notifications are not supported in this browser.';return}try{const p=await Notification.requestPermission();$('profileStatus').textContent=p==='granted'?'Notifications enabled.':'Notification permission was not granted.'}catch(e){$('profileStatus').textContent='Could not request notification permission.'}}
-function playReminderTone(){let saved={};try{saved=JSON.parse(localStorage.getItem(profileKey())||'{}')}catch(e){}const nativeTone=window.Capacitor?.Plugins?.DeviceRingtone||(window.Capacitor?.registerPlugin?window.Capacitor.registerPlugin('DeviceRingtone'):null);if(saved.deviceRingtoneUri&&nativeTone){nativeTone.play({uri:saved.deviceRingtoneUri}).catch(e=>console.warn('Device ringtone playback failed',e));return}const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw new Error('Audio is not supported');const ctx=new AC();if(ctx.state==='suspended')ctx.resume();const tone=$('reminderTone')?.value||'chime';const patterns={chime:[784,988,1175,988,1175],soft:[523,659,784,659,784],pulse:[440,440,660,440,660],piano:[523,659,784,1047,784,659],digital:[880,0,1175,0,880,1175],long:[523,659,784,880,784,659,523,659,784,1047]};const seq=patterns[tone]||patterns.chime;const step=tone==='long' ? .42 : .32;seq.forEach((f,i)=>{if(!f)return;const start=ctx.currentTime+i*step;const o=ctx.createOscillator(),g=ctx.createGain();o.type=tone==='piano'?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(.10,start+.035);g.gain.exponentialRampToValueAtTime(.0001,start+(tone==='long' ? .34 : .24));o.connect(g);g.connect(ctx.destination);o.start(start);o.stop(start+(tone==='long' ? .36 : .26))});setTimeout(()=>ctx.close(),seq.length*step+700)}
-function getDeviceRingtonePlugin(){return window.Capacitor?.Plugins?.DeviceRingtone||(window.Capacitor?.registerPlugin?window.Capacitor.registerPlugin('DeviceRingtone'):null)}
-async function chooseDeviceRingtone(){const plugin=getDeviceRingtonePlugin();if(!plugin){$('profileStatus').textContent='Device ringtone selection is available in the installed Android app after the new APK is built.';return}try{const picked=await plugin.pick();let p={};try{p=JSON.parse(localStorage.getItem(profileKey())||'{}')}catch(e){}p.deviceRingtoneUri=picked.uri;p.deviceRingtoneTitle=picked.title||'Phone ringtone';localStorage.setItem(profileKey(),JSON.stringify(p));$('deviceRingtoneLabel').textContent='Phone sound: '+p.deviceRingtoneTitle;$('profileStatus').textContent='Phone ringtone saved.';toast('Device ringtone selected.')}catch(e){$('profileStatus').textContent='Ringtone selection cancelled or unavailable.'}}
-function useAppRingtone(){let p={};try{p=JSON.parse(localStorage.getItem(profileKey())||'{}')}catch(e){}delete p.deviceRingtoneUri;delete p.deviceRingtoneTitle;localStorage.setItem(profileKey(),JSON.stringify(p));$('deviceRingtoneLabel').textContent='Using LIFORA generated ringtone';$('profileStatus').textContent='LIFORA ringtone selected.'}
-async function testReminderTone(){const plugin=getDeviceRingtonePlugin();let p={};try{p=JSON.parse(localStorage.getItem(profileKey())||'{}')}catch(e){}if(p.deviceRingtoneUri&&plugin){try{await plugin.play({uri:p.deviceRingtoneUri});$('profileStatus').textContent='Playing phone ringtone / song.';return}catch(e){$('profileStatus').textContent='Could not play selected phone sound.';return}}try{playReminderTone();$('profileStatus').textContent='Playing selected LIFORA ringtone.'}catch(e){$('profileStatus').textContent='Tap again to allow audio playback.'}}
-function startReminderChecks(){if(window.liforaReminderTimer)return;window.liforaReminderTimer=setInterval(()=>{const now=new Date(),today=now.toISOString().slice(0,10),time=now.toTimeString().slice(0,5);records.filter(r=>r.type==='Reminder'&&r.date===today&&r.time===time&&!r.notifiedAt).forEach(r=>{r.notifiedAt=Date.now();persist();try{playReminderTone()}catch(e){}if('Notification'in window&&Notification.permission==='granted')new Notification('LIFORA Reminder',{body:r.title||'You have a reminder'});else toast('Reminder: '+r.title)})},30000)}
-function toggleReminderTime(){const type=$('type').value;const show=type==='Reminder';$('reminderTimeWrap').classList.toggle('show',show);$('reminderTime').required=show;const payment=type==='Payment';$('paymentMethodWrap').classList.toggle('hidden',!payment);$('paymentStatusWrap').classList.toggle('hidden',!payment)}
-$('type').addEventListener('change',toggleReminderTime);
-function showForm(){ $('formPanel').classList.remove('hidden');$('formPanel').scrollIntoView({behavior:'smooth'});$('title').focus()}
-function hideForm(){$('formPanel').classList.add('hidden')}
-let currentSectionType='Document';
-const sectionInfo={Document:['📁 Documents','Store and find your important personal documents.'],Bill:['🧾 Bills','Track bills, due dates and amounts.'],Payment:['💸 Payments','Review payments, methods and payment status.'],Warranty:['🛡️ Warranties','Keep warranty details and expiry dates.'],Expense:['💳 Expenses','Track your spending in one place.'],Income:['💰 Income','Keep a clear record of your income.'],Reminder:['⏰ Reminders','Your upcoming tasks and important dates.'],Family:['👨‍👩‍👧 Family','Keep useful family records together.']};
-function openSection(type){currentSectionType=type;const info=sectionInfo[type]||[type+'s','Your records, organized in one place.'];$('sectionTitle').textContent=info[0];$('sectionSubtitle').textContent=info[1];$('sectionEyebrow').textContent='EXPLORE YOUR SPACE';$('sectionSearch').value='';$('sectionPage').classList.add('open');renderSectionRecords()}
-function closeSection(){$('sectionPage').classList.remove('open')}
-function goHomeFromSection(){closeSection();window.scrollTo({top:0,behavior:'smooth'})}
-function addToCurrentSection(){closeSection();showForm();$('type').value=currentSectionType;toggleReminderTime()}
-function renderSectionRecords(){const q=$('sectionSearch').value.toLowerCase().trim();const list=records.filter(r=>r.type===currentSectionType&&((r.title||'').toLowerCase().includes(q)||(r.notes||'').toLowerCase().includes(q)));$('sectionRecords').innerHTML=list.length?list.map(r=>'<div class="record"><div style="min-width:0"><b>'+esc(r.title)+'</b><small>'+esc(r.date||'No date')+(r.notes?' · '+esc(r.notes):'')+'</small></div><div style="text-align:right"><div class="amount">'+(r.amount?money(r.amount):'')+'</div><div class="tools" style="justify-content:flex-end;margin-top:6px"><button class="btn ghost" style="padding:5px 8px;font-size:11px" onclick="closeSection();editRecord(\''+esc(r.id)+'\')">Edit</button><button class="btn danger" style="padding:5px 8px;font-size:11px" onclick="deleteRecord(\''+esc(r.id)+'\');renderSectionRecords()">Delete</button></div></div></div>').join(''):'<div class="empty">No '+esc(currentSectionType.toLowerCase())+' records yet. Tap Add to create your first one.</div>'}
-function filterType(type){if(type==='All'){goHomeFromSection();return}openSection(type)}
-function goHome(btn){activeType='All';$('filter').value='All';$('search').value='';$('listTitle').textContent='Recent Records';render();document.querySelectorAll('.bottomnav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
-function saveRecord(e){e.preventDefault();const item={id:editingId||('r_'+Date.now()),type:$('type').value,title:$('title').value.trim(),amount:Number($('amount').value)||0,date:$('date').value,time:$('type').value==='Reminder'?$('reminderTime').value:'',paymentMethod:$('type').value==='Payment'?$('paymentMethod').value:'',paymentStatus:$('type').value==='Payment'?$('paymentStatus').value:'',notes:$('notes').value.trim(),created:Date.now(),updatedAt:Date.now()};if(!item.title){toast('Please enter a title.');return}if(editingId){records=records.map(r=>r.id===editingId?item:r)}else records.unshift(item);persist();$('recordForm').reset();editingId=null;$('formTitle').textContent='Quick Add Record';$('reminderTime').value='';$('paymentMethod').value='';$('paymentStatus').value='Paid';toggleReminderTime();render();toast('Record saved successfully.')}
-function editRecord(id){const r=records.find(x=>x.id===id);if(!r)return;editingId=id;$('type').value=r.type;$('title').value=r.title;$('amount').value=r.amount||'';$('date').value=r.date||'';$('reminderTime').value=r.time||'';$('paymentMethod').value=r.paymentMethod||'';$('paymentStatus').value=r.paymentStatus||'Paid';$('notes').value=r.notes||'';$('formTitle').textContent='Edit Record';toggleReminderTime();showForm()}
-function deleteRecord(id){if(!confirm('Delete this record permanently?'))return;records=records.filter(r=>r.id!==id);persist();render();toast('Record deleted.')}
-function money(v){return '₹'+(Number(v)||0).toLocaleString('en-IN',{maximumFractionDigits:2})}
-function render(){const today=new Date().toISOString().slice(0,10);const todayReminders=records.filter(r=>r.type==='Reminder'&&r.date===today).length;const todayRecords=records.filter(r=>(r.date||'')===today).length;if($('todayReminderCount'))$('todayReminderCount').textContent=todayReminders;if($('todayRecordCount'))$('todayRecordCount').textContent=todayRecords;let month=new Date().toISOString().slice(0,7);let exp=records.filter(r=>r.type==='Expense'&&(r.date||'').startsWith(month)).reduce((s,r)=>s+(+r.amount||0),0);let inc=records.filter(r=>r.type==='Income'&&(r.date||'').startsWith(month)).reduce((s,r)=>s+(+r.amount||0),0);$('totalStat').textContent=records.length;$('expenseStat').textContent=money(exp);$('incomeStat').textContent=money(inc);$('balanceStat').textContent=money(inc-exp);$('overviewIncome').textContent=money(inc);$('overviewExpense').textContent=money(exp);$('overviewBalance').textContent=money(inc-exp);let max=Math.max(inc,exp,1);$('incomeBar').style.width=(inc/max*100)+'%';$('expenseBar').style.width=(exp/max*100)+'%';renderRecords()}
-function renderRecords(){let q=$('search').value.toLowerCase().trim(),f=$('filter').value;let list=records.filter(r=>(f==='All'||r.type===f)&&(r.title||'').toLowerCase().includes(q)||(f==='All'||r.type===f)&&(r.notes||'').toLowerCase().includes(q));$('recordCount').textContent=list.length+' item'+(list.length===1?'':'s');if(!list.length){$('recordsList').innerHTML='<div class="empty">No records found. Tap “Add New” to create your first record.</div>';return} $('recordsList').innerHTML=list.slice(0,100).map(r=>`<div class="record"><div style="min-width:0"><b>${esc(r.title)}</b><small>${esc(r.type)} · ${esc(r.date||'No date')}${r.notes?' · '+esc(r.notes):''}</small></div><div style="text-align:right;flex-shrink:0"><div class="amount">${r.amount?money(r.amount):''}</div><div class="tools" style="justify-content:flex-end;margin-top:6px"><button class="btn ghost" style="padding:5px 8px;font-size:11px" onclick="editRecord('${esc(r.id)}')">Edit</button><button class="btn danger" style="padding:5px 8px;font-size:11px" onclick="deleteRecord('${esc(r.id)}')">Delete</button></div></div></div>`).join('')}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function exportData(){const data={app:'LIFORA',version:1,exported:new Date().toISOString(),records};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lifora-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);toast('Backup exported.')}
-function importData(e){const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);const arr=Array.isArray(data)?data:data.records;if(!Array.isArray(arr))throw Error();if(!confirm('Restore backup? This will replace current records.'))return;records=arr;persist();render();toast('Backup restored.')}catch(err){toast('Invalid backup file.')}e.target.value=''};reader.readAsText(file)}
-
-function openSupport(){document.getElementById("supportPanel").scrollIntoView({behavior:"smooth"});renderSupportHistory()}
-function setSupportType(type){document.getElementById("supportType").value=type;document.getElementById("supportDetails").focus();document.getElementById("supportPanel").scrollIntoView({behavior:"smooth"})}
-function openSupportWhatsApp(message){window.open("https://wa.me/918970240304?text="+encodeURIComponent(message),"_blank","noopener,noreferrer")}
-function renderSupportHistory(){const key="lifora_support_history_"+(window.liforaCurrentUid||"guest");let a=[];try{a=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}const box=document.getElementById("supportHistory");if(!box)return;if(!a.length){box.className="empty";box.textContent="No support requests sent from this device yet.";return}box.className="";box.innerHTML=a.slice(0,10).map(x=>'<div class="support-history-item"><b>'+esc(x.type)+'</b> · '+esc(x.date)+'<small>'+esc(x.details)+'</small></div>').join("")}
-function sendSupportRequest(e){e.preventDefault();const type=document.getElementById("supportType").value,details=document.getElementById("supportDetails").value.trim(),name=document.getElementById("supportName").value.trim();if(!details){toast("Please describe your issue.");return}const user=window.firebase?.auth?.().currentUser;const message="LIFORA Support Request\nType: "+type+"\nName: "+(name||"Not provided")+"\nDetails: "+details;const key="lifora_support_history_"+(window.liforaCurrentUid||"guest");let a=[];try{a=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}a.unshift({type:type,details:details,date:new Date().toLocaleString()});localStorage.setItem(key,JSON.stringify(a.slice(0,30)));renderSupportHistory();openSupportWhatsApp(message);toast("WhatsApp opened. Tap Send to submit your request.");document.getElementById("supportDetails").value=""}
-
-function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2400)}
-$('date').value=new Date().toISOString().slice(0,10);toggleReminderTime();
-
-/* LIFORA guided tour: first-login walkthrough with manual replay */
-const liforaTourSteps=[
- {icon:'✦',title:'Welcome to LIFORA',kn:'LIFORAಗೆ ಸ್ವಾಗತ! ನಿಮ್ಮ ಜೀವನವನ್ನು ಸರಳವಾಗಿ ವ್ಯವಸ್ಥೆ ಮಾಡಲು ಇದು ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ಸ್ಥಳ.',desc:'Welcome! This quick tour shows you the main areas of the app. You can replay it anytime using App Guide.'},
- {icon:'☀️',title:'Your Dashboard',kn:'Dashboardನಲ್ಲಿ ನಿಮ್ಮ ದಿನದ ಮಾಹಿತಿ, ಒಟ್ಟು ದಾಖಲೆಗಳು, ಆದಾಯ ಮತ್ತು ಖರ್ಚುಗಳನ್ನು ನೋಡಬಹುದು.',desc:'Your greeting and overview live here. Check your records, monthly income, expenses and balance at a glance.'},
- {icon:'＋',title:'Add New Record',kn:'Add New ಒತ್ತಿ Document, Bill, Payment, Expense, Income ಅಥವಾ Reminder ಸೇರಿಸಿ.',desc:'Use the Add New button to save a document, bill, payment, warranty, expense, income, reminder or family record.'},
- {icon:'▦',title:'Explore Your Space',kn:'Documents, Bills, Payments, Warranties, Expenses, Reminders ಮತ್ತು Family ಪ್ರತ್ಯೇಕ ವಿಭಾಗಗಳಲ್ಲಿವೆ.',desc:'Open each separate section to search, view, edit or delete its records. Your information stays organized by category.'},
- {icon:'👤',title:'Profile & Settings',kn:'Profileನಲ್ಲಿ ನಿಮ್ಮ ಹೆಸರು, ಫೋಟೋ ಮತ್ತು ಜನ್ಮದಿನಾಂಕ ನಿರ್ವಹಿಸಿ. Settingsನಲ್ಲಿ ringtone ಆಯ್ಕೆಮಾಡಿ.',desc:'Tap your profile at the top to update personal details and manage available reminder and ringtone preferences.'},
- {icon:'💬',title:'Help & Support',kn:'ಸಹಾಯ ಬೇಕಾದರೆ Help & Support ವಿಭಾಗದಿಂದ WhatsApp ಮೂಲಕ ಸಂಪರ್ಕಿಸಿ.',desc:'Visit Help & Support whenever you need assistance. You can contact LIFORA support through WhatsApp.'}
-];
-let liforaTourIndex=0;
-function renderAppTour(){
- const step=liforaTourSteps[liforaTourIndex];if(!step)return;
- $('tourIcon').textContent=step.icon;$('tourTitle').textContent=step.title;$('tourKannada').textContent=step.kn;$('tourDescription').textContent=step.desc;
- $('tourCount').textContent=(liforaTourIndex+1)+' / '+liforaTourSteps.length;
- $('tourProgress').style.width=((liforaTourIndex+1)/liforaTourSteps.length*100)+'%';
- $('tourBack').style.visibility=liforaTourIndex===0?'hidden':'visible';
- $('tourNext').textContent=liforaTourIndex===liforaTourSteps.length-1?'Finish':'Next';
-}
-function startAppTour(manual=false){
- liforaTourIndex=0;renderAppTour();$('liforaTour').classList.remove('hidden');
- if(manual){try{localStorage.setItem('lifora_tour_seen_v1','1')}catch(e){}}
-}
-function moveAppTour(direction){
- liforaTourIndex+=direction;
- if(liforaTourIndex<0)liforaTourIndex=0;
- if(liforaTourIndex>=liforaTourSteps.length){finishAppTour();return}
- renderAppTour();
-}
-function finishAppTour(){
- $('liforaTour').classList.add('hidden');
- try{localStorage.setItem('lifora_tour_seen_v1','1')}catch(e){}
-}
-
+(()=>{'use strict';const KEY='lifora_next_data_v1';const $=id=>document.getElementById(id);const today=()=>new Date().toISOString().slice(0,10);let data={records:[],tasks:[],goals:[]};let view='All';let toastTimer;
+function read(){try{const saved=JSON.parse(localStorage.getItem(KEY)||'{}');data={records:Array.isArray(saved.records)?saved.records:[],tasks:Array.isArray(saved.tasks)?saved.tasks:[],goals:Array.isArray(saved.goals)?saved.goals:[]}}catch(_){data={records:[],tasks:[],goals:[]}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(_){notify('Could not save. Device storage may be full.')}}
+function notify(message){const el=$('toast');el.textContent=message;el.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.add('hidden'),2400)}
+function currency(n){return '₹'+(Number(n)||0).toLocaleString('en-IN',{maximumFractionDigits:2})}
+function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openModal(id){$(id).classList.remove('hidden');const field=$(id).querySelector('input:not([type=file]),select');if(field)setTimeout(()=>field.focus(),30)}
+function closeModal(id){$(id).classList.add('hidden')}
+function dateText(value){if(!value)return 'No date';const d=new Date(value+'T00:00:00');return d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}
+const icons={Document:'📁',Bill:'🧾',Payment:'💳',Reminder:'⏰',Expense:'🪙',Income:'🌱',Warranty:'🛡️',Family:'🏡',Note:'📝'};
+function render(){const month=new Date().toISOString().slice(0,7);const monthRecords=data.records.filter(r=>(r.date||'').startsWith(month));const income=monthRecords.filter(r=>r.type==='Income').reduce((s,r)=>s+(Number(r.amount)||0),0);const expense=monthRecords.filter(r=>r.type==='Expense'||(r.type==='Bill'&&r.paid)).reduce((s,r)=>s+(Number(r.amount)||0),0);$('totalStat').textContent=data.records.length;$('incomeStat').textContent=currency(income);$('expenseStat').textContent=currency(expense);$('balanceStat').textContent=currency(income-expense);$('overviewIncome').textContent=currency(income);$('overviewExpense').textContent=currency(expense);$('monthName').textContent=new Date().toLocaleDateString(undefined,{month:'long',year:'numeric'});const max=Math.max(income,expense,1);$('incomeBar').style.width=(income/max*100)+'%';$('expenseBar').style.width=(expense/max*100)+'%';$('dueCount').textContent=data.records.filter(r=>r.date&&r.date>=today()&&r.date<new Date(Date.now()+8*86400000).toISOString().slice(0,10)).length;$('favoriteCount').textContent=data.records.filter(r=>r.favorite).length;renderRecords();renderTasks();renderGoals()}
+function renderRecords(){const q=$('search').value.trim().toLowerCase();const f=$('filter').value;let list=data.records.filter(r=>(view==='All'||r.type===view)&&(f==='All'||r.type===f)&&(!q||[r.title,r.notes,r.type].join(' ').toLowerCase().includes(q))).sort((a,b)=>(b.created||'').localeCompare(a.created||''));$('recordCount').textContent=list.length+' item'+(list.length===1?'':'s');$('recordList').innerHTML=list.length?list.map(r=>`<article class="record"><div class="record-icon">${icons[r.type]||'✦'}</div><div class="record-main"><b>${escapeHtml(r.title)}</b><small>${escapeHtml(r.type)} · ${dateText(r.date)}${r.amount?` · ${currency(r.amount)}`:''}${r.time?` · ${escapeHtml(r.time)}`:''}</small></div><span class="tag">${escapeHtml(r.type)}</span><div class="record-tools"><button class="tiny" data-fav="${escapeHtml(r.id)}" aria-label="${r.favorite?'Remove favorite':'Add favorite'}">${r.favorite?'★':'☆'}</button><button class="tiny" data-delete="${escapeHtml(r.id)}" aria-label="Delete ${escapeHtml(r.title)}">✕</button></div></article>`).join(''):'<div class="empty">Nothing here yet. Add a record to start your collection.</div>'}
+function renderTasks(){const tasks=data.tasks.filter(t=>!t.done||t.date>=today()).sort((a,b)=>(a.done?1:0)-(b.done?1:0)||(a.date||'').localeCompare(b.date||''));$('taskList').innerHTML=tasks.length?tasks.map(t=>`<label class="task ${t.done?'done':''}"><input type="checkbox" data-task="${escapeHtml(t.id)}" ${t.done?'checked':''}><span class="task-text"><b>${escapeHtml(t.title)}</b><small>${t.date?dateText(t.date):'No due date'}${t.date===today()?' · Today':''}</small></span><button type="button" class="tiny" data-task-delete="${escapeHtml(t.id)}" aria-label="Delete task">✕</button></label>`).join(''):'<div class="empty">A clear day. Add a task whenever something comes to mind.</div>'}
+function renderGoals(){$('goalList').innerHTML=data.goals.length?data.goals.map(g=>{const percent=Math.min(100,Math.round((Number(g.progress)||0)/Math.max(Number(g.target)||1,1)*100));return `<div class="goal"><div class="goal-row"><b>${escapeHtml(g.title)}</b><button class="tiny" data-goal-delete="${escapeHtml(g.id)}" aria-label="Delete goal">✕</button></div><div class="goal-row"><small>${Number(g.progress)||0} of ${Number(g.target)||1}</small><button class="tiny" data-goal-step="${escapeHtml(g.id)}">+1 step</button></div><div class="progress" role="progressbar" aria-valuenow="${percent}" aria-valuemin="0" aria-valuemax="100"><span style="width:${percent}%"></span></div></div>`}).join(''):'<div class="empty">Add a goal to celebrate your progress.</div>'}
+function newRecord(type='Document'){ $('recordForm').reset();$('recordDate').value=today();$('recordType').value=type;$('timeWrap').classList.toggle('hidden',type!=='Reminder');openModal('recordModal')}
+$('recordType').addEventListener('change',e=>$('timeWrap').classList.toggle('hidden',e.target.value!=='Reminder'));
+$('recordForm').addEventListener('submit',e=>{e.preventDefault();data.records.unshift({id:'r_'+Date.now(),type:$('recordType').value,title:$('recordTitle').value.trim(),amount:Number($('recordAmount').value)||0,date:$('recordDate').value,notes:$('recordNotes').value.trim(),time:$('recordTime').value||'',created:new Date().toISOString(),favorite:false});save();render();closeModal('recordModal');notify('Saved to your LIFORA space.')});
+$('taskForm').addEventListener('submit',e=>{e.preventDefault();data.tasks.push({id:'t_'+Date.now(),title:$('taskTitle').value.trim(),date:$('taskDate').value,done:false});save();render();closeModal('taskModal');e.target.reset();notify('Task added.')});
+$('goalForm').addEventListener('submit',e=>{e.preventDefault();data.goals.push({id:'g_'+Date.now(),title:$('goalTitle').value.trim(),target:Math.max(1,Number($('goalTarget').value)||1),progress:Math.min(Number($('goalProgress').value)||0,Number($('goalTarget').value)||1)});save();render();closeModal('goalModal');e.target.reset();notify('Goal saved.')});
+document.addEventListener('click',e=>{const close=e.target.closest('[data-close]');if(close)closeModal(close.dataset.close);const quick=e.target.closest('[data-type]');if(quick)newRecord(quick.dataset.type);const fav=e.target.closest('[data-fav]');if(fav){const item=data.records.find(r=>r.id===fav.dataset.fav);if(item)item.favorite=!item.favorite;save();render()}const del=e.target.closest('[data-delete]');if(del&&confirm('Delete this record?')){data.records=data.records.filter(r=>r.id!==del.dataset.delete);save();render();notify('Record deleted.')}const task=e.target.closest('[data-task]');if(task&&e.target.matches('input')){const item=data.tasks.find(t=>t.id===task.dataset.task);if(item)item.done=e.target.checked;save();renderTasks()}const td=e.target.closest('[data-task-delete]');if(td){data.tasks=data.tasks.filter(t=>t.id!==td.dataset.taskDelete);save();renderTasks()}const gd=e.target.closest('[data-goal-delete]');if(gd){data.goals=data.goals.filter(g=>g.id!==gd.dataset.goalDelete);save();renderGoals()}const step=e.target.closest('[data-goal-step]');if(step){const g=data.goals.find(x=>x.id===step.dataset.goalStep);if(g)g.progress=Math.min(Number(g.target),Number(g.progress)+1);save();renderGoals()}});
+$('search').addEventListener('input',renderRecords);$('filter').addEventListener('change',()=>{view='All';renderRecords()});$('addTop').addEventListener('click',()=>newRecord());$('fab').addEventListener('click',()=>newRecord());$('addTask').addEventListener('click',()=>{ $('taskForm').reset();$('taskDate').value=today();openModal('taskModal')});$('newGoal').addEventListener('click',()=>openModal('goalModal'));
+document.querySelectorAll('[data-nav]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-nav]').forEach(x=>x.classList.toggle('active',x===btn));const target={home:document.querySelector('.hero'),tasks:document.querySelector('#taskList'),records:document.querySelector('#recordsPanel'),goals:document.querySelector('#goalList')}[btn.dataset.nav];target?.scrollIntoView({behavior:'smooth',block:'center'})}));
+function exportBackup(){const blob=new Blob([JSON.stringify({app:'LIFORA',version:1,exportedAt:new Date().toISOString(),...data},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lifora-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href);notify('Backup exported.')}$('exportBtn').addEventListener('click',exportBackup);$('exportBtn2').addEventListener('click',exportBackup);
+$('importFile').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const parsed=JSON.parse(reader.result);const records=Array.isArray(parsed)?parsed:parsed.records;if(!Array.isArray(records))throw Error('Invalid backup');if(!confirm(`Import ${records.length} records? Existing records will be kept.`))return;data.records=[...data.records,...records.map(r=>({...r,id:'import_'+Date.now()+'_'+Math.random().toString(36).slice(2)}))];if(Array.isArray(parsed.tasks))data.tasks=[...data.tasks,...parsed.tasks];if(Array.isArray(parsed.goals))data.goals=[...data.goals,...parsed.goals];save();render();notify('Backup imported.') }catch(_){notify('That file could not be read as a LIFORA backup.')}finally{e.target.value=''}};reader.readAsText(file)});
+const tips=['Choose one small thing you can finish today. Progress beats perfect plans.','A quick review now can save you a last-minute scramble later.','You do not need to organize everything at once. Start with one record.','Make space for rest; it belongs on the list too.','Celebrate what you have already taken care of.'];let tip=0;$('newTip').addEventListener('click',()=>{$('tipText').textContent=tips[++tip%tips.length]});
+$('themeBtn').addEventListener('click',()=>{document.body.classList.toggle('light');const light=document.body.classList.contains('light');localStorage.setItem('lifora_next_theme',light?'light':'dark');$('themeBtn').textContent=light?'☾':'☼';document.querySelector('meta[name="theme-color"]').content=light?'#f4f5fb':'#10121b'});
+$('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});const hour=new Date().getHours();$('greeting').textContent=hour<12?'A fresh start, at your pace.':hour<17?'Make room for what matters.':'A little clarity for your evening.';$('monthName').textContent=new Date().toLocaleDateString(undefined,{month:'long',year:'numeric'});if(localStorage.getItem('lifora_next_theme')==='light'){$('themeBtn').click()}read();render();
+})();
 </script>
-<script src="firebase-auth.js"></script>
-
-<div id="liforaTour" class="tour-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
- <div class="tour-card">
-  <div class="tour-brand"><span>LIFORA • APP TOUR</span><span id="tourCount" class="tour-step-count">1 / 6</span></div>
-  <div class="tour-progress"><span id="tourProgress"></span></div>
-  <div id="tourIcon" class="tour-icon">✦</div>
-  <h2 id="tourTitle">Welcome to LIFORA</h2>
-  <p id="tourKannada" class="tour-kannada">LIFORAಗೆ ಸ್ವಾಗತ!</p>
-  <p id="tourDescription">Your personal space to keep life organized.</p>
-  <div class="tour-actions">
-   <button id="tourSkip" class="btn secondary tour-skip" type="button" onclick="finishAppTour()">Skip</button>
-   <button id="tourBack" class="btn secondary" type="button" onclick="moveAppTour(-1)">Back</button>
-   <button id="tourNext" class="btn" type="button" onclick="moveAppTour(1)">Next</button>
-  </div>
- </div>
-</div>
-
 </body>
 </html>
