@@ -100,10 +100,12 @@ jobs:
           open(m, "w", encoding="utf-8").write(manifest)
           p = "www/index.html"
           app = open(p, encoding="utf-8").read()
-          old = "const LIFORA_APP_VERSION=\'1.0.0\';"
-          new = "const LIFORA_APP_VERSION=\'" + os.environ["VERSION_NAME"] + "\';"
-          if old not in app: raise SystemExit("Could not update embedded app version")
-          open(p, "w", encoding="utf-8").write(app.replace(old, new, 1))
+          # Android versionCode/versionName above are authoritative.
+          # Update this optional constant only if it exists in www/index.html.
+          pattern = r"const\\s+LIFORA_APP_VERSION\\s*=\\s*['\\\"][^'\\\"]+['\\\"]\\s*;"
+          updated, count = re.subn(pattern, "const LIFORA_APP_VERSION='" + os.environ["VERSION_NAME"] + "';", app, count=1)
+          if count:
+              open(p, "w", encoding="utf-8").write(updated)
           PY
           npx cap copy android
 
