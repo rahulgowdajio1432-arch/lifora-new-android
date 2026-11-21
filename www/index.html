@@ -582,5 +582,52 @@ $('date').value=new Date().toISOString().slice(0,10);toggleReminderTime();
  document.addEventListener('DOMContentLoaded',modernize);
 })();
 </script>
+
+<style id="lifora-modern-navigation-css">
+#appView .wrap{max-width:900px;padding-bottom:105px}
+#appView .space-group,#appView .explore-heading{display:none!important}
+#appView .lifora-hero{margin-bottom:14px;padding:22px 20px}
+#appView .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+#appView .stat{padding:13px;border-radius:17px;min-width:0}
+#appView .stat .value{font-size:clamp(20px,5vw,27px)}
+#appView .daily-panel{margin:12px 0 18px;padding:16px;border-radius:20px}
+.lifora-home-section{margin:18px 0 22px}
+.lifora-home-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:12px}
+.lifora-home-heading h3{margin:4px 0 0;font-size:19px;color:var(--white)}
+.lifora-home-heading small{color:var(--muted);font-size:10px;letter-spacing:1.2px}
+.lifora-home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.lifora-home-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:118px;padding:15px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,var(--surface2),rgba(20,25,34,.78));color:var(--white);text-align:left;box-shadow:0 8px 22px #0002}
+.lifora-home-tile:active{transform:scale(.98)}
+.lifora-home-tile .tile-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,rgba(219,184,112,.22),rgba(105,201,255,.10));border:1px solid rgba(219,184,112,.24);color:var(--gold2);font-size:21px;margin-bottom:10px}
+.lifora-home-tile b{font-size:13px}.lifora-home-tile small{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.4}.lifora-home-tile .tile-arrow{position:absolute;right:14px;top:16px;color:var(--muted);font-size:17px}
+#liforaUtilityOverlay{display:none;position:fixed;inset:0;z-index:1100;background:var(--bg);overflow:auto;padding:calc(12px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom))}
+#liforaUtilityOverlay.open{display:block}.lifora-utility-shell{max-width:720px;margin:0 auto;min-height:100%}
+.lifora-utility-head{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:12px;padding:9px 0 16px;background:var(--bg)}
+.lifora-utility-head button{border:1px solid var(--line);border-radius:12px;padding:9px 13px;background:var(--surface2);color:var(--gold2)}
+.lifora-utility-head b{font-size:15px;letter-spacing:1.5px}.lifora-utility-content>.panel{margin:0 0 15px}.lifora-utility-content #formPanel{display:block!important}.lifora-utility-content #formPanel.hidden{display:none!important}
+@media(min-width:620px){.lifora-home-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#appView .stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<script id="lifora-modern-navigation">
+(function(){
+function init(){
+ const app=document.getElementById('appView'),wrap=app&&app.querySelector('.wrap');if(!wrap||document.getElementById('liforaHomeNavigation'))return;
+ const nav=document.createElement('section');nav.id='liforaHomeNavigation';nav.className='lifora-home-section';
+ const cats=[['Document','▤','Documents','Personal files & IDs'],['Bill','▧','Bills','Due dates & bill records'],['Payment','⇄','Payments','Payment history'],['Expense','↘','Expenses','Track your spending'],['Income','↗','Income','Track money received'],['Reminder','◷','Reminders','Tasks & important dates'],['Warranty','◇','Warranties','Product protection'],['Family','⌂','Family','Family information']];
+ nav.innerHTML='<div class="lifora-home-heading"><div><small>YOUR PERSONAL SPACE</small><h3>Explore LIFORA</h3></div><span class="pill">ALL SECTIONS</span></div><div class="lifora-home-grid">'+cats.map(x=>'<button class="lifora-home-tile" type="button" onclick="filterType(\''+x[0]+'\')"><span class="tile-arrow">›</span><span class="tile-icon">'+x[1]+'</span><b>'+x[2]+'</b><small>'+x[3]+'</small></button>').join('')+'</div><div class="lifora-home-heading" style="margin-top:24px"><div><small>MANAGE YOUR APP</small><h3>More Options</h3></div></div><div class="lifora-home-grid"><button class="lifora-home-tile" onclick="liforaOpenUtility(\'overview\')"><span class="tile-arrow">›</span><span class="tile-icon">▥</span><b>Monthly Overview</b><small>Income, expenses & balance</small></button><button class="lifora-home-tile" onclick="liforaOpenUtility(\'records\')"><span class="tile-arrow">›</span><span class="tile-icon">☷</span><b>All Records</b><small>Search every saved record</small></button><button class="lifora-home-tile" onclick="liforaOpenUtility(\'backup\')"><span class="tile-arrow">›</span><span class="tile-icon">☁</span><b>Backup & Restore</b><small>Sync, export or restore</small></button><button class="lifora-home-tile" onclick="liforaOpenUtility(\'support\')"><span class="tile-arrow">›</span><span class="tile-icon">?</span><b>Help & Support</b><small>FAQs and customer help</small></button><button class="lifora-home-tile" onclick="openProfile()"><span class="tile-arrow">›</span><span class="tile-icon">◎</span><b>Profile</b><small>Your personal details</small></button><button class="lifora-home-tile" onclick="openSettings()"><span class="tile-arrow">›</span><span class="tile-icon">⚙</span><b>Settings</b><small>App preferences & categories</small></button></div>';
+ const daily=wrap.querySelector('.daily-panel');if(daily)daily.insertAdjacentElement('afterend',nav);else wrap.insertBefore(nav,wrap.children[2]);
+ const overlay=document.createElement('div');overlay.id='liforaUtilityOverlay';overlay.innerHTML='<div class="lifora-utility-shell"><header class="lifora-utility-head"><button type="button" onclick="liforaCloseUtility()">← Back</button><div><b>LIFORA</b><small style="display:block;color:var(--muted);font-size:10px">YOUR PERSONAL SPACE</small></div></header><div class="lifora-utility-content" id="liforaUtilityContent"></div></div>';document.body.appendChild(overlay);
+ const content=document.getElementById('liforaUtilityContent'),panels=[...wrap.querySelectorAll('section.panel')];let monthly=null,records=null,backup=null;
+ const form=document.getElementById('formPanel'),support=document.getElementById('supportPanel');
+ panels.forEach(p=>{if(p===form||p===support)return;if(p.querySelector('#recordsList'))records=p;else if(p.textContent.includes('Data & Cloud Backup'))backup=p;else if(p.textContent.includes('Monthly Overview'))monthly=p});
+ [monthly,records,backup,form,support].forEach(p=>{if(p){p.dataset.liforaMoved='1';content.appendChild(p)}});
+ wrap.querySelectorAll('.space-group,.explore-heading').forEach(el=>el.style.display='none');
+ window.liforaOpenUtility=function(which){const map={overview:[monthly,'Monthly Overview'],records:[records,'All Records'],backup:[backup,'Backup & Restore'],support:[support,'Help & Support'],form:[form,'Add New Record']};const item=map[which];if(!item||!item[0])return;overlay.querySelector('.lifora-utility-head b').textContent=item[1];overlay.classList.add('open');if(which==='form')window.showForm();if(which==='support'&&window.renderSupportHistory)window.renderSupportHistory();if(which==='records'&&window.render)window.render()};
+ window.liforaCloseUtility=function(){if(form)form.classList.add('hidden');overlay.classList.remove('open')};
+ const oldShow=window.showForm;if(typeof oldShow==='function'&&!oldShow.__liforaRouted){window.showForm=function(){overlay.classList.add('open');overlay.querySelector('.lifora-utility-head b').textContent='Add New Record';oldShow.apply(this,arguments)};window.showForm.__liforaRouted=true}
+ const oldHide=window.hideForm;if(typeof oldHide==='function'&&!oldHide.__liforaRouted){window.hideForm=function(){oldHide.apply(this,arguments);overlay.classList.remove('open')};window.hideForm.__liforaRouted=true}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(init,0));else setTimeout(init,0);
+})();
+</script>
 </body>
 </html>
