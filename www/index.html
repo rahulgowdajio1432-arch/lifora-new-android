@@ -490,5 +490,93 @@ $('date').value=new Date().toISOString().slice(0,10);toggleReminderTime();
 })();
 </script>
 
+
+<style>
+/* LIFORA guided onboarding */
+.lifora-guide-overlay{z-index:1200}
+.lifora-guide-card{width:min(480px,100%);padding:24px;border-radius:26px;background:linear-gradient(145deg,#242017,#10141c);border:1px solid rgba(226,190,117,.55);box-shadow:0 28px 90px #000c}
+.lifora-guide-progress{height:5px;background:#34343a;border-radius:20px;overflow:hidden;margin:12px 0 20px}
+.lifora-guide-progress span{display:block;height:100%;background:linear-gradient(90deg,#b98e49,#f2d99b);transition:width .2s}
+.lifora-guide-count{color:#d9b66f;font-size:11px;letter-spacing:1.8px;font-weight:800}
+.lifora-guide-card .guide-actions{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.lifora-guide-card .guide-actions button{min-width:92px}
+.lifora-category-card .category-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,rgba(216,180,106,.2),rgba(105,145,173,.12));border:1px solid rgba(216,180,106,.22);color:#f2d99b;font-size:22px;font-weight:700}
+.lifora-category-row .category-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:rgba(216,180,106,.12);color:#f2d99b;font-size:20px}
+.drawer-link .drawer-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:rgba(216,180,106,.12);border:1px solid rgba(216,180,106,.16);color:#f2d99b;font-size:19px}
+.lifora-terms-check{cursor:pointer}
+</style>
+<script>
+(function(){
+ const guideSteps=[
+  ['Welcome to LIFORA','This is your personal space. Your dashboard gives you a quick view of your day and your saved information.'],
+  ['Your dashboard','Check your totals, monthly income, expenses and balance here. Your greeting changes with the time of day.'],
+  ['Add a record','Tap “Add New” to save a bill, payment, income or expense. Enter the details and save.'],
+  ['Explore categories','Use the category cards or the left menu to open Bills, Expenses, Income, Payments and Reminders.'],
+  ['Search and manage','Use Search to find saved records. Open a record to review or update it.'],
+  ['Profile and settings','Open Profile to update your details. Settings & Categories lets you add, rename and show or hide categories.'],
+  ['Backup and support','Use Sync Now when cloud sync is available, export a backup for your own copy, and visit Help & Support whenever needed.']
+ ];
+ let step=0;
+ function showStep(){
+  const body=document.getElementById('liforaInfoBody'),title=document.getElementById('liforaInfoTitle');
+  if(!body||!title)return;
+  title.textContent=guideSteps[step][0];
+  body.innerHTML='<div class="lifora-guide-count">YOUR LIFORA TOUR · '+(step+1)+' OF '+guideSteps.length+'</div><div class="lifora-guide-progress"><span style="width:'+((step+1)/guideSteps.length*100)+'%"></span></div><p>'+guideSteps[step][1]+'</p>';
+  const actions=document.querySelector('#liforaInfoModal .guide-actions');
+  actions.innerHTML='<button class="btn secondary" type="button" id="liforaTourSkip">Skip</button><button class="btn" type="button" id="liforaTourNext">'+(step===guideSteps.length-1?'Finish':'Next →')+'</button>';
+  document.getElementById('liforaTourSkip').onclick=finish;
+  document.getElementById('liforaTourNext').onclick=()=>{if(step<guideSteps.length-1){step++;showStep()}else finish()};
+  document.getElementById('liforaInfoModal').classList.add('open');
+ }
+ function finish(){
+  document.getElementById('liforaInfoModal').classList.remove('open');
+  const uid=window.liforaCurrentUid||window.firebase?.auth?.()?.currentUser?.uid||'guest';
+  localStorage.setItem('lifora_tour_completed_'+uid,'1');
+ }
+ function launchIfNew(){
+  const uid=window.liforaCurrentUid||window.firebase?.auth?.()?.currentUser?.uid;
+  if(!uid)return;
+  if(localStorage.getItem('lifora_tour_completed_'+uid)==='1')return;
+  step=0;showStep();
+ }
+ const oldOpen=window.openApp;
+ if(typeof oldOpen==='function'&&!oldOpen.__liforaTourWrapped){
+  window.openApp=function(){oldOpen.apply(this,arguments);setTimeout(launchIfNew,650)};
+  window.openApp.__liforaTourWrapped=true;
+ }
+ // For users whose app session is restored through the auth listener.
+ document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>{if(!document.getElementById('appView')?.classList.contains('hidden'))launchIfNew()},900));
+ // A new-user checkbox opens the full terms before it can be accepted.
+ document.addEventListener('click',function(e){
+  if(e.target&&e.target.id==='liforaTermsAccept'){
+   e.preventDefault();e.target.checked=false;
+   const modal=document.getElementById('liforaInfoModal');
+   if(modal){
+    document.getElementById('liforaInfoTitle').textContent='Terms & Conditions';
+    const terms=document.getElementById('liforaInfoBody');
+    terms.innerHTML='<p><b>Effective date: 21 November 2026</b></p><p>By creating a LIFORA account, you agree to use the app responsibly and provide accurate information.</p><h3>1. App purpose</h3><p>LIFORA helps organise personal records, plans, reminders and everyday information. It is not financial, legal or medical advice.</p><h3>2. Account security</h3><p>Keep your login details private. You are responsible for activity under your account.</p><h3>3. Data and backups</h3><p>Information may be stored on your device and synced to cloud services when enabled. Keep your own backup of important records.</p><h3>4. Responsible use</h3><p>Do not misuse the app, disrupt its services or attempt unauthorised access.</p><h3>5. Availability</h3><p>Features may change and service may occasionally be unavailable. You remain responsible for decisions made using your records.</p><h3>6. Support</h3><p>Use Help & Support in the app. LIFORA is powered by Vidya Rahul Tech Solutions.</p>';
+    const a=modal.querySelector('.guide-actions');a.innerHTML='<button class="btn secondary" type="button" id="liforaTermsBack">Back</button><button class="btn" type="button" id="liforaTermsAgree">I Agree ✓</button>';
+    modal.classList.add('open');
+    document.getElementById('liforaTermsBack').onclick=()=>modal.classList.remove('open');
+    document.getElementById('liforaTermsAgree').onclick=()=>{const c=document.getElementById('liforaTermsAccept');if(c)c.checked=true;modal.classList.remove('open')};
+   }
+  }
+ },true);
+ // Modern consistent icon treatment; category names and behaviour remain unchanged.
+ const iconMap={'Document':'▤','Bill':'▧','Payment':'⇄','Warranty':'◇','Expense':'↘','Income':'↗','Reminder':'◷','Family':'⌂'};
+ function modernize(){
+  document.querySelectorAll('.lifora-category-card').forEach(card=>{
+   const name=card.querySelector('b')?.textContent?.trim();const span=card.querySelector('span');
+   if(span&&iconMap[name]){span.className='category-icon';span.textContent=iconMap[name]}
+  });
+  document.querySelectorAll('.lifora-category-row').forEach(row=>{
+   const name=row.querySelector('.cat-meta b')?.textContent?.trim();const span=row.querySelector('span');
+   if(span&&iconMap[name]){span.className='category-icon';span.textContent=iconMap[name]}
+  });
+ }
+ new MutationObserver(modernize).observe(document.documentElement,{childList:true,subtree:true});
+ document.addEventListener('DOMContentLoaded',modernize);
+})();
+</script>
 </body>
 </html>
