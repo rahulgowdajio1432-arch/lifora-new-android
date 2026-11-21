@@ -623,6 +623,7 @@ function init(){
  wrap.querySelectorAll('.space-group,.explore-heading').forEach(el=>el.style.display='none');
  window.liforaOpenUtility=function(which){const map={overview:[monthly,'Monthly Overview'],records:[records,'All Records'],backup:[backup,'Backup & Restore'],support:[support,'Help & Support'],form:[form,'Add New Record']};const item=map[which];if(!item||!item[0])return;overlay.querySelector('.lifora-utility-head b').textContent=item[1];overlay.classList.add('open');if(which==='form')window.showForm();if(which==='support'&&window.renderSupportHistory)window.renderSupportHistory();if(which==='records'&&window.render)window.render()};
  window.liforaCloseUtility=function(){if(form)form.classList.add('hidden');overlay.classList.remove('open')};
+ const oldSupport=window.openSupport;if(typeof oldSupport==='function'&&!oldSupport.__liforaRouted){window.openSupport=function(){window.liforaOpenUtility('support')};window.openSupport.__liforaRouted=true}
  const oldShow=window.showForm;if(typeof oldShow==='function'&&!oldShow.__liforaRouted){window.showForm=function(){overlay.classList.add('open');overlay.querySelector('.lifora-utility-head b').textContent='Add New Record';oldShow.apply(this,arguments)};window.showForm.__liforaRouted=true}
  const oldHide=window.hideForm;if(typeof oldHide==='function'&&!oldHide.__liforaRouted){window.hideForm=function(){oldHide.apply(this,arguments);overlay.classList.remove('open')};window.hideForm.__liforaRouted=true}
 }
