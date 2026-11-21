@@ -399,5 +399,96 @@ $('date').value=new Date().toISOString().slice(0,10);toggleReminderTime();
 })();
 </script>
 
+
+<style>
+#liforaMenuBtn{width:42px;height:42px;flex:0 0 42px;border:1px solid var(--line);border-radius:13px;background:var(--surface2);color:var(--gold2);font-size:21px}
+.lifora-drawer-backdrop{position:fixed;inset:0;background:#0009;z-index:80;opacity:0;visibility:hidden;transition:.22s}
+.lifora-drawer-backdrop.open{opacity:1;visibility:visible}
+.lifora-drawer{position:fixed;z-index:81;left:0;top:0;bottom:0;width:min(310px,86vw);padding:calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));background:var(--surface);border-right:1px solid var(--line);box-shadow:20px 0 60px #0007;transform:translateX(-105%);transition:transform .25s;overflow:auto;backdrop-filter:blur(25px)}
+.lifora-drawer.open{transform:translateX(0)}
+.drawer-brand{display:flex;align-items:center;gap:12px;padding:10px 5px 22px;border-bottom:1px solid var(--line);margin-bottom:15px}
+.drawer-brand img{width:48px;height:48px;border-radius:14px;border:1px solid var(--line)}
+.drawer-brand b{display:block;letter-spacing:3px;color:var(--gold2)}.drawer-brand small{color:var(--muted);font-size:10px}
+.drawer-link{width:100%;display:flex;align-items:center;gap:13px;padding:14px 13px;margin:5px 0;border:1px solid transparent;border-radius:13px;background:transparent;color:var(--white);text-align:left}
+.drawer-link:active,.drawer-link:hover{background:var(--surface2);border-color:var(--line)}
+.drawer-link span:first-child{font-size:20px;width:25px;text-align:center}.drawer-caption{font-size:10px;letter-spacing:1.7px;color:var(--muted);margin:18px 10px 7px}
+#liforaCategoryPanel{margin:16px 0 22px}
+.lifora-category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lifora-category-card{min-width:0;border:1px solid var(--line);background:var(--surface2);color:var(--white);border-radius:15px;padding:13px;text-align:left}
+.lifora-category-card b{display:block;margin-top:6px;font-size:13px;overflow-wrap:anywhere}.lifora-category-card small{color:var(--muted);font-size:10px}
+.lifora-settings{position:fixed;inset:0;z-index:90;display:none;overflow:auto;background:var(--bg);padding:calc(18px + env(safe-area-inset-top)) 15px calc(24px + env(safe-area-inset-bottom))}
+.lifora-settings.open{display:block}.lifora-settings-inner{max-width:650px;margin:0 auto}
+.lifora-settings-head{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;padding:8px 0 14px;background:var(--bg);z-index:2}
+.lifora-category-row{display:flex;align-items:center;gap:9px;padding:11px 0;border-bottom:1px solid var(--line)}
+.lifora-category-row .cat-meta{flex:1;min-width:0}.lifora-category-row b{display:block}.lifora-category-row small{color:var(--muted)}
+.lifora-category-row button{border:1px solid var(--line);background:var(--surface2);color:var(--gold2);border-radius:9px;padding:7px 9px;font-size:11px}
+.lifora-add-category{display:grid;grid-template-columns:1fr 80px auto;gap:8px;margin:12px 0}
+@media(max-width:520px){.lifora-add-category{grid-template-columns:1fr 68px}.lifora-add-category button{grid-column:1/-1}.top{flex-wrap:wrap}}
+</style>
+<div id="liforaDrawerBackdrop" class="lifora-drawer-backdrop" onclick="closeLiforaDrawer()"></div>
+<aside id="liforaSideDrawer" class="lifora-drawer" aria-label="Main menu">
+ <div class="drawer-brand"><img src="lifora-icon.svg" alt="LIFORA"><div><b>LIFORA</b><small>Your life. Organized.</small></div></div>
+ <button class="drawer-link" type="button" onclick="drawerProfile()"><span>👤</span><span>Profile</span></button>
+ <button class="drawer-link" type="button" onclick="drawerSettings()"><span>⚙️</span><span>Settings & Categories</span></button>
+ <div class="drawer-caption">YOUR PERSONAL SPACE</div>
+ <button class="drawer-link" type="button" onclick="drawerCategory('Bill')"><span>🧾</span><span>Bills</span></button>
+ <button class="drawer-link" type="button" onclick="drawerCategory('Expense')"><span>💳</span><span>Expenses</span></button>
+ <button class="drawer-link" type="button" onclick="drawerCategory('Income')"><span>💰</span><span>Income</span></button>
+ <button class="drawer-link" type="button" onclick="drawerCategory('Payment')"><span>💸</span><span>Payments</span></button>
+ <button class="drawer-link" type="button" onclick="drawerCategory('Reminder')"><span>⏰</span><span>Reminders</span></button>
+ <button class="drawer-link" type="button" onclick="openSupport();closeLiforaDrawer()"><span>🛟</span><span>Help & Support</span></button>
+</aside>
+<section id="liforaSettingsPage" class="lifora-settings" role="dialog" aria-modal="true" aria-label="LIFORA Settings">
+ <div class="lifora-settings-inner">
+  <div class="lifora-settings-head"><div><div class="eyebrow">PERSONALIZE YOUR SPACE</div><h2 style="margin:5px 0;color:var(--white)">Settings & Categories</h2></div><button class="btn secondary" onclick="closeLiforaSettings()">Close ✕</button></div>
+  <div class="panel"><h3 style="margin-top:0">Manage Categories</h3><p style="color:var(--muted);font-size:13px">Add your own categories or show/hide the categories you use. Hiding a category never deletes its saved records.</p>
+   <div class="lifora-add-category"><input id="liforaNewCategory" class="field" maxlength="28" placeholder="New category name"><input id="liforaNewCategoryIcon" class="field" maxlength="4" value="📌" aria-label="Category icon"><button class="btn" onclick="addLiforaCategory()">＋ Add</button></div>
+   <div id="liforaCategoryManager"></div>
+  </div>
+  <div class="panel"><h3 style="margin-top:0">Appearance</h3><p style="color:var(--muted);font-size:13px">Change between Light and Dark theme using the theme button on the top bar.</p><button class="btn secondary" onclick="document.getElementById('liforaThemeToggle')?.click()">Switch Theme</button></div>
+  <div class="panel"><h3 style="margin-top:0">Profile</h3><p style="color:var(--muted);font-size:13px">Update your name, date of birth and profile photo.</p><button class="btn" onclick="closeLiforaSettings();openProfile()">Open Profile</button></div>
+ </div>
+</section>
+<script>
+(function(){
+ const defaults=[['Document','📁'],['Bill','🧾'],['Payment','💸'],['Warranty','🛡️'],['Expense','💳'],['Income','💰'],['Reminder','⏰'],['Family','🏡']];
+ const key=()=> 'lifora_categories_'+(window.liforaCurrentUid||'guest');
+ let cats=[];
+ function loadCats(){try{const saved=JSON.parse(localStorage.getItem(key())||'null');cats=Array.isArray(saved)?saved:defaults.map(x=>({name:x[0],icon:x[1],visible:true,custom:false}));defaults.forEach(x=>{if(!cats.some(c=>c.name===x[0]))cats.push({name:x[0],icon:x[1],visible:true,custom:false})})}catch(e){cats=defaults.map(x=>({name:x[0],icon:x[1],visible:true,custom:false}))}saveCats()}
+ function saveCats(){localStorage.setItem(key(),JSON.stringify(cats))}
+ function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+ function syncTypeOptions(){
+  const sel=document.getElementById('type');if(sel){const old=sel.value;sel.innerHTML=cats.filter(c=>c.visible).map(c=>'<option value="'+esc(c.name)+'">'+esc(c.name)+'</option>').join('');if(cats.some(c=>c.name===old&&c.visible))sel.value=old}
+  const filter=document.getElementById('filter');if(filter){const old=filter.value;filter.innerHTML='<option value="All">All Records</option>'+cats.map(c=>'<option value="'+esc(c.name)+'">'+esc(c.name)+'</option>').join('');filter.value=old}
+ }
+ function renderCategoryCards(){
+  const host=document.getElementById('liforaCategoryGrid');if(!host)return;
+  host.innerHTML=cats.filter(c=>c.visible).map(c=>'<button class="lifora-category-card" type="button" onclick="filterType(\''+esc(c.name).replace(/'/g,"\\'")+'\')"><span style="font-size:22px">'+esc(c.icon)+'</span><b>'+esc(c.name)+'</b><small>'+records.filter(r=>r.type===c.name).length+' records · Open category</small></button>').join('');
+ }
+ function renderManager(){
+  const host=document.getElementById('liforaCategoryManager');if(!host)return;
+  host.innerHTML=cats.map((c,i)=>'<div class="lifora-category-row"><span style="font-size:22px">'+esc(c.icon)+'</span><div class="cat-meta"><b>'+esc(c.name)+'</b><small>'+(c.custom?'Custom category':'Built-in category')+'</small></div><button type="button" onclick="toggleLiforaCategory('+i+')">'+(c.visible?'Hide':'Show')+'</button>'+(c.custom?'<button type="button" onclick="renameLiforaCategory('+i+')">Rename</button>':'')+'</div>').join('');
+ }
+ window.toggleLiforaCategory=function(i){if(!cats[i])return;cats[i].visible=!cats[i].visible;saveCats();refresh();};
+ window.renameLiforaCategory=function(i){const c=cats[i];if(!c||!c.custom)return;const n=prompt('Enter new category name',c.name);if(!n||!n.trim())return;const name=n.trim().slice(0,28);if(cats.some((x,j)=>j!==i&&x.name.toLowerCase()===name.toLowerCase())){alert('This category already exists.');return}const old=c.name;c.name=name;try{records.forEach(r=>{if(r.type===old)r.type=name});persist()}catch(e){}saveCats();refresh();};
+ window.addLiforaCategory=function(){const input=document.getElementById('liforaNewCategory'),icon=document.getElementById('liforaNewCategoryIcon');const name=input.value.trim().slice(0,28);if(!name){input.focus();return}if(cats.some(c=>c.name.toLowerCase()===name.toLowerCase())){toast('Category already exists.');return}cats.push({name,icon:icon.value.trim()||'📌',visible:true,custom:true});input.value='';saveCats();refresh();toast('Category added.');};
+ function refresh(){syncTypeOptions();renderCategoryCards();renderManager()}
+ window.openLiforaDrawer=function(){document.getElementById('liforaSideDrawer').classList.add('open');document.getElementById('liforaDrawerBackdrop').classList.add('open')};
+ window.closeLiforaDrawer=function(){document.getElementById('liforaSideDrawer').classList.remove('open');document.getElementById('liforaDrawerBackdrop').classList.remove('open')};
+ window.drawerProfile=function(){closeLiforaDrawer();openProfile()};
+ window.drawerSettings=function(){closeLiforaDrawer();document.getElementById('liforaSettingsPage').classList.add('open');renderManager()};
+ window.closeLiforaSettings=function(){document.getElementById('liforaSettingsPage').classList.remove('open')};
+ window.drawerCategory=function(t){closeLiforaDrawer();filterType(t)};
+ function install(){
+  const top=document.querySelector('#appView .top');if(top&&!document.getElementById('liforaMenuBtn')){const b=document.createElement('button');b.id='liforaMenuBtn';b.type='button';b.textContent='☰';b.setAttribute('aria-label','Open menu');b.onclick=openLiforaDrawer;top.insertBefore(b,top.firstChild)}
+  const form=document.getElementById('formPanel');if(form&&!document.getElementById('liforaCategoryPanel')){const p=document.createElement('section');p.id='liforaCategoryPanel';p.className='panel';p.innerHTML='<div class="section-head" style="margin-top:0"><div><span class="eyebrow">MAKE IT YOUR OWN</span><h3 style="margin:4px 0">My Categories</h3></div><button class="btn secondary" type="button" onclick="drawerSettings()">Manage</button></div><div id="liforaCategoryGrid" class="lifora-category-grid"></div>';form.parentNode.insertBefore(p,form)}
+  if(!window.liforaCatsReady){loadCats();window.liforaCatsReady=true}refresh();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install);else install();
+ const obs=new MutationObserver(()=>{if(document.getElementById('appView')&&!window.liforaCatsReady)install()});obs.observe(document.documentElement,{childList:true,subtree:true});
+ window.liforaRefreshCategories=refresh;
+})();
+</script>
+
 </body>
 </html>
