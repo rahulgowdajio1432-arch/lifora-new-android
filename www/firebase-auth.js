@@ -62,13 +62,15 @@
     try {
       await loadSdk("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js");
       await loadSdk("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js");
-      await loadSdk("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js");
       if (!firebase.apps.length) firebase.initializeApp(config);
       auth = firebase.auth();
-      const db = firebase.firestore();
+      let db = null;
+      loadSdk("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js")
+        .then(() => { db = firebase.firestore(); })
+        .catch(error => { const note = document.getElementById("cloudSyncStatus"); if (note) note.textContent = "Cloud backup unavailable — sign-in still works"; console.warn("LIFORA Firestore unavailable", error); });
       window.liforaCloudSave = async function (records) {
         const user = auth.currentUser;
-        if (!user || window.liforaSyncing) return;
+        if (!user || !db || window.liforaSyncing) return;
         try {
           await db.collection("liforaBackups").doc(user.uid).set({
             records: records,
@@ -84,7 +86,7 @@
       };
       window.liforaCloudSync = async function () {
         const user = auth.currentUser;
-        if (!user) return;
+        if (!user || !db) { const waiting = document.getElementById("cloudSyncStatus"); if (waiting) waiting.textContent = "Cloud backup: Connecting…"; return; }
         window.liforaCurrentUid = user.uid;
         window.liforaSyncing = true;
         const note = document.getElementById("cloudSyncStatus");
