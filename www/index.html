@@ -573,6 +573,10 @@ $('date').value=new Date().toISOString().slice(0,10);toggleReminderTime();
    const name=row.querySelector('.cat-meta b')?.textContent?.trim();const span=row.querySelector('span');
    if(span&&iconMap[name]){span.className='category-icon';span.textContent=iconMap[name]}
   });
+  const moduleIcons={'All Documents':'▤','All Bills':'▧','All Payments':'⇄','Warranties':'◇','Expenses':'↘','Reminders':'◷','Family':'⌂','Settings':'⚙','Help & Support':'?'}; 
+  document.querySelectorAll('.module').forEach(card=>{const label=card.querySelector('strong')?.textContent?.trim();const icon=card.querySelector('.ico');if(icon&&moduleIcons[label]){icon.classList.add('category-icon');icon.textContent=moduleIcons[label]}});
+  const drawerIcons={'Profile':'◎','Settings & Categories':'⚙','Bills':'▧','Expenses':'↘','Income':'↗','Payments':'⇄','Reminders':'◷','Help & Support':'?'};
+  document.querySelectorAll('.drawer-link').forEach(row=>{const label=row.textContent.trim();const icon=row.querySelector('span');if(icon&&drawerIcons[label]){icon.className='drawer-icon';icon.textContent=drawerIcons[label]}});
  }
  new MutationObserver(modernize).observe(document.documentElement,{childList:true,subtree:true});
  document.addEventListener('DOMContentLoaded',modernize);
