@@ -319,5 +319,85 @@ $('date').value=new Date().toISOString().slice(0,10);toggleReminderTime();
 })();
 </script>
 
+
+<style>
+.lifora-legal-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:14px 0 4px}
+.lifora-legal-links button{background:transparent;border:1px solid #80683d;color:#f2d99b;border-radius:10px;padding:9px 12px;font-size:12px}
+.lifora-terms-check{display:none;align-items:flex-start;gap:8px;color:#c9c2b4;font-size:12px;line-height:1.5;margin:10px 0 12px;text-align:left}
+.lifora-terms-check.show{display:flex}.lifora-terms-check input{accent-color:#d8b46a;margin-top:3px}
+.lifora-terms-check button{border:0;background:none;color:#f2d99b;text-decoration:underline;padding:0;font:inherit}
+.lifora-guide-overlay{position:fixed;inset:0;z-index:1000;background:#000c;display:none;place-items:center;padding:16px}
+.lifora-guide-overlay.open{display:grid}
+.lifora-guide-card{width:min(520px,100%);max-height:88vh;overflow:auto;background:linear-gradient(145deg,#211d16,#101318);border:1px solid #80683d;border-radius:22px;padding:22px;color:#f7f4ed;box-shadow:0 24px 80px #000b}
+.lifora-guide-card h2{color:#f2d99b;margin:0 0 12px;font:600 24px Georgia,serif}
+.lifora-guide-card h3{color:#f2d99b;font-size:15px;margin:16px 0 5px}
+.lifora-guide-card p,.lifora-guide-card li{color:#c4c2bd;font-size:13px;line-height:1.65}
+.lifora-guide-card .guide-close{float:right;background:#24221d;color:#f2d99b;border:1px solid #665331;border-radius:10px;padding:8px 12px}
+.lifora-guide-card .guide-actions{display:flex;justify-content:flex-end;margin-top:16px}
+</style>
+<div id="liforaInfoModal" class="lifora-guide-overlay" role="dialog" aria-modal="true" aria-labelledby="liforaInfoTitle">
+ <section class="lifora-guide-card">
+  <button class="guide-close" type="button" onclick="closeLiforaInfo()">Close ✕</button>
+  <h2 id="liforaInfoTitle">LIFORA</h2>
+  <div id="liforaInfoBody"></div>
+  <div class="guide-actions"><button class="btn" type="button" onclick="closeLiforaInfo()">Got it</button></div>
+ </section>
+</div>
+<script>
+(function(){
+ const termsHTML = '<p><b>Effective date: 21 November 2026</b></p>'+
+ '<p>By creating or using a LIFORA account, you agree to these Terms and Conditions.</p>'+
+ '<h3>1. Purpose of the app</h3><p>LIFORA is a personal organisation app to help you manage records, plans, reminders and everyday information. You are responsible for the accuracy of information you enter.</p>'+
+ '<h3>2. Your account</h3><p>Keep your email address and password secure. You are responsible for activity carried out through your account. Do not share your password with others.</p>'+
+ '<h3>3. Your information and backups</h3><p>Your records may be stored on your device and, when cloud sync is available and enabled, backed up to the LIFORA cloud service associated with your account. Keep your own backup of important information. Do not store passwords, payment card details or other highly sensitive information in ordinary records.</p>'+
+ '<h3>4. Responsible use</h3><p>Use LIFORA lawfully and do not attempt to disrupt, misuse or gain unauthorised access to the app or its services.</p>'+
+ '<h3>5. Availability and limitations</h3><p>Features may change and the app may occasionally be unavailable. LIFORA is an organisation tool, not professional financial, legal or medical advice. You remain responsible for decisions made using your records.</p>'+
+ '<h3>6. Support and contact</h3><p>For help, use the Help & Support section in the app. LIFORA is powered by Vidya Rahul Tech Solutions.</p>'+
+ '<h3>7. Acceptance</h3><p>When registering a new account, you must confirm that you have read and accepted these Terms and Conditions.</p>';
+ const tourHTML = '<p>Welcome to LIFORA. This quick tour explains the main areas of the app.</p>'+
+ '<h3>1. Home and daily greeting</h3><p>Your Home screen shows a Good Morning, Good Afternoon or Good Evening greeting, today’s date, record totals, monthly income, expenses and balance.</p>'+
+ '<h3>2. Add New</h3><p>Tap <b>Add New</b> or the <b>Add</b> button to create a record. Choose its type, enter the details and save it. You can edit or delete records later.</p>'+
+ '<h3>3. Reminders</h3><p>Create a Reminder with a date and time. Allow notification permission and check your Profile reminder settings. Reminder alerts may depend on your device settings.</p>'+
+ '<h3>4. Search and sections</h3><p>Use Search to find saved information. Explore the available sections to view records by category.</p>'+
+ '<h3>5. Profile and appearance</h3><p>Open Profile to update your name, photo, date of birth and reminder sound. Use the theme control to switch appearance where available.</p>'+
+ '<h3>6. Backup and support</h3><p>Use Sync Now for cloud sync when signed in, and Export Backup to keep your own copy. Visit Help & Support for FAQs or to send a support request.</p>';
+ window.openLiforaInfo=function(type){
+  const modal=document.getElementById('liforaInfoModal'),title=document.getElementById('liforaInfoTitle'),body=document.getElementById('liforaInfoBody');
+  if(!modal||!title||!body)return;
+  title.textContent=type==='terms'?'Terms & Conditions':'LIFORA App Tour Guide';
+  body.innerHTML=type==='terms'?termsHTML:tourHTML;
+  modal.classList.add('open');
+ };
+ window.closeLiforaInfo=function(){const m=document.getElementById('liforaInfoModal');if(m)m.classList.remove('open')};
+ function addLinks(container, className){
+  if(!container||container.querySelector('.lifora-legal-links'))return;
+  const row=document.createElement('div');row.className='lifora-legal-links '+(className||'');
+  row.innerHTML='<button type="button" onclick="openLiforaInfo(\'terms\')">Terms & Conditions</button><button type="button" onclick="openLiforaInfo(\'tour\')">App Tour Guide</button>';
+  container.appendChild(row);
+ }
+ function install(){
+  const form=document.getElementById('emailLoginForm'),submit=document.getElementById('emailLoginBtn'),create=document.getElementById('createAccountBtn');
+  if(form&&submit){
+   let check=document.getElementById('liforaTermsAccept');
+   if(!check){
+    const wrap=document.createElement('label');wrap.id='liforaTermsWrap';wrap.className='lifora-terms-check';
+    wrap.innerHTML='<input id="liforaTermsAccept" type="checkbox"><span>I have read and agree to the <button type="button" onclick="openLiforaInfo(\'terms\')">Terms & Conditions</button>.</span>';
+    form.insertBefore(wrap,submit);check=wrap.querySelector('input');
+   }
+   const sync=()=>{const register=submit.textContent.trim()==='Create Account';document.getElementById('liforaTermsWrap').classList.toggle('show',register);check.required=register;if(!register)check.checked=false};
+   sync();
+   if(create&&!create.dataset.termsHook){create.addEventListener('click',()=>setTimeout(sync,0));create.dataset.termsHook='1'}
+   if(!form.dataset.termsHook){form.addEventListener('submit',e=>{sync();if(submit.textContent.trim()==='Create Account'&&!check.checked){e.preventDefault();e.stopImmediatePropagation();openLiforaInfo('terms');}},true);form.dataset.termsHook='1'}
+  }
+  const login=document.querySelector('.login-footer');
+  if(login)addLinks(login,'login-info-links');
+  const top=document.querySelector('#appView .top .tools');
+  if(top)addLinks(top,'dashboard-info-links');
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install);else install();
+ new MutationObserver(install).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+})();
+</script>
+
 </body>
 </html>
