@@ -124,14 +124,6 @@ body{background:radial-gradient(ellipse at 8% 0%,rgba(193,164,255,.2),transparen
 @media(max-width:520px){#liforaThemeToggle{padding:7px 9px;font-size:11px}.top{gap:7px}}
 
 
-/* Android WebView touch/focus fix for Email + Password login */
-#loginView{position:relative;z-index:10000;pointer-events:auto;touch-action:pan-y}
-#loginView .login-shell,#loginView .login-content,#loginView form{position:relative;z-index:1;pointer-events:auto}
-#loginView input,#loginView button,#loginView label{pointer-events:auto;touch-action:manipulation}
-#loginView input{display:block;position:relative;z-index:2;min-height:48px;-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none}
-#loginView input:focus{outline:2px solid var(--gold2);outline-offset:2px}
-#loginView .login-shell:before,#loginView .login-screen:before{pointer-events:none}
-
 </style>
 </head>
 <body>
