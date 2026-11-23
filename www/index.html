@@ -110,6 +110,14 @@ body.peaceful-mode .lifora-hero,body.peaceful-mode .daily-panel,body.peaceful-mo
 body.peaceful-mode .happiness-studio{background:linear-gradient(135deg,#142321,#172329);border-color:rgba(173,215,192,.28)}
 @media(max-width:650px){.happiness-studio{padding:13px;border-radius:19px}.studio-grid{grid-template-columns:1fr}.studio-card{padding:13px}.happiness-studio .studio-title{font-size:21px}.lang-select{max-width:95px;padding:7px 5px}}
 
+
+/* Joyful premium colour balance: calm jade, sky and soft sunshine */
+:root{--gold:#a9d3bd;--gold2:#e0f1e4;--muted:#a8b7b4}
+.brand h1,.hero-brand{color:#d6ecdf}.hero-chip{border-color:rgba(165,211,190,.3);color:#d6efe1}.lifora-hero{background:radial-gradient(ellipse at 82% 16%,rgba(157,209,181,.2),transparent 35%),linear-gradient(120deg,#192a28 0%,#17232b 52%,#111b27 100%);border-color:rgba(164,211,190,.35)}
+.daily-panel{background:linear-gradient(115deg,rgba(22,38,38,.97),rgba(15,27,35,.97));border-color:rgba(165,211,190,.22)}
+.module{border-color:rgba(165,211,190,.2);background:linear-gradient(145deg,rgba(25,39,41,.98),rgba(14,22,29,.98))}.module:hover{border-color:rgba(177,222,193,.62);background:linear-gradient(145deg,#253c39,#172630)}
+.btn:not(.secondary):not(.ghost):not(.danger),.daily-action:not(.secondary){background:linear-gradient(120deg,#c9e5ce,#9dc8b0);border-color:#b8ddc6;color:#12251d}
+.bottomnav button.active{background:rgba(161,211,185,.16);color:#d6f0df}
 </style>
 </head>
 <body>
@@ -260,6 +268,7 @@ body.peaceful-mode .happiness-studio{background:linear-gradient(135deg,#142321,#
 <div id="profileModal" class="profile-modal hidden" role="dialog" aria-modal="true" aria-labelledby="profileHeading">
  <section class="profile-card">
   <div class="section-head" style="margin-top:0"><h3 id="profileHeading">Your Profile</h3><button class="btn secondary" type="button" onclick="closeProfile()">Close</button></div>
+  <label for="profileLanguage">App Language / ಅಪ್ಲಿಕೇಶನ್ ಭಾಷೆ</label><select class="field" id="profileLanguage" onchange="setAppLanguage(this.value)"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option></select>
   <div class="profile-avatar-wrap"><img class="profile-avatar" id="profileAvatar" src="lifora-icon.svg" alt="Profile photo"></div>
   <label for="profilePhoto">Profile Photo</label><input class="field" id="profilePhoto" type="file" accept="image/*">
   <label for="profileName">Your Name</label><input class="field" id="profileName" maxlength="50" placeholder="Enter your name">
@@ -286,7 +295,7 @@ function openApp(){$('loginView').classList.add('hidden');$('appView').classList
 function updateWelcome(){const now=new Date(),h=now.getHours(),g=h<12?'Good Morning.':h<17?'Good Afternoon.':'Good Evening.';$('greeting').childNodes[0].textContent=g;const u=window.firebase?.auth?.().currentUser;let p={};try{p=JSON.parse(localStorage.getItem(profileKey())||'{}')}catch(e){}const n=p.name||(u&&u.displayName)||((u&&u.email)||'').split('@')[0]||'Welcome';$('greetingName').textContent=n;$('headerProfileName').textContent=n;const dateEl=$('heroDate');if(dateEl)dateEl.textContent=now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'}).toUpperCase()}
 function profileKey(){return 'lifora_profile_'+(window.liforaCurrentUid||'guest')}
 function loadProfile(){let p={};try{p=JSON.parse(localStorage.getItem(profileKey())||'{}')}catch(e){}const u=window.firebase?.auth?.().currentUser;const name=p.name||(u&&u.displayName)||((u&&u.email)||'').split('@')[0]||'';$('profileName').value=name;$('profileDob').value=p.dob||'';const photo=p.photo||'';const uid=window.liforaCurrentUid||'';$('profileUniqueId').textContent=uid?'LIF-'+uid.replace(/[^a-z0-9]/gi,'').toUpperCase():'Sign in to view your LIFORA ID';$('profileAvatar').src=photo||'lifora-icon.svg';$('headerAvatar').src=photo||'lifora-icon.svg';$('reminderTone').value=p.tone||'chime';$('deviceRingtoneLabel').textContent=p.deviceRingtoneTitle?'Phone sound: '+p.deviceRingtoneTitle:'Using LIFORA generated ringtone';updateWelcome()}
-function openProfile(){loadProfile();$('profileModal').classList.remove('hidden')}
+function openProfile(){loadProfile();$('profileModal').classList.remove('hidden');const ls=document.getElementById('profileLanguage');if(ls)ls.value=getAppLanguage()}
 function openSettings(){openProfile();setTimeout(()=>$('reminderTone').scrollIntoView({behavior:'smooth',block:'center'}),120)}
 function closeProfile(){$('profileModal').classList.add('hidden')}
 $('profilePhoto').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){toast('Please choose an image.');return}if(f.size>2*1024*1024){toast('Choose a photo smaller than 2 MB.');return}const reader=new FileReader();reader.onload=()=>{$('profileAvatar').src=reader.result};reader.readAsDataURL(f)});
@@ -356,7 +365,7 @@ const smileLines=[
 ];
 let happyStoryIndex=0,studioThoughtIndex=0,smileIndex=0,breathTimer=null,breathPhase=0;
 function getAppLanguage(){return localStorage.getItem('lifora_language')||'en'}
-function setAppLanguage(lang){const safe=lang==='kn'?'kn':'en';localStorage.setItem('lifora_language',safe);translateLifora();renderStudioContent()}
+function setAppLanguage(lang){const safe=lang==='kn'?'kn':'en';localStorage.setItem('lifora_language',safe);const profileSelect=document.getElementById('profileLanguage');if(profileSelect)profileSelect.value=safe;translateLifora();renderStudioContent()}
 const uiTranslations={
  "YOUR LIFE. ORGANIZED.":"ನಿಮ್ಮ ಜೀವನ. ಸುಸಂಘಟಿತ.",
  "PRIVATE LIFE ORGANIZER":"ವೈಯಕ್ತಿಕ ಜೀವನ ನಿರ್ವಹಣೆ",
