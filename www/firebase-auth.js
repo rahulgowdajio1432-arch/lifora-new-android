@@ -150,16 +150,7 @@
         status(mode === "register" ? "Creating your account…" : "Signing in…");
         try {
           if (mode === "register") {
-            // Mark this account as a first-time registration before Firebase emits auth state.
-            localStorage.setItem("lifora_pending_terms_registration", "1");
             const credential = await auth.createUserWithEmailAndPassword(email, password);
-            localStorage.setItem("lifora_pending_terms_" + credential.user.uid, "1");
-            await db.collection("liforaUserProfiles").doc(credential.user.uid).set({
-              termsAccepted: false,
-              termsVersion: "1.0",
-              createdAt: firebase.firestore.FieldValue.serverTimestamp()
-            }, { merge: true });
-            localStorage.removeItem("lifora_pending_terms_registration");
             if (displayName) await credential.user.updateProfile({ displayName });
           } else {
             await auth.signInWithEmailAndPassword(email, password);
@@ -199,54 +190,25 @@
         }
       };
 
-      auth.onAuthStateChanged(async user => {
+      auth.onAuthStateChanged(user => {
         window.liforaCurrentUid = user ? user.uid : null;
+        const loginView = $("loginView");
+        const appView = $("appView");
         if (user) {
-          const pending = localStorage.getItem("lifora_pending_terms_" + user.uid) === "1" || localStorage.getItem("lifora_pending_terms_registration") === "1";
-          if (pending) {
-            showTermsGate();
-          } else {
-            try {
-              const termsDoc = await db.collection("liforaUserProfiles").doc(user.uid).get();
-              if (termsDoc.exists && (termsDoc.data().termsAccepted !== true || termsDoc.data().termsVersion !== "1.0")) {
-                showTermsGate();
-                return;
-              }
-            } catch (error) {
-              console.error("Could not verify LIFORA terms status", error);
-              status("Could not verify Terms & Conditions. Please check your connection.", true);
-              return;
-            }
-            if (!window.liforaWelcomePassed) {
-              $("termsView").classList.add("hidden");
-              $("loginView").classList.add("hidden");
-              $("appView").classList.add("hidden");
-              $("welcomeView").classList.remove("hidden");
-              return;
-            }
-            $("welcomeView").classList.add("hidden");
-            $("termsView").classList.add("hidden");
-            $("loginView").classList.add("hidden");
-            $("appView").classList.remove("hidden");
-            const account = document.getElementById("accountEmail");
-            if (account) account.textContent = user.email || "";
-            if (typeof openApp === "function") openApp();
-          }
+          if (loginView) loginView.classList.add("hidden");
+          if (appView) appView.classList.remove("hidden");
+          const account = document.getElementById("accountEmail");
+          if (account) account.textContent = user.email || "";
+          if (typeof openApp === "function") openApp();
+          if (typeof window.liforaCloudSync === "function") window.liforaCloudSync();
         } else {
-          $("termsView").classList.add("hidden");
-          $("appView").classList.add("hidden");
-          if (!window.liforaWelcomePassed) {
-            $("loginView").classList.add("hidden");
-            $("welcomeView").classList.remove("hidden");
-          } else {
-            $("welcomeView").classList.add("hidden");
-            $("loginView").classList.remove("hidden");
-          }
+          if (appView) appView.classList.add("hidden");
+          if (loginView) loginView.classList.remove("hidden");
           $("liforaPassword").value = "";
           $("registerName").value = "";
           setMode("login");
         }
-      });
+      });;
     } catch (error) {
       status("Firebase setup failed: " + friendlyError(error), true);
     }
