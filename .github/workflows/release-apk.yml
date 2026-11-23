@@ -156,7 +156,7 @@ jobs:
           data['latestVersion'] = os.environ['VERSION_NAME']
           data['versionCode'] = int(os.environ['VERSION_CODE'])
           data['downloadReady'] = True
-          data['apkUrl'] = 'https://github.com/rahulgowdajio1432-arch/lifora-new-android/releases/download/lifora-v' + os.environ['VERSION_NAME'] + '/LIFORA.apk'
+          data['apkUrl'] = 'https://lifora.vrtechsolutions24.in/lifora.apk'
           data['releaseNotes'] = 'LIFORA ' + os.environ['VERSION_NAME'] + ' is now available.'
           data['updatedAt'] = datetime.date.today().isoformat()
           with open(path, 'w', encoding='utf-8') as f: json.dump(data, f, ensure_ascii=False, indent=2)
@@ -168,15 +168,38 @@ jobs:
           git commit -m "Update LIFORA release manifest to $VERSION_NAME"
           git push origin HEAD:main
 
-      - name: Publish update manifest to LIFORA website
+      - name: Publish signed APK and update manifest to LIFORA website
         env:
           GH_TOKEN: ${{ secrets.LIFORA_WEBSITE_TOKEN }}
           VERSION_NAME: ${{ inputs.version_name }}
         run: |
           test -n "$GH_TOKEN" || { echo "::error::Add LIFORA_WEBSITE_TOKEN in Android repository Actions secrets. It needs Contents read/write access to lifora-website."; exit 1; }
-          SHA=$(gh api "repos/rahulgowdajio1432-arch/lifora-website/contents/lifora-update.json?ref=main" --jq .sha)
-          gh api --method PUT "repos/rahulgowdajio1432-arch/lifora-website/contents/lifora-update.json" \
-            -f message="Publish LIFORA $VERSION_NAME update manifest" \
-            -f content="$(base64 -w0 lifora-update.json)" \
-            -f sha="$SHA" \
-            -f branch=main
+          APK_SHA=$(gh api "repos/rahulgowdajio1432-arch/lifora-website/contents/lifora.apk?ref=main" --jq .sha)
+          export APK_SHA
+          python3 - <<'PY'
+          import base64, json, os
+          apk = 'android/app/build/outputs/apk/release/LIFORA.apk'
+          payload = {
+              'message': 'Publish signed LIFORA ' + os.environ['VERSION_NAME'] + ' APK',
+              'content': base64.b64encode(open(apk, 'rb').read()).decode('ascii'),
+              'sha': os.environ['APK_SHA'],
+              'branch': 'main'
+          }
+          with open('/tmp/lifora-apk-payload.json', 'w', encoding='utf-8') as f:
+              json.dump(payload, f)
+          PY
+          gh api --method PUT --input /tmp/lifora-apk-payload.json "repos/rahulgowdajio1432-arch/lifora-website/contents/lifora.apk"
+          MANIFEST_SHA=$(gh api "repos/rahulgowdajio1432-arch/lifora-website/contents/lifora-update.json?ref=main" --jq .sha)
+          export MANIFEST_SHA
+          python3 - <<'PY'
+          import base64, json, os
+          payload = {
+              'message': 'Publish LIFORA update manifest',
+              'content': base64.b64encode(open('lifora-update.json', 'rb').read()).decode('ascii'),
+              'sha': os.environ['MANIFEST_SHA'],
+              'branch': 'main'
+          }
+          with open('/tmp/lifora-manifest-payload.json', 'w', encoding='utf-8') as f:
+              json.dump(payload, f)
+          PY
+          gh api --method PUT --input /tmp/lifora-manifest-payload.json "repos/rahulgowdajio1432-arch/lifora-website/contents/lifora-update.json"
