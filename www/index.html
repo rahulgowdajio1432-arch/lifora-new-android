@@ -88,6 +88,28 @@ body.peaceful-mode .lifora-hero,body.peaceful-mode .daily-panel,body.peaceful-mo
 @media(max-width:520px){.wrap{padding:10px 11px calc(105px + env(safe-area-inset-bottom))}.top{gap:7px;flex-wrap:wrap;padding:8px 9px;margin-bottom:12px}.brand{gap:7px}.brand h1{font-size:16px;letter-spacing:2px}.brand small{font-size:8px;letter-spacing:.8px}.logo{width:36px;height:36px;border-radius:11px}.top .tools{gap:5px;width:100%;justify-content:flex-end}.top .btn{padding:8px 9px;font-size:10px;border-radius:10px}.profile-open{padding:5px 7px;font-size:11px}.profile-open img{width:29px;height:29px}.lifora-hero{min-height:205px;padding:16px;border-radius:19px}.hero-copy{padding:16px 0 13px}.hero-copy h2{font-size:clamp(25px,7vw,31px)}.hero-copy p{font-size:12px;line-height:1.55}.daily-panel{padding:13px;border-radius:17px;margin:12px 0 20px}.daily-grid{gap:7px}.daily-item{padding:9px;gap:7px}.daily-item b{font-size:17px}.daily-item small{font-size:9px}.daily-action{padding:8px 10px;font-size:10px}.modules{gap:8px}.space-group{padding:11px;border-radius:17px;margin:12px 0 17px}.space-group .module{min-height:76px;padding:11px;grid-template-columns:38px 1fr;column-gap:9px}.space-group .module .ico{width:34px;height:34px;font-size:17px}.space-group .module strong{font-size:12px}.space-group .module small{font-size:10px}.panel{padding:13px;border-radius:16px}.profile-card{padding:16px;border-radius:18px}.profile-card .tools{gap:7px}.profile-card .tools .btn{font-size:11px;padding:9px 10px}.section-shell{padding:12px}.section-heading{font-size:26px}}
 @media(max-width:360px){.top .tools{justify-content:space-between}.top .btn{padding:7px 8px;font-size:9px}.hero-copy h2{font-size:24px}.daily-grid{grid-template-columns:1fr 1fr}.daily-item{min-width:0}}
 
+
+/* LIFORA Happiness Studio — calm, accessible and mobile-first */
+.happiness-studio{margin:18px 0 26px;padding:18px;border:1px solid rgba(147,190,169,.24);border-radius:24px;background:radial-gradient(ellipse at 90% 0%,rgba(107,159,145,.15),transparent 38%),linear-gradient(135deg,#14201f,#121922 65%,#151923);box-shadow:0 18px 42px #0004}
+.happiness-studio .studio-title{font:600 24px Georgia,serif;color:#e7f3e8;margin:5px 0}
+.studio-subtitle{color:#aabbb5;font-size:13px;line-height:1.6;margin:0}
+.studio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}
+.studio-card{min-width:0;padding:15px;border:1px solid rgba(165,201,180,.17);border-radius:18px;background:rgba(6,14,17,.36)}
+.studio-card h4{margin:0 0 9px;color:#e4f0e5;font:600 18px Georgia,serif}
+.studio-card p{color:#c0cbc4;font-size:13px;line-height:1.7;margin:7px 0}
+.studio-kannada{font-size:15px!important;line-height:1.9!important;color:#e6efe7!important}
+.studio-links{display:grid;gap:8px;margin-top:10px}
+.studio-link{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 12px;border:1px solid rgba(174,205,183,.17);border-radius:12px;background:rgba(255,255,255,.035);color:#e2eddf;text-decoration:none;font-size:12px}
+.studio-link:focus,.studio-link:hover{border-color:#9fc7ad;background:rgba(159,199,173,.1)}
+.studio-button{border:1px solid rgba(176,210,184,.3);border-radius:11px;padding:9px 12px;background:#b9d6c1;color:#102019;font-weight:750;font-size:12px}
+.studio-button.alt{background:rgba(10,18,21,.35);color:#dcebdd}
+.breathing-orb{width:92px;height:92px;border-radius:50%;margin:12px auto;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#e4f2df,#8cb8a2 58%,#527e76);color:#10231c;font-weight:800;box-shadow:0 0 0 12px rgba(154,199,172,.08),0 0 35px rgba(154,199,172,.18)}
+.breathing-orb.breathe-in{animation:breatheIn 4s ease-in-out forwards}.breathing-orb.breathe-hold{transform:scale(1.22)}.breathing-orb.breathe-out{animation:breatheOut 6s ease-in-out forwards}
+@keyframes breatheIn{from{transform:scale(.78)}to{transform:scale(1.22)}}@keyframes breatheOut{from{transform:scale(1.22)}to{transform:scale(.78)}}
+.lang-select{width:auto;max-width:112px;background:#101820;color:#e9dfc7;border:1px solid rgba(220,190,130,.28);border-radius:10px;padding:8px;font-size:11px}
+body.peaceful-mode .happiness-studio{background:linear-gradient(135deg,#142321,#172329);border-color:rgba(173,215,192,.28)}
+@media(max-width:650px){.happiness-studio{padding:13px;border-radius:19px}.studio-grid{grid-template-columns:1fr}.studio-card{padding:13px}.happiness-studio .studio-title{font-size:21px}.lang-select{max-width:95px;padding:7px 5px}}
+
 </style>
 </head>
 <body>
@@ -99,7 +121,7 @@ body.peaceful-mode .lifora-hero,body.peaceful-mode .daily-panel,body.peaceful-mo
 <div class="login-footer"><span>PLAN</span><i>•</i><span>TRACK</span><i>•</i><span>ACHIEVE</span><small>POWERED BY VIDYA RAHUL TECH SOLUTIONS</small></div></main></div>
 <div id="appView" class="hidden">
  <div class="wrap">
-  <header class="top"><div class="brand"><div class="logo"><img src="lifora-icon.svg" alt="LIFORA"></div><div><h1>LIFORA</h1><small>YOUR LIFE. ORGANIZED.</small></div></div><div class="tools"><button class="profile-open" type="button" onclick="openProfile()" aria-label="Open profile"><img id="headerAvatar" src="lifora-icon.svg" alt=""><span id="headerProfileName">Profile</span></button><button class="btn ghost" type="button" id="peacefulModeBtn" onclick="togglePeacefulMode()">☾ Peaceful</button><button class="btn ghost" onclick="showForm()">＋ Add New</button><button class="btn secondary" onclick="logout()">Lock</button></div></header>
+  <header class="top"><div class="brand"><div class="logo"><img src="lifora-icon.svg" alt="LIFORA"></div><div><h1>LIFORA</h1><small>YOUR LIFE. ORGANIZED.</small></div></div><div class="tools"><button class="profile-open" type="button" onclick="openProfile()" aria-label="Open profile"><img id="headerAvatar" src="lifora-icon.svg" alt=""><span id="headerProfileName">Profile</span></button><button class="btn ghost" type="button" id="peacefulModeBtn" onclick="togglePeacefulMode()">☾ Peaceful</button><select id="appLanguage" class="lang-select" aria-label="App language" onchange="setAppLanguage(this.value)"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option></select><button class="btn ghost" onclick="showForm()">＋ Add New</button><button class="btn secondary" onclick="logout()">Lock</button></div></header>
   <div id="cloudSyncStatus" class="cloud-status" role="status">Cloud backup: Connecting…</div>
   <section class="hero lifora-hero">
    <div class="hero-topline"><span class="hero-chip"><i></i> YOUR PERSONAL SPACE</span><span class="hero-date" id="heroDate">YOUR DAY</span></div>
@@ -119,6 +141,46 @@ body.peaceful-mode .lifora-hero,body.peaceful-mode .daily-panel,body.peaceful-mo
     <div class="daily-item"><span class="daily-icon">▤</span><div><b id="todayRecordCount">0</b><small>Records added today</small></div></div>
    </div>
    <div class="daily-actions"><button class="daily-action" type="button" onclick="showForm()">＋ Add something important</button><button class="daily-action secondary" type="button" onclick="filterType('Reminder')">View reminders →</button></div><div class="motivation-card"><span class="eyebrow">A THOUGHT FOR TODAY</span><p id="motivationText">Small steps taken with a calm mind can create beautiful changes.</p><button class="daily-action secondary" type="button" onclick="nextMotivation()">Another thought ↗</button></div>
+  </section>
+
+  <section class="happiness-studio" id="happinessStudio" aria-label="Happiness and relaxation studio">
+   <div class="eyebrow">YOUR DAILY DOSE OF JOY</div>
+   <h3 class="studio-title" data-i18n="happinessTitle">Happiness Studio</h3>
+   <p class="studio-subtitle" data-i18n="happinessSub">A gentle space for uplifting stories, kind thoughts, laughter and peaceful moments.</p>
+   <div class="studio-grid">
+    <article class="studio-card">
+     <h4>📖 <span data-i18n="storyTitle">A Little Story, A Big Meaning</span></h4>
+     <p id="happyStoryTitle" style="color:#d8c99d;font-weight:700">The Little Lamp</p>
+     <p id="happyStoryText" class="studio-kannada">ಒಂದು ಚಿಕ್ಕ ದೀಪವು ಕತ್ತಲೆಯನ್ನು ನೋಡಿ ಹೆದರಲಿಲ್ಲ. ತನ್ನಿಂದಾದಷ್ಟು ಬೆಳಕು ನೀಡಿತು. ನಮ್ಮ ಸಣ್ಣ ಒಳ್ಳೆಯ ಕೆಲಸವೂ ಯಾರಾದರೊಬ್ಬರ ದಿನವನ್ನು ಸುಂದರವಾಗಿಸಬಹುದು.</p>
+     <button class="studio-button alt" type="button" onclick="nextHappyStory()" data-i18n="nextStory">Read another story</button>
+    </article>
+    <article class="studio-card">
+     <h4>✨ <span data-i18n="motivationTitle">Today's Motivation</span></h4>
+     <p id="studioMotivation" class="studio-kannada">ನಿಧಾನವಾಗಿ ಸಾಗಿದರೂ ಪರವಾಗಿಲ್ಲ. ನಿನ್ನ ದಾರಿಯಲ್ಲಿ ನೀನು ಮುಂದುವರಿಯುತ್ತಿರುವುದೇ ಗೆಲುವು.</p>
+     <button class="studio-button" type="button" onclick="nextStudioMotivation()" data-i18n="newThought">New positive thought</button>
+     <p style="margin-top:13px;color:#a9c7b3">😊 <b data-i18n="smileCorner">Smile Corner</b></p>
+     <p id="smileLine" data-i18n="smileLine">ನಗು ಉಚಿತ; ಆದರೆ ಅದು ಕೊಡುವ ಸಂತೋಷ ಅಮೂಲ್ಯ!</p>
+     <button class="studio-button alt" type="button" onclick="nextSmile()" data-i18n="makeSmile">Make me smile</button>
+    </article>
+    <article class="studio-card">
+     <h4>🌿 <span data-i18n="relaxTitle">One-Minute Mind Relax</span></h4>
+     <p data-i18n="relaxDesc">Breathe in gently, pause, then breathe out slowly. Follow the circle without forcing your breath.</p>
+     <div id="breathingOrb" class="breathing-orb" aria-live="polite">Ready</div>
+     <p id="breathingStatus" style="text-align:center;color:#c6d9cb">4 seconds in · 4 hold · 6 out</p>
+     <div class="tools" style="justify-content:center"><button id="breathingStart" class="studio-button" type="button" onclick="startBreathing()" data-i18n="startRelax">Start relax</button><button class="studio-button alt" type="button" onclick="stopBreathing()" data-i18n="stop">Stop</button></div>
+    </article>
+    <article class="studio-card">
+     <h4>🎵 <span data-i18n="musicTitle">Kannada Music & Peaceful Sounds</span></h4>
+     <p data-i18n="musicDesc">Open a music search in YouTube. Choose official or licensed uploads and follow the platform's terms.</p>
+     <div class="studio-links">
+      <a class="studio-link" href="https://www.youtube.com/results?search_query=Kannada+peaceful+flute+instrumental+music" target="_blank" rel="noopener noreferrer"><span>🎐 Kannada flute & instrumental</span><span>↗</span></a>
+      <a class="studio-link" href="https://www.youtube.com/results?search_query=Kannada+devotional+peaceful+songs+official" target="_blank" rel="noopener noreferrer"><span>🪷 Kannada peaceful devotional songs</span><span>↗</span></a>
+      <a class="studio-link" href="https://www.youtube.com/results?search_query=Kannada+old+melody+songs+official" target="_blank" rel="noopener noreferrer"><span>🎼 Kannada melody songs</span><span>↗</span></a>
+      <a class="studio-link" href="https://www.youtube.com/results?search_query=rain+nature+sounds+meditation" target="_blank" rel="noopener noreferrer"><span>🌧️ Rain & nature sounds</span><span>↗</span></a>
+     </div>
+    </article>
+   </div>
+   <p style="color:#93a99e;font-size:11px;margin:13px 2px 0" data-i18n="wellnessNote">A supportive wellness space, not a replacement for professional mental-health care. If you feel unsafe or in crisis, contact local emergency services or a trusted person.</p>
   </section>
   <div class="section-head explore-heading"><div><span class="eyebrow">MADE FOR YOUR EVERYDAY</span><h3>Explore Your Space</h3></div><span class="pill">YOUR LIFORA</span></div>
   <div class="space-group"><div class="section-head space-title"><div><span class="eyebrow">YOUR PERSONAL FILES</span><h3>Documents</h3></div><span class="pill">DOCUMENTS</span></div><div class="modules"><button class="module" onclick="filterType('Document')"><span class="ico">📁</span><strong>All Documents</strong><small>Personal files, IDs & records</small></button></div></div>
@@ -273,6 +335,98 @@ let motivationIndex=0;
 function nextMotivation(){motivationIndex=(motivationIndex+1)%motivationQuotes.length;const node=document.getElementById('motivationText');if(node)node.textContent=motivationQuotes[motivationIndex]}
 function togglePeacefulMode(){document.body.classList.toggle('peaceful-mode');const on=document.body.classList.contains('peaceful-mode');localStorage.setItem('lifora_peaceful_mode',on?'1':'0');const btn=document.getElementById('peacefulModeBtn');if(btn)btn.textContent=on?'☀ Normal':'☾ Peaceful'}
 if(localStorage.getItem('lifora_peaceful_mode')==='1'){document.body.classList.add('peaceful-mode');const b=document.getElementById('peacefulModeBtn');if(b)b.textContent='☀ Normal'}
+
+/* Happiness Studio content and bilingual interface */
+const happyStories=[
+ {enTitle:"The Little Lamp",knTitle:"ಚಿಕ್ಕ ದೀಪ",en:"A little lamp did not wait for the whole world to become bright. It simply shared the light it had. One small act of kindness can make someone's day brighter.",kn:"ಒಂದು ಚಿಕ್ಕ ದೀಪವು ಕತ್ತಲೆಯನ್ನು ನೋಡಿ ಹೆದರಲಿಲ್ಲ. ತನ್ನಿಂದಾದಷ್ಟು ಬೆಳಕು ನೀಡಿತು. ನಮ್ಮ ಸಣ್ಣ ಒಳ್ಳೆಯ ಕೆಲಸವೂ ಯಾರಾದರೊಬ್ಬರ ದಿನವನ್ನು ಸುಂದರವಾಗಿಸಬಹುದು."},
+ {enTitle:"The Two Seeds",knTitle:"ಎರಡು ಬೀಜಗಳು",en:"Two seeds rested in the same soil. One feared the rain and never grew. The other welcomed each drop and slowly became a tree. Growth begins when we give ourselves a chance.",kn:"ಎರಡು ಬೀಜಗಳು ಒಂದೇ ಮಣ್ಣಿನಲ್ಲಿ ಬಿದ್ದವು. ಒಂದು ಮಳೆಗೆ ಹೆದರಿ ಮೊಳಕೆಯೊಡೆಯಲಿಲ್ಲ. ಇನ್ನೊಂದು ಪ್ರತಿಯೊಂದು ಹನಿಯನ್ನೂ ಸ್ವಾಗತಿಸಿ ನಿಧಾನವಾಗಿ ಮರವಾಗಿ ಬೆಳೆದಿತು. ನಮಗೆ ನಾವು ಅವಕಾಶ ಕೊಟ್ಟಾಗ ಬೆಳವಣಿಗೆ ಆರಂಭವಾಗುತ್ತದೆ."},
+ {enTitle:"The Kind Word",knTitle:"ಒಂದು ಒಳ್ಳೆಯ ಮಾತು",en:"A tired traveller received a simple smile and a kind word from a stranger. The road did not become shorter, but the traveller felt stronger. Kindness can give courage without costing anything.",kn:"ದಣಿದ ಪ್ರಯಾಣಿಕನಿಗೆ ಅಪರಿಚಿತನೊಬ್ಬ ನಗುಮುಖದಿಂದ ಒಳ್ಳೆಯ ಮಾತು ಹೇಳಿದ. ದಾರಿ ಚಿಕ್ಕದಾಗಲಿಲ್ಲ; ಆದರೆ ಪ್ರಯಾಣಿಕನ ಮನಸ್ಸಿಗೆ ಧೈರ್ಯ ಬಂತು. ಒಳ್ಳೆಯ ಮಾತು ಯಾರಿಗಾದರೂ ಶಕ್ತಿ ನೀಡಬಹುದು."}
+];
+const studioThoughts=[
+ {en:"You do not have to do everything today. One gentle step is enough.",kn:"ಎಲ್ಲವನ್ನೂ ಇಂದೇ ಮಾಡಬೇಕಿಲ್ಲ. ಇಂದು ಒಂದು ಸಣ್ಣ ಹೆಜ್ಜೆ ಸಾಕು."},
+ {en:"Your pace is valid. Keep moving with patience and hope.",kn:"ನಿನ್ನ ವೇಗವೇ ಸರಿಯಾಗಿದೆ. ತಾಳ್ಮೆ ಮತ್ತು ಭರವಸೆಯಿಂದ ಮುಂದುವರಿಯು."},
+ {en:"Rest is not giving up. It is how you gather strength again.",kn:"ವಿಶ್ರಾಂತಿ ಎಂದರೆ ಸೋಲಲ್ಲ. ಮತ್ತೆ ಶಕ್ತಿ ಪಡೆಯುವ ಒಂದು ಮಾರ್ಗ."},
+ {en:"Notice the good that is already present in your life.",kn:"ನಿನ್ನ ಜೀವನದಲ್ಲಿರುವ ಒಳ್ಳೆಯ ಸಂಗತಿಗಳನ್ನು ಗಮನಿಸು."},
+ {en:"A fresh beginning can start with one calm breath.",kn:"ಒಂದು ಶಾಂತ ಉಸಿರಿನಿಂದಲೂ ಹೊಸ ಆರಂಭ ಸಾಧ್ಯ."}
+];
+const smileLines=[
+ {en:"A smile is free, but the happiness it gives is priceless!",kn:"ನಗು ಉಚಿತ; ಆದರೆ ಅದು ಕೊಡುವ ಸಂತೋಷ ಅಮೂಲ್ಯ!"},
+ {en:"If today feels cloudy, be your own little sunshine.",kn:"ಇಂದು ಮೋಡ ಕವಿದಿದ್ದರೆ, ನೀನೇ ನಿನ್ನ ಪುಟ್ಟ ಸೂರ್ಯನಾಗು!"},
+ {en:"Take life one cup of coffee and one deep breath at a time.",kn:"ಜೀವನವನ್ನು ಒಂದು ಕಾಫಿ ಮತ್ತು ಒಂದು ಆಳವಾದ ಉಸಿರಿನಂತೆ ನಿಧಾನವಾಗಿ ಆಸ್ವಾದಿಸು."}
+];
+let happyStoryIndex=0,studioThoughtIndex=0,smileIndex=0,breathTimer=null,breathPhase=0;
+function getAppLanguage(){return localStorage.getItem('lifora_language')||'en'}
+function setAppLanguage(lang){const safe=lang==='kn'?'kn':'en';localStorage.setItem('lifora_language',safe);translateLifora();renderStudioContent()}
+const uiTranslations={
+ "YOUR LIFE. ORGANIZED.":"ನಿಮ್ಮ ಜೀವನ. ಸುಸಂಘಟಿತ.",
+ "PRIVATE LIFE ORGANIZER":"ವೈಯಕ್ತಿಕ ಜೀವನ ನಿರ್ವಹಣೆ",
+ "Welcome to LIFORA":"LIFORAಗೆ ಸ್ವಾಗತ",
+ "Sign in with your email and password.":"ನಿಮ್ಮ ಇಮೇಲ್ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಬಳಸಿ ಲಾಗಿನ್ ಆಗಿ.",
+ "Your Name":"ನಿಮ್ಮ ಹೆಸರು","Email address":"ಇಮೇಲ್ ವಿಳಾಸ","Password":"ಪಾಸ್‌ವರ್ಡ್","Sign In":"ಲಾಗಿನ್",
+ "Forgot Password?":"ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿರಾ?","Create New Account":"ಹೊಸ ಖಾತೆ ರಚಿಸಿ",
+ "YOUR PERSONAL SPACE":"ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ಸ್ಥಳ","YOUR DAY, AT A GLANCE":"ಇಂದಿನ ನೋಟ","Today in LIFORA":"LIFORAದಲ್ಲಿ ಇಂದು",
+ "Today's reminders":"ಇಂದಿನ ನೆನಪಿನ ಸೂಚನೆಗಳು","Records added today":"ಇಂದು ಸೇರಿಸಿದ ದಾಖಲೆಗಳು",
+ "TOTAL RECORDS":"ಒಟ್ಟು ದಾಖಲೆಗಳು","MONTHLY EXPENSES":"ತಿಂಗಳ ಖರ್ಚು","MONTHLY INCOME":"ತಿಂಗಳ ಆದಾಯ","MONTHLY BALANCE":"ತಿಂಗಳ ಬಾಕಿ",
+ "Everything in one place":"ಎಲ್ಲವೂ ಒಂದೇ ಸ್ಥಳದಲ್ಲಿ","Stay aware, spend wisely":"ಯೋಚಿಸಿ ಖರ್ಚು ಮಾಡಿ","Track your progress":"ನಿಮ್ಮ ಪ್ರಗತಿಯನ್ನು ಗಮನಿಸಿ","Your monthly overview":"ತಿಂಗಳ ಸಾರಾಂಶ",
+ "A LITTLE MORE CLARITY. A LOT MORE LIFE.":"ಹೆಚ್ಚು ಸ್ಪಷ್ಟತೆ. ಇನ್ನಷ್ಟು ಸುಂದರ ಜೀವನ.",
+ "Your life, beautifully organized. Keep your plans, memories and important details all in one calm space.":"ನಿಮ್ಮ ಯೋಜನೆಗಳು, ನೆನಪುಗಳು ಮತ್ತು ಮುಖ್ಯ ಮಾಹಿತಿಯನ್ನು ಒಂದೇ ಶಾಂತ ಸ್ಥಳದಲ್ಲಿ ಇಡಿ.",
+ "✦ Make today meaningful":"✦ ಇಂದಿನ ದಿನವನ್ನು ಅರ್ಥಪೂರ್ಣವಾಗಿಸಿ",
+ "＋ Add New":"＋ ಹೊಸದನ್ನು ಸೇರಿಸಿ","Lock":"ಲಾಕ್","☾ Peaceful":"☾ ಶಾಂತ ಮೋಡ್","☀ Normal":"☀ ಸಾಮಾನ್ಯ",
+ "Explore Your Space":"ನಿಮ್ಮ ವಿಭಾಗಗಳು","MADE FOR YOUR EVERYDAY":"ನಿಮ್ಮ ಪ್ರತಿದಿನಕ್ಕಾಗಿ","YOUR LIFORA":"ನಿಮ್ಮ LIFORA",
+ "Documents":"ದಾಖಲೆಗಳು","All Documents":"ಎಲ್ಲ ದಾಖಲೆಗಳು","Personal files, IDs & records":"ವೈಯಕ್ತಿಕ ಫೈಲ್‌ಗಳು ಮತ್ತು ದಾಖಲೆಗಳು",
+ "Bills":"ಬಿಲ್‌ಗಳು","All Bills":"ಎಲ್ಲ ಬಿಲ್‌ಗಳು","Track bills and due dates":"ಬಿಲ್ ಮತ್ತು ಕೊನೆಯ ದಿನಾಂಕ",
+ "Payments":"ಪಾವತಿಗಳು","All Payments":"ಎಲ್ಲ ಪಾವತಿಗಳು","Payment history, method & status":"ಪಾವತಿ ಇತಿಹಾಸ ಮತ್ತು ಸ್ಥಿತಿ",
+ "Mind Care":"ಮನಸ್ಸಿನ ಆರೈಕೆ","Happiness Zone":"ಸಂತೋಷದ ವಲಯ","CALM SPACE":"ಶಾಂತ ಸ್ಥಳ","HAPPINESS":"ಸಂತೋಷ",
+ "Mood notes, reflection and a gentle pause":"ಮನಸ್ಥಿತಿ, ಆತ್ಮಾವಲೋಕನ ಮತ್ತು ಶಾಂತ ವಿರಾಮ",
+ "Gratitude, positive memories and motivation":"ಕೃತಜ್ಞತೆ, ಒಳ್ಳೆಯ ನೆನಪುಗಳು ಮತ್ತು ಪ್ರೇರಣೆ",
+ "Warranties":"ವಾರಂಟಿಗಳು","Expenses":"ಖರ್ಚುಗಳು","Reminders":"ನೆನಪಿನ ಸೂಚನೆಗಳು","Family":"ಕುಟುಂಬ","Settings":"ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+ "Monthly Overview":"ತಿಂಗಳ ಸಾರಾಂಶ","Income":"ಆದಾಯ","Expenses":"ಖರ್ಚುಗಳು","Net balance":"ಉಳಿಕೆ",
+ "Help & Support":"ಸಹಾಯ ಮತ್ತು ಬೆಂಬಲ","Quick Add Record":"ದಾಖಲೆ ಸೇರಿಸಿ","Close":"ಮುಚ್ಚಿ","Record Type":"ದಾಖಲೆಯ ವಿಧ",
+ "Title":"ಶೀರ್ಷಿಕೆ","Amount (₹) — optional":"ಮೊತ್ತ (₹) — ಐಚ್ಛಿಕ","Date / Due Date":"ದಿನಾಂಕ / ಕೊನೆಯ ದಿನಾಂಕ",
+ "Reminder Time":"ನೆನಪಿನ ಸಮಯ","Details / Notes":"ವಿವರಗಳು / ಟಿಪ್ಪಣಿಗಳು","Save Record":"ದಾಖಲೆ ಉಳಿಸಿ","Clear":"ತೆರವುಗೊಳಿಸಿ",
+ "Recent Records":"ಇತ್ತೀಚಿನ ದಾಖಲೆಗಳು","All Records":"ಎಲ್ಲ ದಾಖಲೆಗಳು","Search your records...":"ದಾಖಲೆಗಳನ್ನು ಹುಡುಕಿ...",
+ "Data & Cloud Backup":"ಡೇಟಾ ಮತ್ತು ಕ್ಲೌಡ್ ಬ್ಯಾಕಪ್","Sync Now":"ಈಗ ಸಿಂಕ್ ಮಾಡಿ","Export Backup":"ಬ್ಯಾಕಪ್ ಎಕ್ಸ್‌ಪೋರ್ಟ್","Restore Backup":"ಬ್ಯಾಕಪ್ ಮರುಸ್ಥಾಪಿಸಿ",
+ "Your Profile":"ನಿಮ್ಮ ಪ್ರೊಫೈಲ್","Profile Photo":"ಪ್ರೊಫೈಲ್ ಫೋಟೋ","Date of Birth":"ಜನ್ಮ ದಿನಾಂಕ","Unique LIFORA ID":"ವಿಶಿಷ್ಟ LIFORA ID",
+ "Save Profile":"ಪ್ರೊಫೈಲ್ ಉಳಿಸಿ","Enable Notifications":"ಅಧಿಸೂಚನೆಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ","Test Ringtone":"ರಿಂಗ್‌ಟೋನ್ ಪರೀಕ್ಷಿಸಿ",
+ "Happiness Studio":"ಸಂತೋಷದ ತಾಣ","A gentle space for uplifting stories, kind thoughts, laughter and peaceful moments.":"ಸ್ಫೂರ್ತಿದಾಯಕ ಕಥೆಗಳು, ಒಳ್ಳೆಯ ಆಲೋಚನೆಗಳು, ನಗು ಮತ್ತು ನೆಮ್ಮದಿಗಾಗಿ ಒಂದು ಸುಂದರ ಸ್ಥಳ.",
+ "A Little Story, A Big Meaning":"ಚಿಕ್ಕ ಕಥೆ, ದೊಡ್ಡ ಅರ್ಥ","Read another story":"ಮತ್ತೊಂದು ಕಥೆ ಓದಿ","Today's Motivation":"ಇಂದಿನ ಪ್ರೇರಣೆ",
+ "New positive thought":"ಹೊಸ ಸಕಾರಾತ್ಮಕ ಆಲೋಚನೆ","Smile Corner":"ನಗು ಮೂಲೆ","Make me smile":"ನನ್ನನ್ನು ನಗಿಸಿ",
+ "One-Minute Mind Relax":"ಒಂದು ನಿಮಿಷ ಮನಸ್ಸಿಗೆ ವಿಶ್ರಾಂತಿ","Breathe in gently, pause, then breathe out slowly. Follow the circle without forcing your breath.":"ನಿಧಾನವಾಗಿ ಉಸಿರೆಳೆದು, ಸ್ವಲ್ಪ ತಡೆದು, ನಿಧಾನವಾಗಿ ಬಿಡಿ. ಒತ್ತಡವಿಲ್ಲದೆ ವೃತ್ತವನ್ನು ಅನುಸರಿಸಿ.",
+ "Start relax":"ವಿಶ್ರಾಂತಿ ಪ್ರಾರಂಭಿಸಿ","Stop":"ನಿಲ್ಲಿಸಿ","Kannada Music & Peaceful Sounds":"ಕನ್ನಡ ಸಂಗೀತ ಮತ್ತು ಶಾಂತ ಧ್ವನಿಗಳು",
+ "Open a music search in YouTube. Choose official or licensed uploads and follow the platform's terms.":"YouTubeನಲ್ಲಿ ಸಂಗೀತ ಹುಡುಕಿ. ಅಧಿಕೃತ ಅಥವಾ ಪರವಾನಗಿ ಹೊಂದಿರುವ ಹಾಡುಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+ "A supportive wellness space, not a replacement for professional mental-health care. If you feel unsafe or in crisis, contact local emergency services or a trusted person.":"ಇದು ಮನಸ್ಸಿನ ಆರೈಕೆಗೆ ಸಹಾಯಕ ಸ್ಥಳ ಮಾತ್ರ; ವೃತ್ತಿಪರ ಚಿಕಿತ್ಸೆಗೆ ಪರ್ಯಾಯವಲ್ಲ. ತುರ್ತು ಪರಿಸ್ಥಿತಿಯಲ್ಲಿ ಸ್ಥಳೀಯ ತುರ್ತು ಸೇವೆ ಅಥವಾ ನಂಬಿಕೆಯ ವ್ಯಕ್ತಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ."
+};
+function translateLifora(){
+ const lang=getAppLanguage(),select=document.getElementById('appLanguage');if(select)select.value=lang;
+ document.documentElement.lang=lang==='kn'?'kn':'en';
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;
+ while(node=walker.nextNode()){
+  const parent=node.parentElement;if(!parent||['SCRIPT','STYLE'].includes(parent.tagName)||parent.closest('[data-no-translate]'))continue;
+  const original=node.nodeValue,trim=original.trim();if(!trim)continue;
+  if(lang==='kn'&&uiTranslations[trim])node.nodeValue=original.replace(trim,uiTranslations[trim]);
+  else if(lang==='en'){const reverse=Object.entries(uiTranslations).find(([,kn])=>kn===trim);if(reverse)node.nodeValue=original.replace(trim,reverse[0])}
+ }
+ document.querySelectorAll('[placeholder]').forEach(el=>{if(!el.dataset.enPlaceholder)el.dataset.enPlaceholder=el.getAttribute('placeholder');const en=el.dataset.enPlaceholder;if(lang==='kn'){const map={'Enter your name':'ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ','you@example.com':'you@example.com','Enter password':'ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ','e.g. Electricity bill':'ಉದಾ: ವಿದ್ಯುತ್ ಬಿಲ್','Add important details...':'ಮುಖ್ಯ ವಿವರಗಳನ್ನು ಸೇರಿಸಿ...','Search your records...':'ದಾಖಲೆಗಳನ್ನು ಹುಡುಕಿ...'};if(map[en])el.setAttribute('placeholder',map[en])}else el.setAttribute('placeholder',en)});
+ renderStudioContent();
+}
+function renderStudioContent(){
+ const lang=getAppLanguage(),story=happyStories[happyStoryIndex],thought=studioThoughts[studioThoughtIndex],smile=smileLines[smileIndex];
+ const st=document.getElementById('happyStoryTitle'),sx=document.getElementById('happyStoryText'),mt=document.getElementById('studioMotivation'),sl=document.getElementById('smileLine');
+ if(st)st.textContent=lang==='kn'?story.knTitle:story.enTitle;if(sx)sx.textContent=lang==='kn'?story.kn:story.en;
+ if(mt)mt.textContent=lang==='kn'?thought.kn:thought.en;if(sl)sl.textContent=lang==='kn'?smile.kn:smile.en;
+}
+function nextHappyStory(){happyStoryIndex=(happyStoryIndex+1)%happyStories.length;renderStudioContent()}
+function nextStudioMotivation(){studioThoughtIndex=(studioThoughtIndex+1)%studioThoughts.length;renderStudioContent()}
+function nextSmile(){smileIndex=(smileIndex+1)%smileLines.length;renderStudioContent()}
+function stopBreathing(){if(breathTimer){clearInterval(breathTimer);breathTimer=null}const orb=document.getElementById('breathingOrb'),status=document.getElementById('breathingStatus');if(orb){orb.className='breathing-orb';orb.textContent=getAppLanguage()==='kn'?'ಸಿದ್ಧ':'Ready'}if(status)status.textContent=getAppLanguage()==='kn'?'4 ಸೆಕೆಂಡ್ ಉಸಿರೆಳೆ · 4 ತಡೆ · 6 ಬಿಡಿ':'4 seconds in · 4 hold · 6 out';}
+function startBreathing(){
+ stopBreathing();const orb=document.getElementById('breathingOrb'),status=document.getElementById('breathingStatus');if(!orb||!status)return;
+ const phases=getAppLanguage()==='kn'?[['ಉಸಿರೆಳೆ',4,'breathe-in'],['ತಡೆ',4,'breathe-hold'],['ಉಸಿರು ಬಿಡಿ',6,'breathe-out']]:[['Breathe in',4,'breathe-in'],['Hold',4,'breathe-hold'],['Breathe out',6,'breathe-out']];
+ let phase=0,remaining=phases[0][1];function paint(){const p=phases[phase];orb.className='breathing-orb '+p[2];orb.textContent=remaining;status.textContent=p[0]+' · '+remaining+'s';}
+ paint();breathTimer=setInterval(()=>{remaining--;if(remaining<=0){phase=(phase+1)%phases.length;remaining=phases[phase][1]}paint()},1000);
+}
+document.addEventListener('DOMContentLoaded',()=>{translateLifora();});
+
 
 </script>
 <script src="firebase-auth.js"></script>
