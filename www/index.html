@@ -169,6 +169,12 @@ body.peaceful-mode .happiness-studio{background:linear-gradient(135deg,#142321,#
      <h5 id="lifeStoryHeading" class="life-story-heading">A Farmer's Patient Harvest</h5>
      <p id="lifeStoryBody" class="studio-kannada">A complete inspiring story appears here.</p>
      <div class="life-story-lesson"><strong data-i18n="lifeLessonLabel">Life lesson</strong><p id="lifeStoryLesson">Small consistent efforts can grow into something meaningful.</p></div>
+     <div class="life-story-filters">
+      <label for="lifeStorySearch" data-i18n="Search inspiration stories...">Search inspiration stories...</label>
+      <input class="field" id="lifeStorySearch" type="search" placeholder="Search by name or topic" oninput="filterLifeStories()">
+      <select class="field" id="lifeStoryCategoryFilter" aria-label="Story category" onchange="filterLifeStories()"><option value="">All categories</option></select>
+     </div>
+     <label class="life-story-auto"><input id="lifeStoryAutoRead" type="checkbox" onchange="if(this.checked)playLifeStory();else stopLifeStory()"> <span data-i18n="Auto-read when story changes">Auto-read when story changes</span></label>
      <div class="tools"><button class="studio-button alt" type="button" onclick="previousLifeStory()" data-i18n="previousStory">← Previous</button><button class="studio-button" type="button" onclick="nextLifeStory()" data-i18n="nextLifeStory">Next story →</button></div>
      <div class="tools" style="margin-top:10px"><button class="studio-button" type="button" onclick="playLifeStory()">▶ Play story</button><button class="studio-button alt" type="button" onclick="pauseLifeStory()">Ⅱ Pause</button><button class="studio-button alt" type="button" onclick="stopLifeStory()">■ Stop</button></div>
      <p id="lifeStoryAudioStatus" class="life-story-count" aria-live="polite"></p>
@@ -307,6 +313,7 @@ body.peaceful-mode .happiness-studio{background:linear-gradient(135deg,#142321,#
  </section>
 </div>
 <div id="toast" class="toast hidden"></div>
+<script src="lifora-inspiration.js"></script>
 <script>
 const STORE='lifora_records';
 let records=[],activeType='All',editingId=null;
@@ -388,7 +395,9 @@ const lifeStories=[
  {categoryEn:"LEARNING · COURAGE",categoryKn:"ಕಲಿಕೆ · ಧೈರ್ಯ",titleEn:"Grandmother Learns a New Skill",titleKn:"ಅಜ್ಜಿ ಕಲಿತ ಹೊಸ ಕೌಶಲ್ಯ",bodyEn:"Savitha wanted to video call her grandchildren but found the phone confusing. Her granddaughter taught her one step at a time. Savitha practised and wrote the steps in a notebook. A week later, she made the call herself and smiled as her grandchildren waved. She discovered that learning has no age limit.",bodyKn:"ಸವಿತಾ ತನ್ನ ಮೊಮ್ಮಕ್ಕಳಿಗೆ ವೀಡಿಯೊ ಕರೆ ಮಾಡಲು ಬಯಸಿದಳು; ಆದರೆ ಮೊಬೈಲ್ ಬಳಸುವುದು ಕಷ್ಟವೆನಿಸಿತು. ಮೊಮ್ಮಗಳು ಒಂದೊಂದೇ ಹಂತವನ್ನು ಕಲಿಸಿದಳು. ಸವಿತಾ ಅಭ್ಯಾಸ ಮಾಡಿ ಹಂತಗಳನ್ನು ಪುಸ್ತಕದಲ್ಲಿ ಬರೆದಿಟ್ಟಳು. ಒಂದು ವಾರದ ನಂತರ ತಾನೇ ಕರೆ ಮಾಡಿ ಮೊಮ್ಮಕ್ಕಳು ಕೈಬೀಸಿದಾಗ ಸಂತೋಷಪಟ್ಟಳು. ಕಲಿಕೆಗೆ ವಯಸ್ಸಿನ ಮಿತಿ ಇಲ್ಲ ಎಂಬುದನ್ನು ಅರಿತುಕೊಂಡಳು.",lessonEn:"It is never too late to learn something joyful.",lessonKn:"ಸಂತೋಷ ತರುವ ಹೊಸ ವಿಷಯ ಕಲಿಯಲು ಎಂದಿಗೂ ತಡವಲ್ಲ."},
  {categoryEn:"COMMUNITY · RESPONSIBILITY",categoryKn:"ಸಮುದಾಯ · ಜವಾಬ್ದಾರಿ",titleEn:"The Street That Shared Water",titleKn:"ನೀರನ್ನು ಹಂಚಿಕೊಂಡ ಬೀದಿ",bodyEn:"During a hot summer, a street faced a water shortage. Neighbours made a simple schedule, repaired a leaking pipe and checked on older residents. Children put reminder signs near the tap. The shortage did not end immediately, but everyone used the available water fairly. People who rarely spoke began working as a team.",bodyKn:"ಬೇಸಿಗೆಯಲ್ಲಿ ಒಂದು ಬೀದಿಯಲ್ಲಿ ನೀರಿನ ಕೊರತೆ ಉಂಟಾಯಿತು. ನೆರೆಹೊರೆಯವರು ಸರಳ ವೇಳಾಪಟ್ಟಿ ಮಾಡಿ, ಸೋರಿಕೆಯಾಗುತ್ತಿದ್ದ ಕೊಳವೆ ಸರಿಪಡಿಸಿ, ಹಿರಿಯರ ಕ್ಷೇಮ ವಿಚಾರಿಸಿದರು. ಮಕ್ಕಳು ನಲ್ಲಿಯ ಬಳಿ ನೆನಪಿನ ಫಲಕ ಹಾಕಿದರು. ಕೊರತೆ ತಕ್ಷಣ ಮುಗಿಯದಿದ್ದರೂ ಎಲ್ಲರೂ ನೀರನ್ನು ನ್ಯಾಯವಾಗಿ ಬಳಸಿದರು. ಮೊದಲು ಮಾತನಾಡದವರೂ ತಂಡವಾಗಿ ಕೆಲಸ ಮಾಡಿದರು.",lessonEn:"A community grows stronger when people help one another.",lessonKn:"ಒಬ್ಬರಿಗೊಬ್ಬರು ಸಹಾಯ ಮಾಡಿದಾಗ ಸಮುದಾಯ ಬಲವಾಗುತ್ತದೆ."}
 ];
+lifeStories.push(...(window.LIFORA_INSPIRATION_STORIES||[]));
 let lifeStoryIndex=0;
+let lifeStoryVisibleIndexes=lifeStories.map((_,i)=>i);
 const studioThoughts=[
  {en:"You do not have to do everything today. One gentle step is enough.",kn:"ಎಲ್ಲವನ್ನೂ ಇಂದೇ ಮಾಡಬೇಕಿಲ್ಲ. ಇಂದು ಒಂದು ಸಣ್ಣ ಹೆಜ್ಜೆ ಸಾಕು."},
  {en:"Your pace is valid. Keep moving with patience and hope.",kn:"ನಿನ್ನ ವೇಗವೇ ಸರಿಯಾಗಿದೆ. ತಾಳ್ಮೆ ಮತ್ತು ಭರವಸೆಯಿಂದ ಮುಂದುವರಿಯು."},
@@ -437,7 +446,8 @@ const uiTranslations={
  "Save Profile":"ಪ್ರೊಫೈಲ್ ಉಳಿಸಿ","Enable Notifications":"ಅಧಿಸೂಚನೆಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ","Test Ringtone":"ರಿಂಗ್‌ಟೋನ್ ಪರೀಕ್ಷಿಸಿ",
  "Happiness Studio":"ಸಂತೋಷದ ತಾಣ","A gentle space for uplifting stories, kind thoughts, laughter and peaceful moments.":"ಸ್ಫೂರ್ತಿದಾಯಕ ಕಥೆಗಳು, ಒಳ್ಳೆಯ ಆಲೋಚನೆಗಳು, ನಗು ಮತ್ತು ನೆಮ್ಮದಿಗಾಗಿ ಒಂದು ಸುಂದರ ಸ್ಥಳ.",
  "A Little Story, A Big Meaning":"ಚಿಕ್ಕ ಕಥೆ, ದೊಡ್ಡ ಅರ್ಥ",
- "Motivational Life Stories":"ಪ್ರೇರಣಾದಾಯಕ ಜೀವನ ಕಥೆಗಳು","Life lesson":"ಜೀವನದ ಪಾಠ","Previous":"ಹಿಂದಿನದು","Next story":"ಮುಂದಿನ ಕಥೆ",
+ "Motivational Life Stories":"ಪ್ರೇರಣಾದಾಯಕ ಜೀವನ ಕಥೆಗಳು",
+ "Search inspiration stories...":"ಪ್ರೇರಣಾದಾಯಕ ಕಥೆಗಳನ್ನು ಹುಡುಕಿ...","Auto-read when story changes":"ಕಥೆ ಬದಲಾದಾಗ ಸ್ವಯಂ ಓದಿ","Life lesson":"ಜೀವನದ ಪಾಠ","Previous":"ಹಿಂದಿನದು","Next story":"ಮುಂದಿನ ಕಥೆ",
  "Play story":"ಕಥೆ ಕೇಳಿ","Pause":"ವಿರಾಮ","Stop":"ನಿಲ್ಲಿಸಿ",
  "REAL-LIFE INSPIRED · EVERYDAY COURAGE":"ನೈಜ ಜೀವನದಿಂದ ಪ್ರೇರಿತ · ದಿನನಿತ್ಯದ ಧೈರ್ಯ","Read another story":"ಮತ್ತೊಂದು ಕಥೆ ಓದಿ","Next story →":"ಮುಂದಿನ ಕಥೆ →","← Previous":"← ಹಿಂದಿನದು","Today's Motivation":"ಇಂದಿನ ಪ್ರೇರಣೆ",
  "New positive thought":"ಹೊಸ ಸಕಾರಾತ್ಮಕ ಆಲೋಚನೆ","Smile Corner":"ನಗು ಮೂಲೆ","Make me smile":"ನನ್ನನ್ನು ನಗಿಸಿ",
@@ -469,9 +479,30 @@ function translateLifora(){
 function stopLifeStory(){if('speechSynthesis'in window)window.speechSynthesis.cancel();const s=document.getElementById('lifeStoryAudioStatus');if(s)s.textContent=getAppLanguage()==='kn'?'ಓದು ನಿಲ್ಲಿಸಲಾಗಿದೆ':'Reading stopped'}
 function playLifeStory(){if(!('speechSynthesis'in window)||!window.SpeechSynthesisUtterance){const s=document.getElementById('lifeStoryAudioStatus');if(s)s.textContent=getAppLanguage()==='kn'?'ಈ ಸಾಧನದಲ್ಲಿ ಧ್ವನಿ ಓದುವಿಕೆ ಲಭ್ಯವಿಲ್ಲ.':'Voice reading is not available on this device.';return}const kn=getAppLanguage()==='kn',story=lifeStories[lifeStoryIndex],txt=kn?story.titleKn+'. '+story.bodyKn+'. ಜೀವನದ ಪಾಠ. '+story.lessonKn:story.titleEn+'. '+story.bodyEn+'. Life lesson. '+story.lessonEn;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang=kn?'kn-IN':'en-IN';u.rate=0.88;u.onstart=()=>{const s=document.getElementById('lifeStoryAudioStatus');if(s)s.textContent=kn?'ಕಥೆ ಓದಲಾಗುತ್ತಿದೆ…':'Reading story…'};u.onend=()=>{const s=document.getElementById('lifeStoryAudioStatus');if(s)s.textContent=kn?'ಕಥೆ ಮುಗಿದಿದೆ':'Story finished'};u.onerror=()=>{const s=document.getElementById('lifeStoryAudioStatus');if(s)s.textContent=kn?'ಧ್ವನಿ ಓದುವಿಕೆ ಲಭ್ಯವಿಲ್ಲ.':'Voice reading unavailable.'};window.speechSynthesis.speak(u)}
 function pauseLifeStory(){if(!('speechSynthesis'in window))return;const s=document.getElementById('lifeStoryAudioStatus');if(window.speechSynthesis.speaking&&!window.speechSynthesis.paused){window.speechSynthesis.pause();if(s)s.textContent=getAppLanguage()==='kn'?'ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ':'Paused'}else if(window.speechSynthesis.paused){window.speechSynthesis.resume();if(s)s.textContent=getAppLanguage()==='kn'?'ಮತ್ತೆ ಓದಲಾಗುತ್ತಿದೆ…':'Resuming…'}}
-function renderLifeStory(){const story=lifeStories[lifeStoryIndex],kn=getAppLanguage()==='kn';const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value};put('lifeStoryCategory',kn?story.categoryKn:story.categoryEn);put('lifeStoryHeading',kn?story.titleKn:story.titleEn);put('lifeStoryBody',kn?story.bodyKn:story.bodyEn);put('lifeStoryLesson',kn?story.lessonKn:story.lessonEn);put('lifeStoryCount',kn?'ಕಥೆ '+(lifeStoryIndex+1)+' / '+lifeStories.length:'Story '+(lifeStoryIndex+1)+' of '+lifeStories.length);const s=document.getElementById('lifeStoryAudioStatus');if(s)s.textContent=''}
-function nextLifeStory(){stopLifeStory();lifeStoryIndex=(lifeStoryIndex+1)%lifeStories.length;renderLifeStory()}
-function previousLifeStory(){stopLifeStory();lifeStoryIndex=(lifeStoryIndex-1+lifeStories.length)%lifeStories.length;renderLifeStory()}
+function populateLifeStoryFilters(){
+ const sel=document.getElementById('lifeStoryCategoryFilter');if(!sel)return;
+ const current=sel.value,kn=getAppLanguage()==='kn',cats=[...new Set(lifeStories.map(x=>x.categoryEn))];
+ sel.innerHTML='<option value="">'+(kn?'ಎಲ್ಲ ವಿಭಾಗಗಳು':'All categories')+'</option>'+cats.map(cat=>{const item=lifeStories.find(x=>x.categoryEn===cat);return '<option value="'+esc(cat)+'">'+esc(kn?item.categoryKn:cat)+'</option>'}).join('');
+ sel.value=cats.includes(current)?current:'';
+}
+function filterLifeStories(){
+ stopLifeStory();const q=(document.getElementById('lifeStorySearch')?.value||'').trim().toLocaleLowerCase(),cat=document.getElementById('lifeStoryCategoryFilter')?.value||'';
+ lifeStoryVisibleIndexes=lifeStories.map((story,i)=>({story,i})).filter(({story})=>(!cat||story.categoryEn===cat)&&(!q||[story.titleEn,story.titleKn,story.bodyEn,story.bodyKn,story.categoryEn,story.categoryKn].join(' ').toLocaleLowerCase().includes(q))).map(x=>x.i);
+ lifeStoryIndex=lifeStoryVisibleIndexes.length?lifeStoryVisibleIndexes[0]:-1;renderLifeStory(false);
+}
+function renderLifeStory(autoPlay=false){
+ const kn=getAppLanguage()==='kn',put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value};
+ populateLifeStoryFilters();
+ if(!lifeStoryVisibleIndexes.length){put('lifeStoryCategory','');put('lifeStoryHeading',kn?'ಕಥೆಗಳು ಕಂಡುಬಂದಿಲ್ಲ':'No stories found');put('lifeStoryBody',kn?'ಬೇರೆ ಹೆಸರು ಅಥವಾ ವಿಭಾಗ ಹುಡುಕಿ.':'Try another name or category.');put('lifeStoryLesson','');put('lifeStoryCount',kn?'0 ಕಥೆಗಳು':'0 stories');put('lifeStoryAudioStatus','');return}
+ if(!lifeStoryVisibleIndexes.includes(lifeStoryIndex))lifeStoryIndex=lifeStoryVisibleIndexes[0];
+ const story=lifeStories[lifeStoryIndex],position=lifeStoryVisibleIndexes.indexOf(lifeStoryIndex)+1;
+ put('lifeStoryCategory',kn?story.categoryKn:story.categoryEn);put('lifeStoryHeading',kn?story.titleKn:story.titleEn);put('lifeStoryBody',kn?story.bodyKn:story.bodyEn);put('lifeStoryLesson',kn?story.lessonKn:story.lessonEn);
+ put('lifeStoryCount',kn?'ಕಥೆ '+position+' / '+lifeStoryVisibleIndexes.length+' · ಒಟ್ಟು '+lifeStories.length:'Story '+position+' of '+lifeStoryVisibleIndexes.length+' · '+lifeStories.length+' total');
+ const s=document.getElementById('lifeStoryAudioStatus');if(s)s.textContent='';
+ if(autoPlay&&document.getElementById('lifeStoryAutoRead')?.checked)playLifeStory();
+}
+function nextLifeStory(){if(!lifeStoryVisibleIndexes.length)return;stopLifeStory();const p=lifeStoryVisibleIndexes.indexOf(lifeStoryIndex);lifeStoryIndex=lifeStoryVisibleIndexes[(p+1)%lifeStoryVisibleIndexes.length];renderLifeStory(true)}
+function previousLifeStory(){if(!lifeStoryVisibleIndexes.length)return;stopLifeStory();const p=lifeStoryVisibleIndexes.indexOf(lifeStoryIndex);lifeStoryIndex=lifeStoryVisibleIndexes[(p-1+lifeStoryVisibleIndexes.length)%lifeStoryVisibleIndexes.length];renderLifeStory(true)}
 function renderStudioContent(){
  const lang=getAppLanguage(),story=happyStories[happyStoryIndex],thought=studioThoughts[studioThoughtIndex],smile=smileLines[smileIndex];
  const st=document.getElementById('happyStoryTitle'),sx=document.getElementById('happyStoryText'),mt=document.getElementById('studioMotivation'),sl=document.getElementById('smileLine');
