@@ -73,7 +73,7 @@
           await db.collection("liforaBackups").doc(user.uid).set({
             records: records,
             updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-          });
+          }, { merge: true });
           const note = document.getElementById("cloudSyncStatus");
           if (note) note.textContent = "Cloud backup: Synced";
         } catch (error) {
