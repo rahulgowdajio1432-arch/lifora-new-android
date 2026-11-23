@@ -131,16 +131,35 @@ body.peaceful-mode .happiness-studio{background:linear-gradient(135deg,#142321,#
 .culture-history-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.culture-history-card{padding:15px;border:1px solid rgba(220,190,130,.13);border-radius:15px;background:rgba(8,12,18,.48)}.culture-history-card h3{font-size:14px;color:#f1dfb8;margin:9px 0 6px}.culture-history-card p{margin:0;color:#b1b7c0;font-size:12px;line-height:1.65}
 .culture-footnote{color:#89919e;font-size:10px;text-align:center;padding:10px}.culture-photo-viewer{display:none;position:fixed;inset:0;z-index:60;background:#000e;place-items:center;padding:18px}.culture-photo-viewer.open{display:grid}.culture-viewer-card{position:relative;width:min(850px,100%);max-height:92vh;overflow:auto;padding:14px;border:1px solid #927344;border-radius:18px;background:#11151d}.culture-viewer-card img{width:100%;max-height:70vh;object-fit:contain;border-radius:10px}.culture-viewer-card h3{color:#f1dfb8;margin:10px 0 5px}.culture-viewer-card small{color:#9da5b2;font-size:11px}.culture-viewer-close{position:absolute;right:20px;top:20px;border:1px solid #c5a56b;border-radius:50%;width:36px;height:36px;background:#080a0f;color:white;z-index:2}
 .culture-loading{padding:30px;text-align:center;color:#d8c28f}@media(max-width:850px){.culture-photo-grid-new{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.profile-hub-grid{grid-template-columns:1fr}.culture-panel{padding:13px;border-radius:18px}.culture-photo-grid-new{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.culture-photo-card img{height:125px}.culture-history-grid{grid-template-columns:1fr}.culture-panel-head{flex-direction:column}.culture-panel-head .pill{align-self:flex-start}}
+/* New-account-only legal agreement */
+.register-terms-wrap{margin:14px 0 4px;padding:12px;border:1px solid rgba(216,180,106,.28);border-radius:12px;background:rgba(216,180,106,.06)}
+.terms-check-row{display:flex!important;align-items:flex-start;gap:9px;font-size:12px;line-height:1.55;color:#e5dfd3}
+.terms-check-row input{width:17px;height:17px;flex:0 0 17px;margin:2px 0 0;accent-color:#d8b46a}
+.terms-inline-link{display:inline;border:0;padding:0;background:none;color:#f2d99b;text-decoration:underline;font-size:inherit}
+.register-terms-wrap>small{display:block;margin:7px 0 0 26px;color:#9e9ba0;font-size:10px;line-height:1.5}
+.lifora-legal-overlay{position:fixed;inset:0;z-index:10001;background:#000d;display:grid;place-items:center;padding:14px}
+.lifora-legal-overlay.hidden{display:none!important}.lifora-legal-card{width:min(720px,100%);max-height:92vh;display:flex;flex-direction:column;border:1px solid #9a7947;border-radius:19px;background:#111318;color:#eee9df;box-shadow:0 20px 70px #000b;overflow:hidden}
+.lifora-legal-card>header,.lifora-legal-card>footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;border-bottom:1px solid #343037}
+.lifora-legal-card>header h2{margin:3px 0 0;color:#f2d99b;font:600 22px Georgia,serif}.lifora-legal-card>footer{border-top:1px solid #343037;border-bottom:0}.lifora-legal-card>footer small{color:#9e9ba0;font-size:10px}
+.lifora-legal-body{overflow:auto;padding:16px 20px;font-size:13px;line-height:1.7;color:#c9c5bd}.lifora-legal-body h3{font-size:14px;color:#f2d99b;margin:18px 0 5px}.lifora-legal-body p{margin:5px 0 12px}.lifora-legal-body ul{padding-left:20px}
 </style>
 </head>
 <body>
 <div id="loginView" class="login-screen"><main class="login-shell">
 <div class="login-brand-mark"><div class="login-emblem"><img src="lifora-icon.svg" alt="LIFORA"></div><div class="login-wordmark">LIFORA</div><div class="login-tagline">YOUR LIFE. ORGANIZED.</div><div class="login-divider"><span></span> ✦ <span></span></div></div>
 <div class="login-content"><div class="login-kicker">PRIVATE LIFE ORGANIZER</div><h2 id="authTitle">Welcome to LIFORA</h2><p id="authDesc">Sign in with your email and password.</p>
-<form id="emailLoginForm"><div id="registerNameWrap" class="hidden"><label for="registerName">Your Name</label><input class="field" id="registerName" type="text" maxlength="50" autocomplete="name" placeholder="Enter your name"></div><label for="liforaEmail">Email address</label><input class="field" id="liforaEmail" type="email" autocomplete="email" placeholder="you@example.com" required><label for="liforaPassword">Password</label><input class="field" id="liforaPassword" type="password" autocomplete="current-password" placeholder="Enter password" minlength="6" required><button class="btn login-unlock" id="emailLoginBtn" type="submit">Sign In</button></form>
+<form id="emailLoginForm"><div id="registerNameWrap" class="hidden"><label for="registerName">Your Name</label><input class="field" id="registerName" type="text" maxlength="50" autocomplete="name" placeholder="Enter your name"></div>
+<div id="registerTermsWrap" class="register-terms-wrap hidden">
+ <label class="terms-check-row"><input id="liforaTermsAgree" type="checkbox"><span>I have read and agree to the <button type="button" class="terms-inline-link" onclick="openLiforaTerms()">Terms & Conditions</button> and <button type="button" class="terms-inline-link" onclick="openLiforaPrivacy()">Privacy Notice</button>.</span></label>
+ <small>Required only when creating a new LIFORA account. Existing users can sign in without accepting again.</small>
+</div><label for="liforaEmail">Email address</label><input class="field" id="liforaEmail" type="email" autocomplete="email" placeholder="you@example.com" required><label for="liforaPassword">Password</label><input class="field" id="liforaPassword" type="password" autocomplete="current-password" placeholder="Enter password" minlength="6" required><button class="btn login-unlock" id="emailLoginBtn" type="submit">Sign In</button></form>
 <button class="login-reset" id="forgotPasswordBtn" type="button">Forgot Password?</button><button class="login-reset" id="createAccountBtn" type="button">Create New Account</button><div id="authStatus" class="pin-status" role="status" aria-live="polite"></div></div>
 <div class="login-footer"><span>PLAN</span><i>•</i><span>TRACK</span><i>•</i><span>ACHIEVE</span><small>POWERED BY VIDYA RAHUL TECH SOLUTIONS</small></div></main></div>
-<div id="appView" class="hidden">
+<section id="liforaTermsModal" class="lifora-legal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="liforaLegalTitle">
+ <article class="lifora-legal-card"><header><div><span class="eyebrow">LIFORA · LEGAL</span><h2 id="liforaLegalTitle">Terms & Conditions</h2></div><button type="button" class="btn secondary" onclick="closeLiforaLegal()">Close</button></header>
+ <div class="lifora-legal-body" id="liforaLegalBody"></div>
+ <footer><small>Version 1.0 · Effective 24 November 2026</small><button type="button" class="btn" onclick="closeLiforaLegal()">I understand</button></footer></article>
+</section><div id="appView" class="hidden">
  <div class="wrap">
   <header class="top"><div class="brand"><div class="logo"><img src="lifora-icon.svg" alt="LIFORA"></div><div><h1>LIFORA</h1><small>YOUR LIFE. ORGANIZED.</small></div></div><div class="tools"><button class="profile-open" type="button" onclick="openProfile()" aria-label="Open profile"><img id="headerAvatar" src="lifora-icon.svg" alt=""><span id="headerProfileName">Profile</span></button><button class="btn ghost settings-shortcut" type="button" onclick="openSettings()">⚙️ Settings</button><button class="btn ghost" type="button" id="peacefulModeBtn onclick="togglePeacefulMode()">☾ Peaceful</button><select id="appLanguage" class="lang-select" aria-label="App language" onchange="setAppLanguage(this.value)"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option></select><button class="btn ghost" onclick="showForm()">＋ Add New</button><button class="btn secondary" onclick="logout()">Lock</button></div></header>
   <div id="cloudSyncStatus" class="cloud-status" role="status">Cloud backup: Connecting…</div>
@@ -642,6 +661,33 @@ document.addEventListener('DOMContentLoaded',()=>{setTimeout(checkLiforaForUpdat
 
 
 </script>
-<script src="firebase-auth.js"></script>
+<script src="firebase-auth.js">// LIFORA legal pages — displayed to new registrations only.
+const liforaLegalCopy={
+terms:{title:'Terms & Conditions',html:[
+'<p>Welcome to LIFORA, a personal life-organizing app. By creating a new account, you agree to these terms.</p>',
+'<h3>1. Account and eligibility</h3><p>Provide accurate information, keep your password private and use only an account you are authorized to access. You are responsible for activity under your account.</p>',
+'<h3>2. Personal use</h3><p>Use LIFORA lawfully and respectfully. Do not attempt unauthorized access, disrupt the service, upload malicious content or misuse another person’s information.</p>',
+'<h3>3. Your information and content</h3><p>You retain responsibility for records, notes, reminders, photos and other content you add. Ensure you have permission to store uploaded content. You authorize processing only as needed to provide app features, account services and backup/synchronization you choose to use.</p>',
+'<h3>4. Storage, backup and availability</h3><p>LIFORA provides local storage and account-based cloud record backup where available. Sync may be delayed or unavailable. Cloud backup may not include every setting or profile detail. Keep your own backup of important information. The service may have maintenance and interruptions.</p>',
+'<h3>5. Reminders and wellness</h3><p>Reminder alerts depend on app permissions, device settings, battery controls and app state. Do not rely on LIFORA for emergency, medical, financial, legal or critical alerts. Wellness content is general information, not professional medical or mental-health advice.</p>',
+'<h3>6. Intellectual property</h3><p>LIFORA branding, interface and original content are protected by applicable rights. Third-party materials remain subject to their licences and attribution requirements.</p>',
+'<h3>7. Updates</h3><p>Features and these terms may change. Important changes may be shown in the app. Continued use after updated terms are presented means you accept them.</p>',
+'<h3>8. Account closure</h3><p>You may stop using LIFORA at any time. Export important records before removing the app or closing access. We may restrict access when reasonably necessary to protect users, the service or comply with law.</p>',
+'<h3>9. Limitation</h3><p>To the extent permitted by law, LIFORA is provided on an as-available basis without a guarantee of uninterrupted or error-free operation or that data will never be lost. Non-excludable legal rights remain unaffected.</p>',
+'<h3>10. Contact and governing law</h3><p>For support, use Help & Support inside LIFORA. These terms are governed by the laws of India, subject to applicable consumer protections and jurisdiction requirements.</p>'
+].join('')},
+privacy:{title:'Privacy Notice',html:[
+'<p>This notice explains how LIFORA handles information when you create and use an account.</p>',
+'<h3>Information you provide</h3><p>Account email, display name and records you choose to enter, such as documents, bills, expenses, reminders, family notes and profile details.</p>',
+'<h3>How information is used</h3><p>To create and secure your account, show your records, provide requested features and support account-based record backup and synchronization.</p>',
+'<h3>Service providers and storage</h3><p>LIFORA uses Firebase Authentication for sign-in and Firebase services for cloud record backup. Information sent to these services is handled under their applicable terms and privacy documentation. Local app data may remain on your device.</p>',
+'<h3>Your choices</h3><p>Use a strong password, protect your device, review stored information and export important records regularly. Avoid entering sensitive information you do not need to keep in the app.</p>',
+'<h3>Retention and contact</h3><p>Account and backup data may remain while your account or backup is active, subject to applicable law and provider retention practices. For privacy questions, use in-app Help & Support.</p>'
+].join('')}
+};
+function openLiforaLegal(kind){const data=liforaLegalCopy[kind];if(!data)return;document.getElementById('liforaLegalTitle').textContent=data.title;document.getElementById('liforaLegalBody').innerHTML=data.html;document.getElementById('liforaTermsModal').classList.remove('hidden')}
+function closeLiforaLegal(){document.getElementById('liforaTermsModal')?.classList.add('hidden')}
+function openLiforaTerms(){openLiforaLegal('terms')}
+function openLiforaPrivacy(){openLiforaLegal('privacy')}</script>
 </body>
 </html>
