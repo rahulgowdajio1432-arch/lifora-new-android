@@ -55,6 +55,9 @@
     $("liforaPassword").autocomplete = mode === "register" ? "new-password" : "current-password";
     $("registerNameWrap").classList.toggle("hidden", mode !== "register");
     $("registerName").required = mode === "register";
+    $("registerTermsWrap")?.classList.toggle("hidden", mode !== "register");
+    const termsBox = $("liforaTermsAgree");
+    if (termsBox) { termsBox.checked = false; termsBox.required = mode === "register"; }
     status("");
   }
 
@@ -145,6 +148,11 @@
         const email = $("liforaEmail").value.trim();
         const password = $("liforaPassword").value;
         const displayName = $("registerName").value.trim();
+        if (mode === "register" && !$("liforaTermsAgree")?.checked) {
+          status("Please read and accept the Terms & Conditions and Privacy Notice to create a new account.", true);
+          $("liforaTermsAgree")?.focus();
+          return;
+        }
         const button = $("emailLoginBtn");
         button.disabled = true;
         status(mode === "register" ? "Creating your account…" : "Signing in…");
@@ -152,6 +160,17 @@
           if (mode === "register") {
             const credential = await auth.createUserWithEmailAndPassword(email, password);
             if (displayName) await credential.user.updateProfile({ displayName });
+            // Save legal acceptance only for this newly created account.
+            try {
+              await db.collection("liforaUserProfiles").doc(credential.user.uid).set({
+                termsAccepted: true,
+                termsVersion: "1.0",
+                privacyNoticeVersion: "1.0",
+                termsAcceptedAt: firebase.firestore.FieldValue.serverTimestamp()
+              }, { merge: true });
+            } catch (legalSaveError) {
+              console.warn("LIFORA account created; legal acceptance record could not be synced:", legalSaveError);
+            }
           } else {
             await auth.signInWithEmailAndPassword(email, password);
           }
