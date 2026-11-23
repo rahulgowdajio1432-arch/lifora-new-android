@@ -169,7 +169,7 @@ body.peaceful-mode .happiness-studio{background:linear-gradient(135deg,#142321,#
    <h3 class="studio-title" data-i18n="happinessTitle">Happiness Studio</h3>
    <p class="studio-subtitle" data-i18n="happinessSub">A gentle space for uplifting stories, kind thoughts, laughter and peaceful moments.</p>
    <div class="studio-grid">
-    <article class="studio-card">
+    <article class="studio-card" id="happinessZoneCard">
      <h4>📖 <span data-i18n="storyTitle">A Little Story, A Big Meaning</span></h4>
      <p id="happyStoryTitle" style="color:#d8c99d;font-weight:700">The Little Lamp</p>
      <p id="happyStoryText" class="studio-kannada">ಒಂದು ಚಿಕ್ಕ ದೀಪವು ಕತ್ತಲೆಯನ್ನು ನೋಡಿ ಹೆದರಲಿಲ್ಲ. ತನ್ನಿಂದಾದಷ್ಟು ಬೆಳಕು ನೀಡಿತು. ನಮ್ಮ ಸಣ್ಣ ಒಳ್ಳೆಯ ಕೆಲಸವೂ ಯಾರಾದರೊಬ್ಬರ ದಿನವನ್ನು ಸುಂದರವಾಗಿಸಬಹುದು.</p>
@@ -200,7 +200,7 @@ body.peaceful-mode .happiness-studio{background:linear-gradient(135deg,#142321,#
      <p id="smileLine" data-i18n="smileLine">ನಗು ಉಚಿತ; ಆದರೆ ಅದು ಕೊಡುವ ಸಂತೋಷ ಅಮೂಲ್ಯ!</p>
      <button class="studio-button alt" type="button" onclick="nextSmile()" data-i18n="makeSmile">Make me smile</button>
     </article>
-    <article class="studio-card">
+    <article class="studio-card" id="mindCareCard">
      <h4>🌿 <span data-i18n="relaxTitle">One-Minute Mind Relax</span></h4>
      <p data-i18n="relaxDesc">Breathe in gently, pause, then breathe out slowly. Follow the circle without forcing your breath.</p>
      <div id="breathingOrb" class="breathing-orb" aria-live="polite">Ready</div>
@@ -224,7 +224,8 @@ body.peaceful-mode .happiness-studio{background:linear-gradient(135deg,#142321,#
   <div class="space-group"><div class="section-head space-title"><div><span class="eyebrow">YOUR PERSONAL FILES</span><h3>Documents</h3></div><span class="pill">DOCUMENTS</span></div><div class="modules"><button class="module" onclick="filterType('Document')"><span class="ico">📁</span><strong>All Documents</strong><small>Personal files, IDs & records</small></button></div></div>
   <div class="space-group"><div class="section-head space-title"><div><span class="eyebrow">DUE DATES & TRACKING</span><h3>Bills</h3></div><span class="pill">BILLS</span></div><div class="modules"><button class="module" onclick="filterType('Bill')"><span class="ico">🧾</span><strong>All Bills</strong><small>Track bills and due dates</small></button></div></div>
   <div class="space-group"><div class="section-head space-title"><div><span class="eyebrow">MONEY MOVEMENT</span><h3>Payments</h3></div><span class="pill">PAYMENTS</span></div><div class="modules"><button class="module" onclick="filterType('Payment')"><span class="ico">💸</span><strong>All Payments</strong><small>Payment history, method & status</small></button></div></div>
-  <div class="space-group wellness-launch"><div class="section-head space-title"><div><span class="eyebrow">YOUR CALM & JOYFUL LIFE</span><h3>Mind & Happiness</h3></div><span class="pill">ALL IN ONE</span></div><div class="modules"><button class="module" type="button" onclick="openWellnessStudio()"><span class="ico">🌿</span><strong>Mind & Happiness Studio</strong><small>Mind Care · Stories · Motivation · Relaxing Sounds · Gratitude — all inside LIFORA</small></button></div></div><div class="space-group"><div class="section-head space-title"><div><span class="eyebrow">PRODUCT & SERVICE RECORDS</span><h3>Warranties</h3></div><span class="pill">PROTECTION</span></div><div class="modules"><button class="module" onclick="filterType('Warranty')"><span class="ico">🛡️</span><strong>Warranty Tracker</strong><small>Products, expiry dates and coverage</small></button></div></div>
+  <div class="space-group wellness-launch"><div class="section-head space-title"><div><span class="eyebrow">POSITIVE STORIES & JOY</span><h3>Happiness Zone</h3></div><span class="pill">HAPPINESS</span></div><div class="modules"><button class="module" type="button" onclick="openHappinessZone()"><span class="ico">🌻</span><strong>Happiness Zone</strong><small>Stories, motivation, inspiration and Smile Corner</small></button></div></div>
+  <div class="space-group wellness-launch"><div class="section-head space-title"><div><span class="eyebrow">CALM MIND & WELLNESS</span><h3>Mind Care</h3></div><span class="pill">WELLNESS</span></div><div class="modules"><button class="module" type="button" onclick="openMindCare()"><span class="ico">🌿</span><strong>Mind Care</strong><small>Breathing, meditation, relaxing sounds, mood and reflection</small></button></div></div><div class="space-group"><div class="section-head space-title"><div><span class="eyebrow">PRODUCT & SERVICE RECORDS</span><h3>Warranties</h3></div><span class="pill">PROTECTION</span></div><div class="modules"><button class="module" onclick="filterType('Warranty')"><span class="ico">🛡️</span><strong>Warranty Tracker</strong><small>Products, expiry dates and coverage</small></button></div></div>
   <div class="space-group"><div class="section-head space-title"><div><span class="eyebrow">PERSONAL FINANCE</span><h3>Expenses</h3></div><span class="pill">MONEY</span></div><div class="modules"><button class="module" onclick="filterType('Expense')"><span class="ico">💳</span><strong>Expense Tracker</strong><small>Track spending and payments</small></button></div></div>
   <div class="space-group"><div class="section-head space-title"><div><span class="eyebrow">TIME & TASKS</span><h3>Reminders</h3></div><span class="pill">STAY ON TIME</span></div><div class="modules"><button class="module" onclick="filterType('Reminder')"><span class="ico">⏰</span><strong>Personal Reminders</strong><small>Dates, alerts and important tasks</small></button></div></div>
   <div class="space-group"><div class="section-head space-title"><div><span class="eyebrow">HOME & PEOPLE</span><h3>Family</h3></div><span class="pill">FAMILY</span></div><div class="modules"><button class="module" onclick="filterType('Family')"><span class="ico">🏡</span><strong>Family Organizer</strong><small>Keep family information together</small></button></div></div>
@@ -361,6 +362,8 @@ function profileKey(){return 'lifora_profile_'+(window.liforaCurrentUid||'guest'
 function loadProfile(){let p={};try{p=JSON.parse(localStorage.getItem(profileKey())||'{}')}catch(e){}const u=window.firebase?.auth?.().currentUser;const name=p.name||(u&&u.displayName)||((u&&u.email)||'').split('@')[0]||'';$('profileName').value=name;$('profileDob').value=p.dob||'';const photo=p.photo||'';const uid=window.liforaCurrentUid||'';$('profileUniqueId').textContent=uid?'LIF-'+uid.replace(/[^a-z0-9]/gi,'').toUpperCase():'Sign in to view your LIFORA ID';$('profileAvatar').src=photo||'lifora-icon.svg';$('headerAvatar').src=photo||'lifora-icon.svg';$('reminderTone').value=p.tone||'chime';$('deviceRingtoneLabel').textContent=p.deviceRingtoneTitle?'Phone sound: '+p.deviceRingtoneTitle:'Using LIFORA generated ringtone';updateWelcome()}
 function openProfile(){loadProfile();$('profileModal').classList.remove('hidden');const ls=document.getElementById('profileLanguage');if(ls)ls.value=getAppLanguage()}
 function openWellnessStudio(){const studio=document.getElementById('happinessStudio');if(studio){studio.scrollIntoView({behavior:'smooth',block:'start'});studio.setAttribute('tabindex','-1');studio.focus({preventScroll:true})}}
+function openHappinessZone(){openWellnessStudio();setTimeout(()=>document.getElementById('happinessZoneCard')?.scrollIntoView({behavior:'smooth',block:'start'}),140)}
+function openMindCare(){openWellnessStudio();setTimeout(()=>document.getElementById('mindCareCard')?.scrollIntoView({behavior:'smooth',block:'start'}),140)}
 function quickWellnessNote(title,type){showForm();$('type').value=type;$('title').value=title;$('notes').focus()}
 function openSettings(){openProfile();setTimeout(()=>$('reminderTone').scrollIntoView({behavior:'smooth',block:'center'}),120)}
 function closeProfile(){$('profileModal').classList.add('hidden')}
@@ -497,6 +500,21 @@ const uiTranslations={
  "Peaceful places, sacred art and the beauty of Indian heritage.":"ಶಾಂತ ಸ್ಥಳಗಳು, ಪಾರಂಪರಿಕ ಕಲೆ ಮತ್ತು ಭಾರತೀಯ ಪರಂಪರೆಯ ಸೌಂದರ್ಯ.",
  "A supportive wellness space, not a replacement for professional mental-health care. If you feel unsafe or in crisis, contact local emergency services or a trusted person.":"ಇದು ಮನಸ್ಸಿನ ಆರೈಕೆಗೆ ಸಹಾಯಕ ಸ್ಥಳ ಮಾತ್ರ; ವೃತ್ತಿಪರ ಚಿಕಿತ್ಸೆಗೆ ಪರ್ಯಾಯವಲ್ಲ. ತುರ್ತು ಪರಿಸ್ಥಿತಿಯಲ್ಲಿ ಸ್ಥಳೀಯ ತುರ್ತು ಸೇವೆ ಅಥವಾ ನಂಬಿಕೆಯ ವ್ಯಕ್ತಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ."
 };
+Object.assign(uiTranslations,{
+ "Profile & Settings":"ಪ್ರೊಫೈಲ್ ಮತ್ತು ಸೆಟ್ಟಿಂಗ್‌ಗಳು","Personal Profile":"ವೈಯಕ್ತಿಕ ಪ್ರೊಫೈಲ್","Manage your personal details and how LIFORA works.":"ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ವಿವರಗಳು ಮತ್ತು LIFORA ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ನಿರ್ವಹಿಸಿ.",
+ "Update your name, profile photo, date of birth and LIFORA ID.":"ಹೆಸರು, ಪ್ರೊಫೈಲ್ ಫೋಟೋ, ಜನ್ಮ ದಿನಾಂಕ ಮತ್ತು LIFORA ID ನವೀಕರಿಸಿ.","Open Profile":"ಪ್ರೊಫೈಲ್ ತೆರೆಯಿರಿ",
+ "Language":"ಭಾಷೆ","Choose the language used throughout the app.":"ಆಪ್‌ನ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+ "Notifications & Ringtone":"ಅಧಿಸೂಚನೆಗಳು ಮತ್ತು ರಿಂಗ್‌ಟೋನ್","Enable reminder notifications and choose your preferred reminder sound.":"ನೆನಪಿನ ಸೂಚನೆಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ ಮತ್ತು ಇಷ್ಟದ ಧ್ವನಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.","Reminder Settings":"ರಿಮೈಂಡರ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+ "Data & Backup":"ಡೇಟಾ ಮತ್ತು ಬ್ಯಾಕಪ್","Sync your records, export a backup or restore a saved backup file.":"ದಾಖಲೆಗಳನ್ನು ಸಿಂಕ್ ಮಾಡಿ, ಬ್ಯಾಕಪ್ ಎಕ್ಸ್‌ಪೋರ್ಟ್ ಮಾಡಿ ಅಥವಾ ಮರುಸ್ಥಾಪಿಸಿ.","Open Backup":"ಬ್ಯಾಕಪ್ ತೆರೆಯಿರಿ",
+ "Peaceful Mode":"ಶಾಂತ ಮೋಡ್","Switch to the calm LIFORA colour experience whenever you prefer.":"ನಿಮಗೆ ಬೇಕಾದಾಗ LIFORA ಶಾಂತ ಬಣ್ಣ ವಿನ್ಯಾಸಕ್ಕೆ ಬದಲಾಯಿಸಿ.","Toggle Peaceful Mode":"ಶಾಂತ ಮೋಡ್ ಬದಲಾಯಿಸಿ",
+ "App Lock":"ಆಪ್ ಲಾಕ್","Secure your private space by returning to the LIFORA lock screen.":"LIFORA ಲಾಕ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಹಿಂತಿರುಗಿ ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ಸ್ಥಳವನ್ನು ಸುರಕ್ಷಿತಗೊಳಿಸಿ.","Lock LIFORA":"LIFORA ಲಾಕ್ ಮಾಡಿ",
+ "Indian Culture Hub":"ಭಾರತೀಯ ಸಂಸ್ಕೃತಿ ಕೇಂದ್ರ","A single place for heritage photographs, historic monuments and the stories of places across India.":"ಭಾರತದ ಪರಂಪರೆಯ ಫೋಟೋಗಳು, ಐತಿಹಾಸಿಕ ಸ್ಮಾರಕಗಳು ಮತ್ತು ಸ್ಥಳಗಳ ಇತಿಹಾಸ ಒಂದೇ ಸ್ಥಳದಲ್ಲಿ.",
+ "Indian Culture Photo Gallery":"ಭಾರತೀಯ ಸಂಸ್ಕೃತಿಯ ಫೋಟೋ ಗ್ಯಾಲರಿ","Explore 100+ photographs from Wikimedia Commons, with creator and licence information.":"Wikimedia Commons‌ನಿಂದ 100ಕ್ಕೂ ಹೆಚ್ಚು ಫೋಟೋಗಳನ್ನು ಛಾಯಾಗ್ರಾಹಕ ಮತ್ತು ಪರವಾನಗಿ ವಿವರಗಳೊಂದಿಗೆ ವೀಕ್ಷಿಸಿ.",
+ "Indian Places & Their History":"ಭಾರತದ ಸ್ಥಳಗಳು ಮತ್ತು ಅವುಗಳ ಇತಿಹಾಸ","Historical background, state and cultural importance of notable Indian places.":"ಪ್ರಮುಖ ಭಾರತೀಯ ಸ್ಥಳಗಳ ಇತಿಹಾಸ, ರಾಜ್ಯ ಮತ್ತು ಸಾಂಸ್ಕೃತಿಕ ಮಹತ್ವ.",
+ "Search place, state or history...":"ಸ್ಥಳ, ರಾಜ್ಯ ಅಥವಾ ಇತಿಹಾಸ ಹುಡುಕಿ...","All Photos":"ಎಲ್ಲ ಫೋಟೋಗಳು","Temples & Sacred Sites":"ದೇವಾಲಯಗಳು ಮತ್ತು ಪವಿತ್ರ ಸ್ಥಳಗಳು","Forts & Palaces":"ಕೋಟೆಗಳು ಮತ್ತು ಅರಮನೆಗಳು","Art & Traditions":"ಕಲೆ ಮತ್ತು ಸಂಪ್ರದಾಯಗಳು","Other Heritage":"ಇತರ ಪರಂಪರೆ",
+ "Happiness Zone":"ಸಂತೋಷದ ವಲಯ","Mind Care":"ಮನಸ್ಸಿನ ಆರೈಕೆ","POSITIVE STORIES & JOY":"ಸಕಾರಾತ್ಮಕ ಕಥೆಗಳು ಮತ್ತು ಸಂತೋಷ","CALM MIND & WELLNESS":"ಮನಸ್ಸಿನ ಶಾಂತಿ ಮತ್ತು ಕ್ಷೇಮ"
+});
+
 function translateLifora(){
  const lang=getAppLanguage(),select=document.getElementById('appLanguage');if(select)select.value=lang;
  document.documentElement.lang=lang==='kn'?'kn':'en';
@@ -507,7 +525,7 @@ function translateLifora(){
   if(lang==='kn'&&uiTranslations[trim])node.nodeValue=original.replace(trim,uiTranslations[trim]);
   else if(lang==='en'){const reverse=Object.entries(uiTranslations).find(([,kn])=>kn===trim);if(reverse)node.nodeValue=original.replace(trim,reverse[0])}
  }
- document.querySelectorAll('[placeholder]').forEach(el=>{if(!el.dataset.enPlaceholder)el.dataset.enPlaceholder=el.getAttribute('placeholder');const en=el.dataset.enPlaceholder;if(lang==='kn'){const map={'Enter your name':'ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ','you@example.com':'you@example.com','Enter password':'ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ','e.g. Electricity bill':'ಉದಾ: ವಿದ್ಯುತ್ ಬಿಲ್','Add important details...':'ಮುಖ್ಯ ವಿವರಗಳನ್ನು ಸೇರಿಸಿ...','Search your records...':'ದಾಖಲೆಗಳನ್ನು ಹುಡುಕಿ...'};if(map[en])el.setAttribute('placeholder',map[en])}else el.setAttribute('placeholder',en)});
+ document.querySelectorAll('[placeholder]').forEach(el=>{if(!el.dataset.enPlaceholder)el.dataset.enPlaceholder=el.getAttribute('placeholder');const en=el.dataset.enPlaceholder;if(lang==='kn'){const map={'Search place, state or history...':'ಸ್ಥಳ, ರಾಜ್ಯ ಅಥವಾ ಇತಿಹಾಸ ಹುಡುಕಿ...','Enter your name':'ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ','you@example.com':'you@example.com','Enter password':'ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ','e.g. Electricity bill':'ಉದಾ: ವಿದ್ಯುತ್ ಬಿಲ್','Add important details...':'ಮುಖ್ಯ ವಿವರಗಳನ್ನು ಸೇರಿಸಿ...','Search your records...':'ದಾಖಲೆಗಳನ್ನು ಹುಡುಕಿ...'};if(map[en])el.setAttribute('placeholder',map[en])}else el.setAttribute('placeholder',en)});
  renderStudioContent();
 }
 function stopLifeStory(){if('speechSynthesis'in window)window.speechSynthesis.cancel();const s=document.getElementById('lifeStoryAudioStatus');if(s)s.textContent=getAppLanguage()==='kn'?'ಓದು ನಿಲ್ಲಿಸಲಾಗಿದೆ':'Reading stopped'}
