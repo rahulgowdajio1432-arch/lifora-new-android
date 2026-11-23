@@ -100,8 +100,8 @@ jobs:
           open(m, "w", encoding="utf-8").write(manifest)
           p = "www/index.html"
           app = open(p, encoding="utf-8").read()
-          old = "const LIFORA_APP_VERSION=\\'1.0.0\\';"
-          new = "const LIFORA_APP_VERSION=\\'" + os.environ["VERSION_NAME"] + "\\';"
+          old = "const LIFORA_APP_VERSION=\'1.0.0\';"
+          new = "const LIFORA_APP_VERSION=\'" + os.environ["VERSION_NAME"] + "\';"
           old_code = "const LIFORA_VERSION_CODE=1;"
           new_code = "const LIFORA_VERSION_CODE=" + os.environ["VERSION_CODE"] + ";"
           if old not in app: raise SystemExit("Could not update embedded app version")
