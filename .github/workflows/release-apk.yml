@@ -1,6 +1,10 @@
 name: Build and publish signed LIFORA APK
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.lifora-release-v1.0.1'
   workflow_dispatch:
     inputs:
       version_name:
@@ -65,8 +69,8 @@ jobs:
 
       - name: Configure Android version and APK installation permission
         env:
-          VERSION_NAME: ${{ inputs.version_name }}
-          VERSION_CODE: ${{ inputs.version_code }}
+          VERSION_NAME: ${{ inputs.version_name || '1.0.1' }}
+          VERSION_CODE: ${{ inputs.version_code || '2' }}
         run: |
           python3 - <<'PY'
           import os, re
@@ -139,15 +143,15 @@ jobs:
       - name: Publish APK release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: lifora-v${{ inputs.version_name }}
-          name: LIFORA v${{ inputs.version_name }}
+          tag_name: lifora-v${{ inputs.version_name || '1.0.1' }}
+          name: LIFORA v${{ inputs.version_name || '1.0.1' }}
           generate_release_notes: true
           files: android/app/build/outputs/apk/release/LIFORA.apk
 
       - name: Publish latest version information for in-app updates
         env:
-          VERSION_NAME: ${{ inputs.version_name }}
-          VERSION_CODE: ${{ inputs.version_code }}
+          VERSION_NAME: ${{ inputs.version_name || '1.0.1' }}
+          VERSION_CODE: ${{ inputs.version_code || '2' }}
         run: |
           python3 - <<'PY'
           import json, os, datetime
@@ -171,7 +175,7 @@ jobs:
       - name: Publish update manifest to LIFORA website
         env:
           GH_TOKEN: ${{ secrets.LIFORA_WEBSITE_TOKEN }}
-          VERSION_NAME: ${{ inputs.version_name }}
+          VERSION_NAME: ${{ inputs.version_name || '1.0.1' }}
         run: |
           test -n "$GH_TOKEN" || { echo "::error::Add LIFORA_WEBSITE_TOKEN in Android repository Actions secrets. It needs Contents read/write access to lifora-website."; exit 1; }
           MANIFEST_SHA=$(gh api "repos/rahulgowdajio1432-arch/lifora-website/contents/lifora-update.json?ref=main" --jq .sha)
