@@ -244,7 +244,16 @@ body{background:radial-gradient(ellipse at 12% 0%,rgba(108,99,255,.2),transparen
 .section-page,.wellness-page{backdrop-filter:blur(18px)}
 #lifeStoryKannadaVoiceSettings{border-color:rgba(85,222,210,.42)!important;color:#a9f5ec!important}
 @media(max-width:520px){.module{min-height:124px!important;padding:15px!important}.studio-button{min-height:42px}}
-</style></head>
+</style><style>
+/* LIFORA_BUBBLE_TOUCH_V1 — subtle floating bubbles + touch burst */
+#liforaBubbleField{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2;contain:strict}
+.lifora-float-bubble{position:absolute;bottom:-70px;width:var(--bsize,18px);height:var(--bsize,18px);left:var(--bleft);border-radius:50%;border:1px solid rgba(135,226,226,.5);background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.48),rgba(111,213,222,.12) 42%,rgba(155,100,240,.08) 72%);box-shadow:inset -3px -4px 9px rgba(110,83,202,.12),0 0 14px rgba(92,211,218,.12);animation:liforaBubbleRise var(--bduration,17s) linear var(--bdelay,0s) infinite;opacity:0}
+@keyframes liforaBubbleRise{0%{transform:translate3d(0,0,0) scale(.72);opacity:0}12%{opacity:.42}82%{opacity:.28}100%{transform:translate3d(var(--bdrift,24px),-115vh,0) scale(1.12);opacity:0}}
+.lifora-touch-bubble{position:fixed;left:var(--tx);top:var(--ty);width:var(--ts,10px);height:var(--ts,10px);border-radius:50%;pointer-events:none;z-index:10001;border:1px solid rgba(142,232,230,.85);background:radial-gradient(circle at 30% 25%,#fff9,rgba(121,220,224,.35) 48%,rgba(165,113,255,.22));box-shadow:0 0 12px rgba(116,212,230,.42);animation:liforaTouchPop 720ms cubic-bezier(.18,.7,.25,1) forwards}
+@keyframes liforaTouchPop{0%{transform:translate(-50%,-50%) scale(.25);opacity:.95}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.35);opacity:0}}
+@media(prefers-reduced-motion:reduce){.lifora-float-bubble,.lifora-touch-bubble{animation:none!important;display:none!important}}
+</style>
+</head>
 <body>
 <div id="loginView" class="login-screen"><main class="login-shell">
 <div class="login-brand-mark"><div class="login-emblem"><img src="lifora-icon.svg" alt="LIFORA"></div><div class="login-wordmark">LIFORA</div><div class="login-tagline">YOUR LIFE. ORGANIZED.</div><div class="login-divider"><span></span> ✦ <span></span></div></div>
@@ -911,5 +920,41 @@ function openLiforaPrivacy(){openLiforaLegal('privacy')}</script>
   <div id="wellnessPageCards" class="studio-grid"></div>
  </div>
 </section>
+<script>
+/* LIFORA_BUBBLE_TOUCH_V1 */
+(()=> {
+ if(window.__liforaBubbleTouchReady)return;window.__liforaBubbleTouchReady=true;
+ const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduced)return;
+ const start=()=>{
+  if(!document.body||document.getElementById('liforaBubbleField'))return;
+  const field=document.createElement('div');field.id='liforaBubbleField';field.setAttribute('aria-hidden','true');
+  for(let i=0;i<11;i++){
+   const b=document.createElement('span');b.className='lifora-float-bubble';
+   b.style.setProperty('--bleft',(5+i*8.8)+'%');
+   b.style.setProperty('--bsize',(10+(i%4)*7)+'px');
+   b.style.setProperty('--bduration',(15+(i%5)*3)+'s');
+   b.style.setProperty('--bdelay',(-1*i*1.7)+'s');
+   b.style.setProperty('--bdrift',((i%2?1:-1)*(14+(i%4)*8))+'px');
+   field.appendChild(b);
+  }
+  document.body.appendChild(field);
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+ let last=0;
+ document.addEventListener('pointerdown',e=>{
+  const now=Date.now();if(now-last<90)return;last=now;
+  const x=e.clientX,y=e.clientY;
+  for(let i=0;i<6;i++){
+   const p=document.createElement('span');p.className='lifora-touch-bubble';
+   const angle=(Math.PI*2*i/6)+(Math.random()*.22),distance=24+Math.random()*24;
+   p.style.setProperty('--tx',x+'px');p.style.setProperty('--ty',y+'px');
+   p.style.setProperty('--ts',(7+Math.random()*8)+'px');
+   p.style.setProperty('--dx',Math.cos(angle)*distance+'px');p.style.setProperty('--dy',Math.sin(angle)*distance+'px');
+   document.body.appendChild(p);p.addEventListener('animationend',()=>p.remove(),{once:true});
+  }
+ },{passive:true});
+})();
+</script>
 </body>
 </html>
