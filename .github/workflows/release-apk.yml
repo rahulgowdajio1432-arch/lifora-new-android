@@ -7,17 +7,18 @@ on:
       - '.lifora-release-v1.0.1'
       - '.lifora-release-v1.0.2'
       - '.lifora-release-v1.0.3'
+      - '.lifora-release-v1.0.4'
   workflow_dispatch:
     inputs:
       version_name:
         description: "App version, for example 1.0.0"
         required: true
-        default: "1.0.3"
+        default: "1.0.4"
         type: string
       version_code:
         description: "Android version code (must increase for every release)"
         required: true
-        default: "4"
+        default: "5"
         type: string
 
 permissions:
@@ -53,6 +54,7 @@ jobs:
           mkdir -p "$JAVA_DIR"
           cp native/android/DeviceRingtonePlugin.java "$JAVA_DIR/DeviceRingtonePlugin.java"
           cp native/android/AppUpdatePlugin.java "$JAVA_DIR/AppUpdatePlugin.java"
+          cp native/android/LiforaTtsPlugin.java "$JAVA_DIR/LiforaTtsPlugin.java"
           cat > "$JAVA_DIR/MainActivity.java" <<'EOF'
           package com.vrtechsolutions.lifora;
 
@@ -64,6 +66,7 @@ jobs:
               public void onCreate(Bundle savedInstanceState) {
                   registerPlugin(DeviceRingtonePlugin.class);
                   registerPlugin(AppUpdatePlugin.class);
+                  registerPlugin(LiforaTtsPlugin.class);
                   super.onCreate(savedInstanceState);
               }
           }
@@ -71,8 +74,8 @@ jobs:
 
       - name: Configure Android version and APK installation permission
         env:
-          VERSION_NAME: ${{ inputs.version_name || '1.0.3' }}
-          VERSION_CODE: ${{ inputs.version_code || '4' }}
+          VERSION_NAME: ${{ inputs.version_name || '1.0.4' }}
+          VERSION_CODE: ${{ inputs.version_code || '5' }}
         run: |
           python3 - <<'PY'
           import os, re
@@ -192,7 +195,7 @@ jobs:
           PY
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add lifora-update.json
+          git add lifora-update.json www/index.html
           if git diff --cached --quiet; then
             echo "LIFORA update manifest is already current."
           else
