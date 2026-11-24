@@ -183,7 +183,29 @@ body{background:radial-gradient(ellipse at 8% 0%,rgba(40,216,190,.17),transparen
 @media(max-width:700px){.wrap{padding-left:14px;padding-right:14px}.hero{padding:22px 19px;border-radius:23px}.stat{padding:14px;border-radius:18px}.module{min-height:116px;padding:14px;border-radius:18px}.module .ico{width:39px;height:39px}.section-head{margin-top:23px}.panel{padding:15px;border-radius:19px}.login-shell{padding:25px 19px 20px}}
 @media(prefers-reduced-motion:no-preference){.module,.btn,.lifora-menu-trigger{transition:all .18s ease}.hero,.panel,.stat{animation:liforaRise .42s ease both}@keyframes liforaRise{from{opacity:.75;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}}
 </style>
-</head>
+<style id="lifora-modern-refresh">
+:root{--bg:#080d1b;--panel:#121a2b;--panel2:#1a2540;--gold:#f0c878;--gold2:#ffe3a6;--muted:#aab5ca;--line:rgba(157,181,232,.18);--white:#f6f8ff;--lifora-violet:#8c7cff;--lifora-cyan:#5fe0df}
+body{background:radial-gradient(ellipse at 12% 0%,rgba(108,99,255,.2),transparent 34%),radial-gradient(ellipse at 100% 24%,rgba(45,203,208,.13),transparent 30%),linear-gradient(155deg,#070b17,#0c1426 58%,#080d1b)!important;color:var(--white)}
+.top,.panel,.daily-panel,.space-group,.stat,.module{border-color:rgba(151,177,230,.18)!important;background:linear-gradient(145deg,rgba(25,35,58,.88),rgba(13,21,39,.94))!important;backdrop-filter:blur(18px)}
+.lifora-hero,.hero{border-color:rgba(240,200,120,.35)!important;background:radial-gradient(ellipse at 88% 10%,rgba(140,124,255,.2),transparent 35%),linear-gradient(125deg,#1c2440,#172b3e 58%,#171a31)!important}
+.module{border-radius:23px!important;min-height:132px;box-shadow:0 14px 32px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.06)!important;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.module .ico{width:48px!important;height:48px!important;border-radius:50%!important;display:grid!important;place-items:center;background:radial-gradient(circle at 32% 25%,rgba(255,255,255,.24),rgba(140,124,255,.24) 45%,rgba(44,205,207,.13))!important;border:1px solid rgba(180,190,255,.34)!important;box-shadow:0 5px 18px rgba(100,115,255,.18),inset 0 1px rgba(255,255,255,.2);font-size:22px!important}
+.module:active{transform:scale(.97)}
+.module:hover{transform:translateY(-3px);border-color:rgba(95,224,223,.55)!important;box-shadow:0 18px 38px rgba(25,110,145,.16)!important}
+.section-page{background:radial-gradient(ellipse at 100% 0%,rgba(108,99,255,.18),transparent 35%),linear-gradient(155deg,#080d1b,#111a2d)!important}
+.section-top,.culture-panel,.culture-viewer-card,.profile-card{background:linear-gradient(145deg,rgba(28,39,64,.98),rgba(12,19,34,.99))!important;border-color:rgba(157,181,232,.25)!important}
+.btn,.daily-action{background:linear-gradient(120deg,#f4d28f,#c39a55)!important;color:#17182a!important;border:0!important;box-shadow:0 8px 20px rgba(224,184,107,.18)}
+.btn.secondary,.btn.ghost{background:rgba(30,42,67,.72)!important;color:#e5eaff!important;border:1px solid rgba(157,181,232,.24)!important}
+.bottomnav{background:rgba(8,13,27,.94)!important;border-top-color:rgba(157,181,232,.2)!important}
+.bottomnav button.active{background:linear-gradient(120deg,rgba(140,124,255,.25),rgba(95,224,223,.14))!important;color:#f5e4b8!important}
+.field{background:rgba(7,13,27,.72)!important;border-color:rgba(157,181,232,.23)!important}
+.culture-viewer-history{margin-top:15px;padding:14px;border:1px solid rgba(157,181,232,.22);border-radius:17px;background:rgba(7,13,27,.48);text-align:left}
+.culture-viewer-history b{color:#ffe3a6;display:block;margin-bottom:7px}
+.culture-viewer-history p{color:#d8e1f4;line-height:1.65;margin:0 0 10px}
+.culture-viewer-history a{color:#74e2e0;font-size:12px;font-weight:700;text-decoration:none}
+.culture-viewer-card{max-height:88vh;overflow:auto}
+@media(max-width:520px){.module{min-height:118px!important}.module .ico{width:43px!important;height:43px!important}}
+</style></head>
 <body>
 <div id="loginView" class="login-screen"><main class="login-shell">
 <div class="login-brand-mark"><div class="login-emblem"><img src="lifora-icon.svg" alt="LIFORA"></div><div class="login-wordmark">LIFORA</div><div class="login-tagline">YOUR LIFE. ORGANIZED.</div><div class="login-divider"><span></span> ✦ <span></span></div></div>
@@ -386,7 +408,7 @@ body{background:radial-gradient(ellipse at 8% 0%,rgba(40,216,190,.17),transparen
   <p class="culture-footnote">Photo credits and licence labels are shown with each image. Historical notes are concise educational summaries.</p>
  </div>
 </section>
-<div id="culturePhotoViewer" class="culture-photo-viewer" onclick="if(event.target===this)closeCulturePhoto()"><div class="culture-viewer-card"><button class="culture-viewer-close" onclick="closeCulturePhoto()">✕</button><img id="cultureViewerImage" alt="Selected Indian heritage photograph"><h3 id="cultureViewerTitle"></h3><small id="cultureViewerCredit"></small></div></div>
+<div id="culturePhotoViewer" class="culture-photo-viewer" onclick="if(event.target===this)closeCulturePhoto()"><div class="culture-viewer-card"><button class="culture-viewer-close" onclick="closeCulturePhoto()">✕</button><img id="cultureViewerImage" alt="Selected Indian heritage photograph"><h3 id="cultureViewerTitle"></h3><small id="cultureViewerCredit"></small><div class="culture-viewer-history"><b id="cultureViewerHistoryHeading">Place history</b><p id="cultureViewerHistory"></p><a id="cultureViewerSource" href="#" target="_blank" rel="noopener noreferrer">Original photo & licence details</a></div></div></div>
 <div id="profileModal" class="profile-modal hidden" role="dialog" aria-modal="true" aria-labelledby="profileHeading">
  <section class="profile-card">
   <div class="section-head" style="margin-top:0"><h3 id="profileHeading">Your Profile</h3><button class="btn secondary" type="button" onclick="closeProfile()">Close</button></div>
@@ -598,9 +620,60 @@ function translateLifora(){
  document.querySelectorAll('[placeholder]').forEach(el=>{if(!el.dataset.enPlaceholder)el.dataset.enPlaceholder=el.getAttribute('placeholder');const en=el.dataset.enPlaceholder;if(lang==='kn'){const map={'Search place, state or history...':'ಸ್ಥಳ, ರಾಜ್ಯ ಅಥವಾ ಇತಿಹಾಸ ಹುಡುಕಿ...','Enter your name':'ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ','you@example.com':'you@example.com','Enter password':'ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ','e.g. Electricity bill':'ಉದಾ: ವಿದ್ಯುತ್ ಬಿಲ್','Add important details...':'ಮುಖ್ಯ ವಿವರಗಳನ್ನು ಸೇರಿಸಿ...','Search your records...':'ದಾಖಲೆಗಳನ್ನು ಹುಡುಕಿ...'};if(map[en])el.setAttribute('placeholder',map[en])}else el.setAttribute('placeholder',en)});
  renderStudioContent();
 }
-function stopLifeStory(){if('speechSynthesis'in window)window.speechSynthesis.cancel();const s=document.getElementById('lifeStoryAudioStatus');if(s)s.textContent=getAppLanguage()==='kn'?'ಓದು ನಿಲ್ಲಿಸಲಾಗಿದೆ':'Reading stopped'}
-function playLifeStory(){if(!('speechSynthesis'in window)||!window.SpeechSynthesisUtterance){const s=document.getElementById('lifeStoryAudioStatus');if(s)s.textContent=getAppLanguage()==='kn'?'ಈ ಸಾಧನದಲ್ಲಿ ಧ್ವನಿ ಓದುವಿಕೆ ಲಭ್ಯವಿಲ್ಲ.':'Voice reading is not available on this device.';return}const kn=getAppLanguage()==='kn',story=lifeStories[lifeStoryIndex],txt=kn?story.titleKn+'. '+story.bodyKn+'. ಜೀವನದ ಪಾಠ. '+story.lessonKn:story.titleEn+'. '+story.bodyEn+'. Life lesson. '+story.lessonEn;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang=kn?'kn-IN':'en-IN';u.rate=0.88;u.onstart=()=>{const s=document.getElementById('lifeStoryAudioStatus');if(s)s.textContent=kn?'ಕಥೆ ಓದಲಾಗುತ್ತಿದೆ…':'Reading story…'};u.onend=()=>{const s=document.getElementById('lifeStoryAudioStatus');if(s)s.textContent=kn?'ಕಥೆ ಮುಗಿದಿದೆ':'Story finished'};u.onerror=()=>{const s=document.getElementById('lifeStoryAudioStatus');if(s)s.textContent=kn?'ಧ್ವನಿ ಓದುವಿಕೆ ಲಭ್ಯವಿಲ್ಲ.':'Voice reading unavailable.'};window.speechSynthesis.speak(u)}
-function pauseLifeStory(){if(!('speechSynthesis'in window))return;const s=document.getElementById('lifeStoryAudioStatus');if(window.speechSynthesis.speaking&&!window.speechSynthesis.paused){window.speechSynthesis.pause();if(s)s.textContent=getAppLanguage()==='kn'?'ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ':'Paused'}else if(window.speechSynthesis.paused){window.speechSynthesis.resume();if(s)s.textContent=getAppLanguage()==='kn'?'ಮತ್ತೆ ಓದಲಾಗುತ್ತಿದೆ…':'Resuming…'}}
+let lifeStoryNativePaused=false;
+let lifeStoryTtsListenerReady=false;
+function lifeStoryStatus(text){const el=document.getElementById('lifeStoryAudioStatus');if(el)el.textContent=text}
+function stopLifeStory(){
+ const native=window.Capacitor?.Plugins?.LiforaTts;
+ if(native?.stop)native.stop().catch(()=>{});
+ if('speechSynthesis'in window)window.speechSynthesis.cancel();
+ lifeStoryNativePaused=false;
+ lifeStoryStatus(getAppLanguage()==='kn'?'ಓದು ನಿಲ್ಲಿಸಲಾಗಿದೆ':'Reading stopped');
+}
+async function playLifeStory(){
+ const story=lifeStories[lifeStoryIndex];if(!story)return;
+ const kn=getAppLanguage()==='kn';
+ const text=kn?story.titleKn+'. '+story.bodyKn+'. ಜೀವನದ ಪಾಠ. '+story.lessonKn:story.titleEn+'. '+story.bodyEn+'. Life lesson. '+story.lessonEn;
+ const fallback=story.titleEn+'. '+story.bodyEn+'. Life lesson. '+story.lessonEn;
+ const native=window.Capacitor?.Plugins?.LiforaTts;
+ if(native?.speak){
+  try{
+   if(!lifeStoryTtsListenerReady&&native.addListener){
+    native.addListener('finished',()=>lifeStoryStatus(getAppLanguage()==='kn'?'ಕಥೆ ಮುಗಿದಿದೆ':'Story finished'));
+    native.addListener('error',()=>lifeStoryStatus(getAppLanguage()==='kn'?'ಧ್ವನಿ ಓದುವಿಕೆ ವಿಫಲವಾಗಿದೆ':'Voice playback failed'));
+    lifeStoryTtsListenerReady=true;
+   }
+   if('speechSynthesis'in window)window.speechSynthesis.cancel();
+   lifeStoryStatus(kn?'ಕಥೆ ಓದಲಾಗುತ್ತಿದೆ…':'Reading story…');
+   const result=await native.speak({text,language:kn?'kn-IN':'en-IN',fallbackText:fallback});
+   lifeStoryNativePaused=false;
+   if(result?.usedFallback)lifeStoryStatus(kn?'ಕನ್ನಡ ಧ್ವನಿ ಲಭ್ಯವಿಲ್ಲ; ಇಂಗ್ಲಿಷ್ ಧ್ವನಿಯಲ್ಲಿ ಓದಲಾಗುತ್ತಿದೆ':'Reading with the available English voice');
+   else lifeStoryStatus(kn?'ಕಥೆ ಓದಲಾಗುತ್ತಿದೆ…':'Reading story…');
+   return;
+  }catch(error){lifeStoryStatus(error?.message||(kn?'ಧ್ವನಿ ಪ್ರಾರಂಭಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ':'Could not start voice playback'));return}
+ }
+ if(!('speechSynthesis'in window)||!window.SpeechSynthesisUtterance){lifeStoryStatus(kn?'ಈ ಸಾಧನದಲ್ಲಿ ಧ್ವನಿ ಓದುವಿಕೆ ಲಭ್ಯವಿಲ್ಲ. Android Text-to-speech ಧ್ವನಿ ಸ್ಥಾಪಿಸಿ.':'Voice reading is unavailable. Install an Android text-to-speech voice.');return}
+ window.speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang=kn?'kn-IN':'en-IN';utterance.rate=0.88;
+ utterance.onstart=()=>lifeStoryStatus(kn?'ಕಥೆ ಓದಲಾಗುತ್ತಿದೆ…':'Reading story…');
+ utterance.onend=()=>lifeStoryStatus(kn?'ಕಥೆ ಮುಗಿದಿದೆ':'Story finished');
+ utterance.onerror=()=>lifeStoryStatus(kn?'ಧ್ವನಿ ಓದುವಿಕೆ ಲಭ್ಯವಿಲ್ಲ.':'Voice reading unavailable.');
+ window.speechSynthesis.speak(utterance);
+}
+async function pauseLifeStory(){
+ const native=window.Capacitor?.Plugins?.LiforaTts,kn=getAppLanguage()==='kn';
+ if(native?.pause&&native?.resume){
+  try{
+   if(lifeStoryNativePaused){await native.resume();lifeStoryNativePaused=false;lifeStoryStatus(kn?'ಮತ್ತೆ ಓದಲಾಗುತ್ತಿದೆ…':'Resuming…')}
+   else{await native.pause();lifeStoryNativePaused=true;lifeStoryStatus(kn?'ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ':'Paused')}
+   return;
+  }catch(error){lifeStoryStatus(error?.message||'Audio control failed');return}
+ }
+ if(!('speechSynthesis'in window))return;
+ if(window.speechSynthesis.speaking&&!window.speechSynthesis.paused){window.speechSynthesis.pause();lifeStoryStatus(kn?'ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ':'Paused')}
+ else if(window.speechSynthesis.paused){window.speechSynthesis.resume();lifeStoryStatus(kn?'ಮತ್ತೆ ಓದಲಾಗುತ್ತಿದೆ…':'Resuming…')}
+}
 function populateLifeStoryFilters(){
  const sel=document.getElementById('lifeStoryCategoryFilter');if(!sel)return;
  const current=sel.value,kn=getAppLanguage()==='kn',cats=[...new Set(lifeStories.map(x=>x.categoryEn))];
