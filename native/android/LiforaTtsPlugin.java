@@ -18,6 +18,9 @@ public class LiforaTtsPlugin extends Plugin {
     private boolean paused = false;
     private String activeText = "";
     private PluginCall queuedCall;
+    private int activeStart = 0;
+    private int lastPosition = 0;
+    private int pausedAt = 0;
 
     @Override
     public void load() {
@@ -28,9 +31,15 @@ public class LiforaTtsPlugin extends Plugin {
                     @Override public void onStart(String id) {}
                     @Override public void onDone(String id) {
                         paused = false;
+                        activeStart = 0;
+                        lastPosition = 0;
+                        pausedAt = 0;
                         JSObject data = new JSObject();
                         data.put("finished", true);
                         notifyListeners("finished", data);
+                    }
+                    @Override public void onRangeStart(String id, int start, int end, int frame) {
+                        lastPosition = Math.min(activeText.length(), activeStart + end);
                     }
                     @Override public void onError(String id) {
                         JSObject data = new JSObject();
@@ -92,6 +101,9 @@ public class LiforaTtsPlugin extends Plugin {
             return;
         }
         activeText = text;
+        activeStart = 0;
+        lastPosition = 0;
+        pausedAt = 0;
         if (!ready || engine == null) {
             queuedCall = call;
             return;
@@ -113,7 +125,7 @@ public class LiforaTtsPlugin extends Plugin {
             return;
         }
         paused = false;
-        int resultCode = engine.speak(activeText, TextToSpeech.QUEUE_FLUSH, null, "LIFORA_STORY_" + System.currentTimeMillis());
+        speakFrom(0);
         if (resultCode == TextToSpeech.ERROR) {
             call.reject("Android Text-to-speech could not start playback.");
             return;
@@ -124,9 +136,19 @@ public class LiforaTtsPlugin extends Plugin {
         call.resolve(result);
     }
 
+    private void speakFrom(int position) {
+        if (engine == null || !ready || activeText.isEmpty()) return;
+        activeStart = Math.max(0, Math.min(position, activeText.length()));
+        String remaining = activeText.substring(activeStart);
+        if (remaining.trim().isEmpty()) return;
+        int resultCode = engine.speak(remaining, TextToSpeech.QUEUE_FLUSH, null, "LIFORA_STORY_" + System.currentTimeMillis());
+        if (resultCode == TextToSpeech.ERROR) notifyListeners("error", new JSObject());
+    }
+
     @PluginMethod
     public void pause(PluginCall call) {
         if (engine != null && engine.isSpeaking()) {
+            pausedAt = Math.max(lastPosition, activeStart);
             engine.stop();
             paused = true;
         }
@@ -137,7 +159,7 @@ public class LiforaTtsPlugin extends Plugin {
     public void resume(PluginCall call) {
         if (paused && !activeText.isEmpty() && engine != null) {
             paused = false;
-            engine.speak(activeText, TextToSpeech.QUEUE_FLUSH, null, "LIFORA_STORY_RESUME_" + System.currentTimeMillis());
+            speakFrom(pausedAt);
         }
         call.resolve();
     }
@@ -147,6 +169,9 @@ public class LiforaTtsPlugin extends Plugin {
         if (engine != null) engine.stop();
         queuedCall = null;
         activeText = "";
+        activeStart = 0;
+        lastPosition = 0;
+        pausedAt = 0;
         paused = false;
         call.resolve();
     }
