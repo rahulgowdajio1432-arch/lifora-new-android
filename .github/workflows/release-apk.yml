@@ -109,13 +109,12 @@ jobs:
           open(m, "w", encoding="utf-8").write(manifest)
           p = "www/index.html"
           app = open(p, encoding="utf-8").read()
-          old = "const LIFORA_APP_VERSION=\'1.0.0\';"
-          new = "const LIFORA_APP_VERSION=\'" + os.environ["VERSION_NAME"] + "\';"
-          old_code = "const LIFORA_VERSION_CODE=1;"
+          new = "const LIFORA_APP_VERSION='" + os.environ["VERSION_NAME"] + "';"
           new_code = "const LIFORA_VERSION_CODE=" + os.environ["VERSION_CODE"] + ";"
-          if old not in app: raise SystemExit("Could not update embedded app version")
-          if old_code not in app: raise SystemExit("Could not update embedded app version code")
-          app = app.replace(old, new, 1).replace(old_code, new_code, 1)
+          app, n1 = re.subn(r"const LIFORA_APP_VERSION='[^']+';", new, app, count=1)
+          app, n2 = re.subn(r"const LIFORA_VERSION_CODE=\\d+;", new_code, app, count=1)
+          if not n1: raise SystemExit("Could not update embedded app version")
+          if not n2: raise SystemExit("Could not update embedded app version code")
           open(p, "w", encoding="utf-8").write(app)
           PY
           npx cap copy android
