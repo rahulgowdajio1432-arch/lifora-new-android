@@ -184,7 +184,7 @@ jobs:
           data['latestVersion'] = os.environ['VERSION_NAME']
           data['versionCode'] = int(os.environ['VERSION_CODE'])
           data['downloadReady'] = True
-          data['apkUrl'] = 'https://github.com/rahulgowdajio1432-arch/lifora-new-android/releases/download/lifora-v' + os.environ['VERSION_NAME'] + '/LIFORA.apk'
+          data['apkUrl'] = 'https://lifora.vrtechsolutions24.in/lifora.apk'
           data['releaseNotes'] = 'LIFORA ' + os.environ['VERSION_NAME'] + ' is now available.'
           data['updatedAt'] = datetime.date.today().isoformat()
           with open(path, 'w', encoding='utf-8') as f: json.dump(data, f, ensure_ascii=False, indent=2)
@@ -193,8 +193,12 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add lifora-update.json
-          git commit -m "Update LIFORA release manifest to $VERSION_NAME"
-          git push origin HEAD:main
+          if git diff --cached --quiet; then
+            echo "LIFORA update manifest is already current."
+          else
+            git commit -m "Update LIFORA release manifest to $VERSION_NAME"
+            git push origin HEAD:main
+          fi
 
       - name: Publish update manifest to LIFORA website
         env:
