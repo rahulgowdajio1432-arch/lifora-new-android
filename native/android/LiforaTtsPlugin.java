@@ -125,8 +125,7 @@ public class LiforaTtsPlugin extends Plugin {
             return;
         }
         paused = false;
-        speakFrom(0);
-        if (resultCode == TextToSpeech.ERROR) {
+        if (!speakFrom(0)) {
             call.reject("Android Text-to-speech could not start playback.");
             return;
         }
@@ -136,13 +135,17 @@ public class LiforaTtsPlugin extends Plugin {
         call.resolve(result);
     }
 
-    private void speakFrom(int position) {
-        if (engine == null || !ready || activeText.isEmpty()) return;
+    private boolean speakFrom(int position) {
+        if (engine == null || !ready || activeText.isEmpty()) return false;
         activeStart = Math.max(0, Math.min(position, activeText.length()));
         String remaining = activeText.substring(activeStart);
-        if (remaining.trim().isEmpty()) return;
+        if (remaining.trim().isEmpty()) return false;
         int resultCode = engine.speak(remaining, TextToSpeech.QUEUE_FLUSH, null, "LIFORA_STORY_" + System.currentTimeMillis());
-        if (resultCode == TextToSpeech.ERROR) notifyListeners("error", new JSObject());
+        if (resultCode == TextToSpeech.ERROR) {
+            notifyListeners("error", new JSObject());
+            return false;
+        }
+        return true;
     }
 
     @PluginMethod
