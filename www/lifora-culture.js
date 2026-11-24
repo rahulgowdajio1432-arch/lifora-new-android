@@ -77,7 +77,7 @@ function renderCultureHistory(){const list=$('cultureHistoryList'),q=($('culture
 function openCultureHub(){const page=$('cultureHubPage');if(!page)return;page.classList.add('open');document.body.style.overflow='hidden';renderCultureHistory();loadCulturePhotos()}
 function closeCultureHub(){const page=$('cultureHubPage');if(page)page.classList.remove('open');document.body.style.overflow=''}
 function findRelatedCulturePlace(photo){
- const title=(photo.title||'').replace(/^File:/,'').replace(/\\.[^.]+$/,'').replace(/[_-]+/g,' ').toLowerCase();
+ const title=(photo.title||'').replace(/^File:/,'').replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').toLowerCase();
  const description=(photo.description||'').replace(/<[^>]*>/g,' ').toLowerCase();
  const places=window.LIFORA_CULTURE_PLACES||[];
  return places.find(place=>{
@@ -85,7 +85,7 @@ function findRelatedCulturePlace(photo){
   return title.includes(name)||name.includes(title)||description.includes(name);
  })||places.find(place=>{
   const name=place.name.toLowerCase();
-  const tokens=name.split(/\\s+/).filter(word=>word.length>=5);
+  const tokens=name.split(/\s+/).filter(word=>word.length>=5);
   return tokens.some(word=>title.includes(word));
  })||null;
 }
@@ -97,7 +97,7 @@ function openCulturePhoto(index){
  $('cultureViewerCredit').textContent=p.license+' · '+p.artist.replace(/<[^>]*>/g,'');
  const related=findRelatedCulturePlace(p),history=$('cultureViewerHistory'),heading=$('cultureViewerHistoryHeading');
  if(heading)heading.textContent=related?(isKn()?'ಸ್ಥಳದ ಇತಿಹಾಸ · '+related.name:'Place history · '+related.name):(isKn()?'ಚಿತ್ರದ ಮಾಹಿತಿ':'Photo information');
- if(history)history.textContent=related?(isKn()?related.kn:related.en):(p.description|| (isKn()?'ಈ ಚಿತ್ರದ ಬಗ್ಗೆ ಹೆಚ್ಚುವರಿ ಇತಿಹಾಸದ ಮಾಹಿತಿ ಲಭ್ಯವಿಲ್ಲ.':'No additional place history is available for this image.')).replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim();
+ if(history)history.textContent=related?(isKn()?related.kn:related.en):(p.description|| (isKn()?'ಈ ಚಿತ್ರದ ಬಗ್ಗೆ ಹೆಚ್ಚುವರಿ ಇತಿಹಾಸದ ಮಾಹಿತಿ ಲಭ್ಯವಿಲ್ಲ.':'No additional place history is available for this image.')).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
  const source=$('cultureViewerSource');if(source){source.href=p.page;source.textContent=isKn()?'ಮೂಲ ಚಿತ್ರ ಮತ್ತು ಪರವಾನಗಿ ವಿವರಗಳು':'Original photo & licence details';}
  modal.classList.add('open');
 }
