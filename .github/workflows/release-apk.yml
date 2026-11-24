@@ -142,6 +142,28 @@ jobs:
           ./gradlew assembleRelease
           cp app/build/outputs/apk/release/app-release.apk app/build/outputs/apk/release/LIFORA.apk
 
+      - name: Publish APK to public LIFORA website
+        env:
+          GH_TOKEN: ${{ secrets.LIFORA_WEBSITE_TOKEN }}
+          VERSION_NAME: ${{ inputs.version_name || '1.0.3' }}
+        run: |
+          test -n "$GH_TOKEN" || { echo "::error::LIFORA_WEBSITE_TOKEN is required to publish the APK to the website."; exit 1; }
+          APK_SHA=$(gh api "repos/rahulgowdajio1432-arch/lifora-website/contents/lifora.apk?ref=main" --jq .sha)
+          export APK_SHA
+          python3 - <<'PY'
+          import base64, json, os
+          apk = "android/app/build/outputs/apk/release/LIFORA.apk"
+          payload = {
+              "message": "Publish LIFORA " + os.environ["VERSION_NAME"] + " Android APK",
+              "content": base64.b64encode(open(apk, "rb").read()).decode("ascii"),
+              "sha": os.environ["APK_SHA"],
+              "branch": "main"
+          }
+          with open("/tmp/lifora-apk-payload.json", "w", encoding="utf-8") as f:
+              json.dump(payload, f)
+          PY
+          gh api --method PUT --input /tmp/lifora-apk-payload.json "repos/rahulgowdajio1432-arch/lifora-website/contents/lifora.apk"
+
       - name: Publish APK release
         uses: softprops/action-gh-release@v2
         with:
