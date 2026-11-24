@@ -45,6 +45,7 @@ jobs:
           mkdir -p "$JAVA_DIR"
           cp native/android/DeviceRingtonePlugin.java "$JAVA_DIR/DeviceRingtonePlugin.java"
           cp native/android/AppUpdatePlugin.java "$JAVA_DIR/AppUpdatePlugin.java"
+          cp native/android/LiforaTtsPlugin.java "$JAVA_DIR/LiforaTtsPlugin.java"
           cat > "$JAVA_DIR/MainActivity.java" <<'EOF'
           package com.vrtechsolutions.lifora;
 
@@ -56,6 +57,7 @@ jobs:
               public void onCreate(Bundle savedInstanceState) {
                   registerPlugin(DeviceRingtonePlugin.class);
                   registerPlugin(AppUpdatePlugin.class);
+                  registerPlugin(LiforaTtsPlugin.class);
                   super.onCreate(savedInstanceState);
               }
           }
