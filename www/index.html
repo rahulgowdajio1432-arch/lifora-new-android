@@ -457,9 +457,29 @@ function updateWelcome(){const now=new Date(),h=now.getHours(),g=h<12?'Good Morn
 function profileKey(){return 'lifora_profile_'+(window.liforaCurrentUid||'guest')}
 function loadProfile(){let p={};try{p=JSON.parse(localStorage.getItem(profileKey())||'{}')}catch(e){}const u=window.firebase?.auth?.().currentUser;const name=p.name||(u&&u.displayName)||((u&&u.email)||'').split('@')[0]||'';$('profileName').value=name;$('profileDob').value=p.dob||'';const photo=p.photo||'';const uid=window.liforaCurrentUid||'';$('profileUniqueId').textContent=uid?'LIF-'+uid.replace(/[^a-z0-9]/gi,'').toUpperCase():'Sign in to view your LIFORA ID';$('profileAvatar').src=photo||'lifora-icon.svg';$('headerAvatar').src=photo||'lifora-icon.svg';$('reminderTone').value=p.tone||'chime';$('deviceRingtoneLabel').textContent=p.deviceRingtoneTitle?'Phone sound: '+p.deviceRingtoneTitle:'Using LIFORA generated ringtone';updateWelcome()}
 function openProfile(){loadProfile();$('profileModal').classList.remove('hidden');const ls=document.getElementById('profileLanguage');if(ls)ls.value=getAppLanguage()}
-function openWellnessStudio(){const studio=document.getElementById('happinessStudio');if(studio){studio.scrollIntoView({behavior:'smooth',block:'start'});studio.setAttribute('tabindex','-1');studio.focus({preventScroll:true})}}
-function openHappinessZone(){openWellnessStudio();setTimeout(()=>document.getElementById('happinessZoneCard')?.scrollIntoView({behavior:'smooth',block:'start'}),140)}
-function openMindCare(){openWellnessStudio();setTimeout(()=>document.getElementById('mindCareCard')?.scrollIntoView({behavior:'smooth',block:'start'}),140)}
+let wellnessCardOrigins=[];
+function openWellnessPage(cardIds,title,subtitle){
+ closeWellnessPage();
+ const page=document.getElementById('wellnessPage'),holder=document.getElementById('wellnessPageCards');
+ if(!page||!holder)return;
+ document.getElementById('wellnessPageTitle').textContent=title;
+ document.getElementById('wellnessPageSubtitle').textContent=subtitle;
+ cardIds.forEach(id=>{const node=document.getElementById(id);if(!node)return;const marker=document.createComment('LIFORA wellness card '+id);node.parentNode.insertBefore(marker,node);wellnessCardOrigins.push({node,marker});holder.appendChild(node)});
+ page.classList.add('open');window.scrollTo({top:0,behavior:'instant'});
+}
+function closeWellnessPage(){
+ const page=document.getElementById('wellnessPage'),holder=document.getElementById('wellnessPageCards');
+ if(page)page.classList.remove('open');
+ wellnessCardOrigins.forEach(({node,marker})=>{if(marker.parentNode)marker.parentNode.insertBefore(node,marker);marker.remove()});
+ wellnessCardOrigins=[];
+ if(holder)holder.innerHTML='';
+}
+function openHappinessZone(){
+ openWellnessPage(['happinessZoneCard','lifeStoryCard'],'Happiness Zone','Positive stories, motivation and a little joy every day.');
+}
+function openMindCare(){
+ openWellnessPage(['mindCareCard','liforaSoundCard'],'Mind Care','Breathing, meditation and peaceful moments.');
+}
 function quickWellnessNote(title,type){showForm();$('type').value=type;$('title').value=title;$('notes').focus()}
 function openSettings(){openProfile();setTimeout(()=>$('reminderTone').scrollIntoView({behavior:'smooth',block:'center'}),120)}
 function closeProfile(){$('profileModal').classList.add('hidden')}
@@ -817,5 +837,12 @@ function openLiforaLegal(kind){const data=liforaLegalCopy[kind];if(!data)return;
 function closeLiforaLegal(){document.getElementById('liforaTermsModal')?.classList.add('hidden')}
 function openLiforaTerms(){openLiforaLegal('terms')}
 function openLiforaPrivacy(){openLiforaLegal('privacy')}</script>
+<section id="wellnessPage" class="section-page" aria-modal="true" role="dialog" aria-labelledby="wellnessPageTitle">
+ <div class="section-shell">
+  <header class="section-top"><button class="section-back" type="button" onclick="closeWellnessPage()">← Back</button><div style="flex:1"><b style="letter-spacing:2px;color:#f2d99b">LIFORA</b><small style="display:block;color:#969ba5">YOUR WELLNESS SPACE</small></div><button class="btn ghost" type="button" onclick="closeWellnessPage();window.scrollTo({top:0,behavior:'smooth'})">⌂ Home</button></header>
+  <div class="eyebrow">YOUR PERSONAL WELLNESS</div><h1 class="section-heading" id="wellnessPageTitle">Happiness Zone</h1><p class="section-subtitle" id="wellnessPageSubtitle"></p>
+  <div id="wellnessPageCards" class="studio-grid"></div>
+ </div>
+</section>
 </body>
 </html>
