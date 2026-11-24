@@ -10,17 +10,18 @@ on:
       - '.lifora-release-v1.0.4'
       - '.lifora-release-v1.0.5'
       - '.lifora-release-v1.0.6'
+      - '.lifora-release-v1.0.7'
   workflow_dispatch:
     inputs:
       version_name:
         description: "App version, for example 1.0.0"
         required: true
-        default: "1.0.6"
+        default: "1.0.7"
         type: string
       version_code:
         description: "Android version code (must increase for every release)"
         required: true
-        default: "7"
+        default: "8"
         type: string
 
 permissions:
@@ -76,7 +77,7 @@ jobs:
 
       - name: Configure Android version and APK installation permission
         env:
-          VERSION_NAME: ${{ inputs.version_name || '1.0.6' }}
+          VERSION_NAME: ${{ inputs.version_name || '1.0.7' }}
           VERSION_CODE: ${{ inputs.version_code || '7' }}
         run: |
           python3 - <<'PY'
@@ -149,7 +150,7 @@ jobs:
       - name: Publish APK to public LIFORA website
         env:
           GH_TOKEN: ${{ secrets.LIFORA_WEBSITE_TOKEN }}
-          VERSION_NAME: ${{ inputs.version_name || '1.0.6' }}
+          VERSION_NAME: ${{ inputs.version_name || '1.0.7' }}
         run: |
           test -n "$GH_TOKEN" || { echo "::error::LIFORA_WEBSITE_TOKEN is required to publish the APK to the website."; exit 1; }
           APK_SHA=$(gh api "repos/rahulgowdajio1432-arch/lifora-website/contents/lifora.apk?ref=main" --jq .sha)
@@ -171,14 +172,14 @@ jobs:
       - name: Publish APK release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: lifora-v${{ inputs.version_name || '1.0.6' }}
-          name: LIFORA v${{ inputs.version_name || '1.0.6' }}
+          tag_name: lifora-v${{ inputs.version_name || '1.0.7' }}
+          name: LIFORA v${{ inputs.version_name || '1.0.7' }}
           generate_release_notes: true
           files: android/app/build/outputs/apk/release/LIFORA.apk
 
       - name: Publish latest version information for in-app updates
         env:
-          VERSION_NAME: ${{ inputs.version_name || '1.0.6' }}
+          VERSION_NAME: ${{ inputs.version_name || '1.0.7' }}
           VERSION_CODE: ${{ inputs.version_code || '7' }}
         run: |
           python3 - <<'PY'
@@ -207,7 +208,7 @@ jobs:
       - name: Publish update manifest to LIFORA website
         env:
           GH_TOKEN: ${{ secrets.LIFORA_WEBSITE_TOKEN }}
-          VERSION_NAME: ${{ inputs.version_name || '1.0.6' }}
+          VERSION_NAME: ${{ inputs.version_name || '1.0.7' }}
         run: |
           test -n "$GH_TOKEN" || { echo "::error::Add LIFORA_WEBSITE_TOKEN in Android repository Actions secrets. It needs Contents read/write access to lifora-website."; exit 1; }
           MANIFEST_SHA=$(gh api "repos/rahulgowdajio1432-arch/lifora-website/contents/lifora-update.json?ref=main" --jq .sha)
