@@ -12,6 +12,7 @@ on:
       - '.lifora-release-v1.0.6'
       - '.lifora-release-v1.0.7'
       - '.lifora-release-v1.0.8'
+      - '.lifora-release-v1.0.9'
   workflow_dispatch:
     inputs:
       version_name:
