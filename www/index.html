@@ -233,6 +233,17 @@ body{background:radial-gradient(ellipse at 12% 0%,rgba(108,99,255,.2),transparen
 .culture-viewer-history a{color:#74e2e0;font-size:12px;font-weight:700;text-decoration:none}
 .culture-viewer-card{max-height:88vh;overflow:auto}
 @media(max-width:520px){.module{min-height:118px!important}.module .ico{width:43px!important;height:43px!important}}
+
+/* LIFORA 1.0.8 modern glass polish */
+:root{--lifora-violet:#9184ff;--lifora-teal:#55ded2;--lifora-glass:rgba(18,27,48,.82)}
+.module,.stat,.daily-item,.studio-card,.culture-card,.profile-card{backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.module{border-radius:25px!important;border-color:rgba(145,132,255,.22)!important;background:linear-gradient(145deg,rgba(31,40,70,.94),rgba(12,22,39,.96))!important}
+.module .ico{border-radius:50%!important;background:linear-gradient(145deg,rgba(145,132,255,.3),rgba(85,222,210,.2))!important;border-color:rgba(135,212,224,.32)!important}
+.studio-button{border-radius:999px!important;box-shadow:0 7px 20px rgba(80,120,180,.16);transition:transform .18s ease,filter .18s ease}
+.studio-button:active,.btn:active,.daily-action:active{transform:scale(.97)}
+.section-page,.wellness-page{backdrop-filter:blur(18px)}
+#lifeStoryKannadaVoiceSettings{border-color:rgba(85,222,210,.42)!important;color:#a9f5ec!important}
+@media(max-width:520px){.module{min-height:124px!important;padding:15px!important}.studio-button{min-height:42px}}
 </style></head>
 <body>
 <div id="loginView" class="login-screen"><main class="login-shell">
@@ -299,6 +310,7 @@ body{background:radial-gradient(ellipse at 12% 0%,rgba(108,99,255,.2),transparen
      <label class="life-story-auto"><input id="lifeStoryAutoRead" type="checkbox" onchange="if(this.checked)playLifeStory();else stopLifeStory()"> <span data-i18n="Auto-read when story changes">Auto-read when story changes</span></label>
      <div class="tools"><button class="studio-button alt" type="button" onclick="previousLifeStory()" data-i18n="previousStory">← Previous</button><button class="studio-button" type="button" onclick="nextLifeStory()" data-i18n="nextLifeStory">Next story →</button></div>
      <div class="tools" style="margin-top:10px"><button class="studio-button" type="button" onclick="playLifeStory()">▶ Play story</button><button class="studio-button alt" type="button" onclick="pauseLifeStory()">Ⅱ Pause</button><button class="studio-button alt" type="button" onclick="stopLifeStory()">■ Stop</button></div>
+     <div class="tools" style="margin-top:9px"><button id="lifeStoryKannadaVoiceSettings" class="studio-button alt" type="button" onclick="openKannadaVoiceSettings()">ಕನ್ನಡ ಧ್ವನಿ ಸೆಟ್ಟಿಂಗ್</button></div>
      <p id="lifeStoryAudioStatus" class="life-story-count" aria-live="polite"></p>
      <p id="lifeStoryCount" class="life-story-count">Story 1 of 5</p>
     </article>
@@ -698,7 +710,6 @@ async function playLifeStory(){
  const story=lifeStories[lifeStoryIndex];if(!story)return;
  const kn=getAppLanguage()==='kn';
  const text=kn?story.titleKn+'. '+story.bodyKn+'. ಜೀವನದ ಪಾಠ. '+story.lessonKn:story.titleEn+'. '+story.bodyEn+'. Life lesson. '+story.lessonEn;
- const fallback=story.titleEn+'. '+story.bodyEn+'. Life lesson. '+story.lessonEn;
  const native=window.Capacitor?.Plugins?.LiforaTts;
  if(native?.speak){
   try{
@@ -708,18 +719,44 @@ async function playLifeStory(){
     lifeStoryTtsListenerReady=true;
    }
    if('speechSynthesis'in window)window.speechSynthesis.cancel();
-   lifeStoryStatus(kn?'ಧ್ವನಿ ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ…':'Preparing voice…');
-   const result=await native.speak({text,language:kn?'kn-IN':'en-IN',fallbackText:fallback});
+   lifeStoryStatus(kn?'ಕನ್ನಡ ಧ್ವನಿ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…':'Preparing voice…');
+   const result=await native.speak({text,language:kn?'kn-IN':'en-IN'});
    lifeStoryNativePaused=false;
-   lifeStoryStatus(result?.usedFallback?(kn?'ಕನ್ನಡ voice ಇಲ್ಲ; English voice ಬಳಸಲಾಗುತ್ತಿದೆ':'Kannada voice unavailable; using English voice'):(kn?'ಕಥೆ ಓದಲಾಗುತ್ತಿದೆ…':'Reading story…'));
+   lifeStoryStatus(kn?'ಕನ್ನಡದಲ್ಲಿ ಕಥೆ ಓದಲಾಗುತ್ತಿದೆ…':'Reading story…');
    return;
   }catch(error){
-   console.warn('Native story voice failed; using browser voice',error);
+   console.warn('LIFORA story voice failed',error);
    lifeStoryNativePaused=false;
-   if(speakLifeStoryInBrowser(text,kn))return;
+   if(kn){
+    lifeStoryStatus((error?.message||'ಕನ್ನಡ ಧ್ವನಿ ಲಭ್ಯವಿಲ್ಲ.')+'  ಕೆಳಗಿನ “ಕನ್ನಡ ಧ್ವನಿ ಸೆಟ್ಟಿಂಗ್” ಬಟನ್ ಒತ್ತಿ Kannada voice ಸ್ಥಾಪಿಸಿ.');
+    return;
+   }
+   if(speakLifeStoryInBrowser(text,false))return;
+   lifeStoryStatus(error?.message||'Voice playback unavailable');
+   return;
+  }
+ }
+ if(kn){
+  const voices=window.speechSynthesis?.getVoices?.()||[];
+  if(voices.length&&!voices.some(v=>(v.lang||'').toLowerCase().startsWith('kn'))){
+   lifeStoryStatus('ಈ ಸಾಧನದಲ್ಲಿ ಕನ್ನಡ ಧ್ವನಿ ಕಂಡುಬಂದಿಲ್ಲ. Android Text-to-speech ಸೆಟ್ಟಿಂಗ್‌ನಲ್ಲಿ Kannada voice ಸ್ಥಾಪಿಸಿ.');
+   return;
   }
  }
  speakLifeStoryInBrowser(text,kn);
+}
+async function openKannadaVoiceSettings(){
+ const kn=getAppLanguage()==='kn',native=window.Capacitor?.Plugins?.LiforaTts;
+ if(native?.checkKannadaVoice){
+  try{
+   const status=await native.checkKannadaVoice();
+   if(status?.available){lifeStoryStatus(kn?'ಕನ್ನಡ ಧ್ವನಿ ಈಗಾಗಲೇ ಲಭ್ಯವಿದೆ. ಕಥೆ ಪ್ಲೇ ಮಾಡಿ.':'Kannada voice is available. Play a story.');return;}
+   lifeStoryStatus(kn?'Android ಕನ್ನಡ voice data ಸ್ಥಾಪನೆ ತೆರೆಯಲಾಗುತ್ತಿದೆ…':'Opening Android voice installation…');
+   await native.openTtsSettings();
+   return;
+  }catch(error){lifeStoryStatus(error?.message||'Voice settings could not be opened.');return;}
+ }
+ lifeStoryStatus(kn?'Settings → General management → Text-to-speech → Install voice data → Kannada ಆಯ್ಕೆಮಾಡಿ.':'Open Android Text-to-speech settings and install Kannada voice data.');
 }
 async function pauseLifeStory(){
  const native=window.Capacitor?.Plugins?.LiforaTts,kn=getAppLanguage()==='kn';
@@ -753,6 +790,7 @@ function renderLifeStory(autoPlay=false){
  const story=lifeStories[lifeStoryIndex],position=lifeStoryVisibleIndexes.indexOf(lifeStoryIndex)+1;
  put('lifeStoryCategory',kn?story.categoryKn:story.categoryEn);put('lifeStoryHeading',kn?story.titleKn:story.titleEn);put('lifeStoryBody',kn?story.bodyKn:story.bodyEn);put('lifeStoryLesson',kn?story.lessonKn:story.lessonEn);
  put('lifeStoryCount',kn?'ಕಥೆ '+position+' / '+lifeStoryVisibleIndexes.length+' · ಒಟ್ಟು '+lifeStories.length:'Story '+position+' of '+lifeStoryVisibleIndexes.length+' · '+lifeStories.length+' total');
+ const voiceSettings=document.getElementById('lifeStoryKannadaVoiceSettings');if(voiceSettings)voiceSettings.textContent=kn?'ಕನ್ನಡ ಧ್ವನಿ ಸೆಟ್ಟಿಂಗ್':'Kannada voice settings';
  const s=document.getElementById('lifeStoryAudioStatus');if(s)s.textContent='';
  if(autoPlay&&document.getElementById('lifeStoryAutoRead')?.checked)playLifeStory();
 }
