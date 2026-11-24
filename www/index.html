@@ -193,6 +193,23 @@ body{background:radial-gradient(ellipse at 8% 0%,rgba(40,216,190,.17),transparen
 .section-page .section-shell{border-radius:28px 28px 0 0}
 .section-page .profile-hub-card,.section-page .culture-panel,.section-page .section-records{border-radius:22px}
 @media(max-width:600px){.module{min-height:118px;padding:15px}.module .ico{width:44px;height:44px}}
+
+/* LIFORA refreshed aurora palette + tactile bubble controls */
+:root{--bg:#080b14;--panel:#111827;--panel2:#172238;--gold:#9b8cff;--gold2:#d8d0ff;--muted:#a6b3c8;--line:rgba(147,170,220,.18);--white:#f5f7ff}
+body{background:radial-gradient(ellipse at 8% 0%,rgba(112,89,220,.24),transparent 36%),radial-gradient(ellipse at 100% 20%,rgba(33,184,181,.16),transparent 32%),linear-gradient(160deg,#080b14,#0b1220 58%,#080b14);background-attachment:fixed}
+.brand h1,.hero-copy h2,.explore-heading h3,.space-title h3,.section-head h3{color:#f3f2ff}
+.lifora-hero{border-color:rgba(151,139,255,.42);background:radial-gradient(ellipse at 82% 16%,rgba(137,113,255,.24),transparent 36%),linear-gradient(120deg,#201b3b 0%,#171b31 52%,#10242d 100%)}
+.hero-chip,.pill{border-color:rgba(141,203,220,.26);background:rgba(40,145,163,.12);color:#bcecf1}
+.module{border-color:rgba(130,158,220,.2);background:linear-gradient(145deg,rgba(28,37,62,.98),rgba(13,20,35,.98));border-radius:23px;box-shadow:0 12px 28px #0004,inset 0 1px rgba(255,255,255,.07)}
+.module .ico{width:48px;height:48px;border-radius:50%;background:linear-gradient(145deg,rgba(142,125,255,.25),rgba(55,203,197,.14));border:1px solid rgba(156,184,255,.25);box-shadow:0 5px 18px rgba(62,115,175,.16)}
+.module:hover{border-color:rgba(119,219,222,.65);background:linear-gradient(145deg,#28294d,#132b37)}
+.stat,.daily-panel,.panel,.space-group{border-color:rgba(135,161,220,.18);background:linear-gradient(145deg,rgba(23,32,53,.96),rgba(12,19,32,.96))}
+.stat .value,.daily-heading h3,.daily-item b{color:#d9d3ff}.daily-icon{background:rgba(73,193,190,.13);color:#9cebe2}
+.btn,.daily-action{background:linear-gradient(120deg,#9b8cff,#55c9c2);border-color:transparent;color:#0b1220}
+.btn.secondary,.daily-action.secondary{background:rgba(20,31,50,.8);color:#d6e9ff;border-color:rgba(130,171,220,.28)}
+.bottomnav button.active{background:rgba(126,143,255,.2);color:#d9d3ff}
+.section-page,.wellness-page{background:radial-gradient(ellipse at 90% 0%,rgba(80,192,194,.14),transparent 35%),linear-gradient(160deg,#080b14,#11182a)}
+@media(max-width:700px){.module{border-radius:21px}.module .ico{width:44px;height:44px}}
 </style>
 <style id="lifora-modern-refresh">
 :root{--bg:#080d1b;--panel:#121a2b;--panel2:#1a2540;--gold:#f0c878;--gold2:#ffe3a6;--muted:#aab5ca;--line:rgba(157,181,232,.18);--white:#f6f8ff;--lifora-violet:#8c7cff;--lifora-cyan:#5fe0df}
@@ -661,6 +678,22 @@ function stopLifeStory(){
  lifeStoryNativePaused=false;
  lifeStoryStatus(getAppLanguage()==='kn'?'ಓದು ನಿಲ್ಲಿಸಲಾಗಿದೆ':'Reading stopped');
 }
+function speakLifeStoryInBrowser(text,kn){
+ if(!('speechSynthesis'in window)||!window.SpeechSynthesisUtterance){
+  lifeStoryStatus(kn?'ಧ್ವನಿ ಲಭ್ಯವಿಲ್ಲ. Android Text-to-speech ನಲ್ಲಿ ಕನ್ನಡ/ಇಂಗ್ಲಿಷ್ voice ಸ್ಥಾಪಿಸಿ.':'Voice is unavailable. Install a voice in Android Text-to-speech settings.');
+  return false;
+ }
+ try{
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang=kn?'kn-IN':'en-IN';utterance.rate=0.88;utterance.volume=1;
+  utterance.onstart=()=>lifeStoryStatus(kn?'ಕಥೆ ಓದಲಾಗುತ್ತಿದೆ…':'Reading story…');
+  utterance.onend=()=>lifeStoryStatus(kn?'ಕಥೆ ಮುಗಿದಿದೆ':'Story finished');
+  utterance.onerror=()=>lifeStoryStatus(kn?'ಧ್ವನಿ ಓದುವಿಕೆ ವಿಫಲವಾಗಿದೆ. Text-to-speech voice ಪರಿಶೀಲಿಸಿ.':'Voice playback failed. Check the Text-to-speech voice.');
+  window.speechSynthesis.speak(utterance);
+  return true;
+ }catch(error){lifeStoryStatus(error?.message||'Voice playback unavailable');return false}
+}
 async function playLifeStory(){
  const story=lifeStories[lifeStoryIndex];if(!story)return;
  const kn=getAppLanguage()==='kn';
@@ -675,22 +708,18 @@ async function playLifeStory(){
     lifeStoryTtsListenerReady=true;
    }
    if('speechSynthesis'in window)window.speechSynthesis.cancel();
-   lifeStoryStatus(kn?'ಕಥೆ ಓದಲಾಗುತ್ತಿದೆ…':'Reading story…');
+   lifeStoryStatus(kn?'ಧ್ವನಿ ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ…':'Preparing voice…');
    const result=await native.speak({text,language:kn?'kn-IN':'en-IN',fallbackText:fallback});
    lifeStoryNativePaused=false;
-   if(result?.usedFallback)lifeStoryStatus(kn?'ಕನ್ನಡ ಧ್ವನಿ ಲಭ್ಯವಿಲ್ಲ; ಇಂಗ್ಲಿಷ್ ಧ್ವನಿಯಲ್ಲಿ ಓದಲಾಗುತ್ತಿದೆ':'Reading with the available English voice');
-   else lifeStoryStatus(kn?'ಕಥೆ ಓದಲಾಗುತ್ತಿದೆ…':'Reading story…');
+   lifeStoryStatus(result?.usedFallback?(kn?'ಕನ್ನಡ voice ಇಲ್ಲ; English voice ಬಳಸಲಾಗುತ್ತಿದೆ':'Kannada voice unavailable; using English voice'):(kn?'ಕಥೆ ಓದಲಾಗುತ್ತಿದೆ…':'Reading story…'));
    return;
-  }catch(error){lifeStoryStatus(error?.message||(kn?'ಧ್ವನಿ ಪ್ರಾರಂಭಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ':'Could not start voice playback'));return}
+  }catch(error){
+   console.warn('Native story voice failed; using browser voice',error);
+   lifeStoryNativePaused=false;
+   if(speakLifeStoryInBrowser(text,kn))return;
+  }
  }
- if(!('speechSynthesis'in window)||!window.SpeechSynthesisUtterance){lifeStoryStatus(kn?'ಈ ಸಾಧನದಲ್ಲಿ ಧ್ವನಿ ಓದುವಿಕೆ ಲಭ್ಯವಿಲ್ಲ. Android Text-to-speech ಧ್ವನಿ ಸ್ಥಾಪಿಸಿ.':'Voice reading is unavailable. Install an Android text-to-speech voice.');return}
- window.speechSynthesis.cancel();
- const utterance=new SpeechSynthesisUtterance(text);
- utterance.lang=kn?'kn-IN':'en-IN';utterance.rate=0.88;
- utterance.onstart=()=>lifeStoryStatus(kn?'ಕಥೆ ಓದಲಾಗುತ್ತಿದೆ…':'Reading story…');
- utterance.onend=()=>lifeStoryStatus(kn?'ಕಥೆ ಮುಗಿದಿದೆ':'Story finished');
- utterance.onerror=()=>lifeStoryStatus(kn?'ಧ್ವನಿ ಓದುವಿಕೆ ಲಭ್ಯವಿಲ್ಲ.':'Voice reading unavailable.');
- window.speechSynthesis.speak(utterance);
+ speakLifeStoryInBrowser(text,kn);
 }
 async function pauseLifeStory(){
  const native=window.Capacitor?.Plugins?.LiforaTts,kn=getAppLanguage()==='kn';
