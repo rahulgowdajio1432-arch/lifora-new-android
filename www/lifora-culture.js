@@ -76,7 +76,31 @@ function filterCulturePhotos(cat,btn){photoCategory=cat;document.querySelectorAl
 function renderCultureHistory(){const list=$('cultureHistoryList'),q=($('cultureHistorySearch')?.value||'').toLowerCase().trim();if(!list)return;const rows=window.LIFORA_CULTURE_PLACES.filter(p=>!q||[p.name,p.state,p.en,p.kn].join(' ').toLowerCase().includes(q));list.innerHTML=rows.map(p=>'<article class="culture-history-card"><span class="pill">'+esc(p.state)+'</span><h3>'+esc(p.name)+'</h3><p>'+(isKn()?esc(p.kn):esc(p.en))+'</p></article>').join('');const n=$('cultureHistoryCount');if(n)n.textContent=rows.length+(isKn()?' ಸ್ಥಳಗಳ ಇತಿಹಾಸ':' place histories')}
 function openCultureHub(){const page=$('cultureHubPage');if(!page)return;page.classList.add('open');document.body.style.overflow='hidden';renderCultureHistory();loadCulturePhotos()}
 function closeCultureHub(){const page=$('cultureHubPage');if(page)page.classList.remove('open');document.body.style.overflow=''}
-function openCulturePhoto(index){const p=photos[index];if(!p)return;const modal=$('culturePhotoViewer');$('cultureViewerImage').src=p.url;$('cultureViewerTitle').textContent=p.title.replace(/^File:/,'');$('cultureViewerCredit').textContent=p.license+' · '+p.artist.replace(/<[^>]*>/g,'');modal.classList.add('open')}
+function findRelatedCulturePlace(photo){
+ const title=(photo.title||'').replace(/^File:/,'').replace(/\\.[^.]+$/,'').replace(/[_-]+/g,' ').toLowerCase();
+ const description=(photo.description||'').replace(/<[^>]*>/g,' ').toLowerCase();
+ const places=window.LIFORA_CULTURE_PLACES||[];
+ return places.find(place=>{
+  const name=place.name.toLowerCase();
+  return title.includes(name)||name.includes(title)||description.includes(name);
+ })||places.find(place=>{
+  const name=place.name.toLowerCase();
+  const tokens=name.split(/\\s+/).filter(word=>word.length>=5);
+  return tokens.some(word=>title.includes(word));
+ })||null;
+}
+function openCulturePhoto(index){
+ const p=photos[index];if(!p)return;
+ const modal=$('culturePhotoViewer');
+ $('cultureViewerImage').src=p.url;
+ $('cultureViewerTitle').textContent=p.title.replace(/^File:/,'');
+ $('cultureViewerCredit').textContent=p.license+' · '+p.artist.replace(/<[^>]*>/g,'');
+ const related=findRelatedCulturePlace(p),history=$('cultureViewerHistory'),heading=$('cultureViewerHistoryHeading');
+ if(heading)heading.textContent=related?(isKn()?'ಸ್ಥಳದ ಇತಿಹಾಸ · '+related.name:'Place history · '+related.name):(isKn()?'ಚಿತ್ರದ ಮಾಹಿತಿ':'Photo information');
+ if(history)history.textContent=related?(isKn()?related.kn:related.en):(p.description|| (isKn()?'ಈ ಚಿತ್ರದ ಬಗ್ಗೆ ಹೆಚ್ಚುವರಿ ಇತಿಹಾಸದ ಮಾಹಿತಿ ಲಭ್ಯವಿಲ್ಲ.':'No additional place history is available for this image.')).replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim();
+ const source=$('cultureViewerSource');if(source){source.href=p.page;source.textContent=isKn()?'ಮೂಲ ಚಿತ್ರ ಮತ್ತು ಪರವಾನಗಿ ವಿವರಗಳು':'Original photo & licence details';}
+ modal.classList.add('open');
+}
 function closeCulturePhoto(){$('culturePhotoViewer')?.classList.remove('open')}
 window.openCultureHub=openCultureHub;window.closeCultureHub=closeCultureHub;window.openCulturePhoto=openCulturePhoto;window.closeCulturePhoto=closeCulturePhoto;window.filterCulturePhotos=filterCulturePhotos;window.renderCultureHistory=renderCultureHistory;window.loadCulturePhotos=loadCulturePhotos;
 })();
