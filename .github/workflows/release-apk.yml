@@ -15,17 +15,18 @@ on:
       - '.lifora-release-v1.0.9'
       - '.lifora-release-v1.1.2'
       - '.lifora-release-v1.1.4'
+      - '.lifora-release-v1.1.5'
   workflow_dispatch:
     inputs:
       version_name:
         description: "App version, for example 1.0.0"
         required: true
-        default: "1.1.4"
+        default: "1.1.5"
         type: string
       version_code:
         description: "Android version code (must increase for every release)"
         required: true
-        default: "14"
+        default: "15"
         type: string
 
 permissions:
@@ -81,8 +82,8 @@ jobs:
 
       - name: Configure Android version and APK installation permission
         env:
-          VERSION_NAME: ${{ inputs.version_name || '1.1.4' }}
-          VERSION_CODE: ${{ inputs.version_code || '14' }}
+          VERSION_NAME: ${{ inputs.version_name || '1.1.5' }}
+          VERSION_CODE: ${{ inputs.version_code || '15' }}
         run: |
           python3 - <<'PY'
           import os, re
