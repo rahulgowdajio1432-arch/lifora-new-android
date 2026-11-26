@@ -415,6 +415,27 @@ body.lifora-theme-website .lifora-read-status{background:#fffaf0;color:#59451f;b
 .lifora-launch-tag{color:#8b7657!important;letter-spacing:3.2px!important}
 .lifora-launch-line{background:linear-gradient(90deg,transparent,#b9853f,transparent)!important}
 </style>
+
+<style id="lifora-home-wish-explore-support-v115">
+/* Minimal home: Wish, Explore and Contact Support. All other modules remain inside Explore. */
+#appView .top .lifora-menu-trigger,#appView .top .tools .btn{display:none!important}
+#appView .top{justify-content:center!important}
+#appView .top .tools{margin-left:auto}
+#appView .wrap:not(.support-open)>:not(.top):not(.lifora-hero){display:none!important}
+#appView .lifora-hero{margin-bottom:30px!important;min-height:260px;display:flex;flex-direction:column;justify-content:space-between}
+#appView .bottomnav{justify-content:space-evenly;gap:8px;background:rgba(255,253,249,.96);border-top:1px solid #eadfce;box-shadow:0 -8px 30px rgba(65,48,27,.08)}
+#appView .bottomnav button{flex:1;color:#6a6056;font-weight:650;font-size:13px;padding:12px 8px}
+#appView .bottomnav button.active{background:#f2e5d0;color:#805a25}
+body.lifora-theme-website #appView .hero-chip{background:#fff8eb;color:#805a25;border-color:#e7d4b4}
+body.lifora-theme-website #appView .hero-date,body.lifora-theme-website #appView .hero-copy .eyebrow,body.lifora-theme-website #appView .hero-bottom{color:#806b4b}
+#appView .wrap.support-open{padding:12px 14px 90px!important}
+#appView .wrap.support-open>:not(#supportPanel){display:none!important}
+#appView .wrap.support-open>#supportPanel{display:block!important;position:fixed;inset:12px 10px 86px;z-index:1300;overflow:auto;margin:0;padding:20px;background:#fffdf9;border:1px solid #eadfce;border-radius:22px;box-shadow:0 18px 55px rgba(65,48,27,.18)}
+#appView .wrap.support-open>#supportPanel h3{color:#211a12}
+#appView .wrap.support-open>#supportPanel p,#appView .wrap.support-open>#supportPanel label{color:#5d554d}
+#appView .wrap.support-open>#supportPanel .field{background:#fff;color:#171512;border-color:#eadfce}
+@media(max-width:380px){#appView .bottomnav button{font-size:11px;padding:10px 4px}}
+</style>
 </head>
 <body>
 <div id="liforaLaunch" class="lifora-launch" aria-label="LIFORA starting"><div class="lifora-launch-inner"><div class="lifora-launch-mark"><img src="lifora-icon.svg" alt="" style="width:100%;height:100%;object-fit:contain"></div><div class="lifora-launch-name">LIFORA</div><div class="lifora-launch-tag">LEARN • EXPLORE • GROW</div><div class="lifora-launch-line"></div></div></div>
@@ -555,7 +576,7 @@ body.lifora-theme-website .lifora-read-status{background:#fffaf0;color:#59451f;b
   <section class="panel" id="backupPanel"><div class="section-head" style="margin-top:0"><h3>Data & Cloud Backup</h3><span class="pill">Protected</span></div><p style="color:var(--muted);font-size:13px">Your records are backed up to your signed-in LIFORA account. Sync before changing devices. You can also export a separate offline backup.</p><div class="tools"><button class="btn" onclick="window.liforaCloudSync && window.liforaCloudSync()">↻ Sync Now</button><button class="btn secondary" onclick="exportData()">Export Backup</button><label class="btn secondary" style="margin:0;cursor:pointer">Restore Backup<input type="file" accept="application/json" style="display:none" onchange="importData(event)"></label></div></section>
 
 <section class="panel" id="supportPanel">
-<div class="section-head" style="margin-top:0"><h3>🛟 Customer Support</h3><span class="pill">LIFORA Help Center</span></div>
+<div class="section-head" style="margin-top:0"><h3>🛟 Customer Support</h3><button class="btn secondary" type="button" onclick="closeSupport()">← Back to Wish</button></div>
 <p style="color:var(--muted);font-size:13px">Get help with LIFORA through WhatsApp. Email support is not included.</p>
 <div class="tools">
 <button class="btn" type="button" onclick="openSupportWhatsApp('Hello LIFORA Support, I need help with the app.')">💬 WhatsApp Support</button>
@@ -580,7 +601,7 @@ body.lifora-theme-website .lifora-read-status{background:#fffaf0;color:#59451f;b
 </section>
   <footer style="text-align:center;color:#66656d;font-size:11px;padding:22px">LIFORA · YOUR LIFE. ORGANIZED. · BY VIDYA RAHUL TECH SOLUTIONS</footer>
  </div>
- <nav class="bottomnav"><button class="active" onclick="goHome(this)">⌂ Home</button><button onclick="openExplore()">✧ Explore</button><button onclick="showForm();document.getElementById('formPanel').scrollIntoView({behavior:'smooth'});">＋ Add</button><button onclick="filterType('Reminder')">◷ Reminders</button><button onclick="document.getElementById('search').focus();document.getElementById('search').scrollIntoView({behavior:'smooth'});">⌕ Search</button></nav>
+ <nav class="bottomnav"><button class="active" type="button" onclick="goHome(this)">✨ Wish</button><button type="button" onclick="openExplore()">✧ Explore</button><button type="button" onclick="openSupport()">🛟 Contact Support</button></nav>
 </div>
 
 <section id="explorePage" class="section-page explore-page" aria-modal="true" role="dialog" aria-labelledby="explorePageTitle">
@@ -690,7 +711,7 @@ function openExploreTarget(target){closeExplore();if(target==='Mind Care'){openM
 function openLiforaMenu(){$('liforaMenuBackdrop')?.classList.add('open');document.body.style.overflow='hidden'}function closeLiforaMenu(){$('liforaMenuBackdrop')?.classList.remove('open');if(!$('profileSettingsPage')?.classList.contains('open')&&!$('cultureHubPage')?.classList.contains('open')&&!$('sectionPage')?.classList.contains('open'))document.body.style.overflow=''}
 function setLiforaTheme(theme){const t=['website','jade','ocean','gold'].includes(theme)?theme:'website';document.body.classList.remove('lifora-theme-jade','lifora-theme-ocean','lifora-theme-gold');document.body.classList.add('lifora-theme-'+t);try{localStorage.setItem('lifora_theme',t)}catch(e){}const choice=$('liforaThemeChoice');if(choice)choice.value=t;const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=t==='ocean'?'#091521':t==='gold'?'#100d09':'#071714'}
 function openProfileSettings(){$('profileSettingsPage').classList.add('open');document.body.style.overflow='hidden';const s=$('profileHubLanguage');if(s)s.value=getAppLanguage();const t=$('liforaThemeChoice');if(t)t.value=localStorage.getItem('lifora_theme')||'website'}function closeProfileSettings(){$('profileSettingsPage').classList.remove('open');document.body.style.overflow=''}
-function openApp(){setLiforaTheme(localStorage.getItem('lifora_theme')||'jade');$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');load();updateWelcome();loadProfile();$('monthLabel').textContent=new Date().toLocaleDateString('en-US',{month:'long',year:'numeric'});render();if(window.liforaCloudSync)window.liforaCloudSync();startReminderChecks()}
+function openApp(){setLiforaTheme('website');$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');load();updateWelcome();loadProfile();$('monthLabel').textContent=new Date().toLocaleDateString('en-US',{month:'long',year:'numeric'});render();if(window.liforaCloudSync)window.liforaCloudSync();startReminderChecks()}
 function updateWelcome(){const now=new Date(),h=now.getHours(),g=h<12?'Good Morning.':h<17?'Good Afternoon.':'Good Evening.';$('greeting').childNodes[0].textContent=g;const u=window.firebase?.auth?.().currentUser;let p={};try{p=JSON.parse(localStorage.getItem(profileKey())||'{}')}catch(e){}const n=p.name||(u&&u.displayName)||((u&&u.email)||'').split('@')[0]||'Welcome';$('greetingName').textContent=n;$('headerProfileName').textContent=n;const dateEl=$('heroDate');if(dateEl)dateEl.textContent=now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'}).toUpperCase()}
 function profileKey(){return 'lifora_profile_'+(window.liforaCurrentUid||'guest')}
 function loadProfile(){let p={};try{p=JSON.parse(localStorage.getItem(profileKey())||'{}')}catch(e){}const u=window.firebase?.auth?.().currentUser;const name=p.name||(u&&u.displayName)||((u&&u.email)||'').split('@')[0]||'';$('profileName').value=name;$('profileDob').value=p.dob||'';const photo=p.photo||'';const uid=window.liforaCurrentUid||'';$('profileUniqueId').textContent=uid?'LIF-'+uid.replace(/[^a-z0-9]/gi,'').toUpperCase():'Sign in to view your LIFORA ID';$('profileAvatar').src=photo||'lifora-icon.svg';$('headerAvatar').src=photo||'lifora-icon.svg';$('reminderTone').value=p.tone||'chime';$('deviceRingtoneLabel').textContent=p.deviceRingtoneTitle?'Phone sound: '+p.deviceRingtoneTitle:'Using LIFORA generated ringtone';updateWelcome()}
@@ -753,7 +774,9 @@ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function exportData(){const data={app:'LIFORA',version:1,exported:new Date().toISOString(),records};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lifora-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);toast('Backup exported.')}
 function importData(e){const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);const arr=Array.isArray(data)?data:data.records;if(!Array.isArray(arr))throw Error();if(!confirm('Restore backup? This will replace current records.'))return;records=arr;persist();render();toast('Backup restored.')}catch(err){toast('Invalid backup file.')}e.target.value=''};reader.readAsText(file)}
 
-function openSupport(){document.getElementById("supportPanel").scrollIntoView({behavior:"smooth"});renderSupportHistory()}
+function openSupport(){closeExplore();closeSection();closeCultureHub();closeWellnessPage();closeProfileSettings();document.querySelector('#appView .wrap')?.classList.add('support-open');document.body.style.overflow='hidden';renderSupportHistory()}
+function closeSupport(){document.querySelector('#appView .wrap')?.classList.remove('support-open');document.body.style.overflow=''}
+
 function setSupportType(type){document.getElementById("supportType").value=type;document.getElementById("supportDetails").focus();document.getElementById("supportPanel").scrollIntoView({behavior:"smooth"})}
 function openSupportWhatsApp(message){window.open("https://wa.me/918970240304?text="+encodeURIComponent(message),"_blank","noopener,noreferrer")}
 function renderSupportHistory(){const key="lifora_support_history_"+(window.liforaCurrentUid||"guest");let a=[];try{a=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}const box=document.getElementById("supportHistory");if(!box)return;if(!a.length){box.className="empty";box.textContent="No support requests sent from this device yet.";return}box.className="";box.innerHTML=a.slice(0,10).map(x=>'<div class="support-history-item"><b>'+esc(x.type)+'</b> · '+esc(x.date)+'<small>'+esc(x.details)+'</small></div>').join("")}
@@ -1034,8 +1057,8 @@ function startBreathing(){
 }
 
 /* LIFORA in-app update checker. APK updates require Android installer confirmation. */
-const LIFORA_APP_VERSION='1.1.4';
-const LIFORA_VERSION_CODE=14;
+const LIFORA_APP_VERSION='1.1.5';
+const LIFORA_VERSION_CODE=15;
 const LIFORA_UPDATE_MANIFEST='https://lifora.vrtechsolutions24.in/lifora-update.json';
 let liforaUpdateManifest=null;
 function liforaUpdateText(en,kn){return getAppLanguage()==='kn'?kn:en}
