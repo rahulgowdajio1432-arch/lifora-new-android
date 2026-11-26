@@ -14,7 +14,7 @@ on:
       - '.lifora-release-v1.0.8'
       - '.lifora-release-v1.0.9'
       - '.lifora-release-v1.1.2'
-      - '.lifora-release-v1.1.4'
+      - '.lifora-release-v1.1.5'
       - '.lifora-release-v1.1.5'
   workflow_dispatch:
     inputs:
@@ -155,7 +155,7 @@ jobs:
       - name: Publish APK to public LIFORA website
         env:
           GH_TOKEN: ${{ secrets.LIFORA_WEBSITE_TOKEN }}
-          VERSION_NAME: ${{ inputs.version_name || '1.1.4' }}
+          VERSION_NAME: ${{ inputs.version_name || '1.1.5' }}
         run: |
           test -n "$GH_TOKEN" || { echo "::error::LIFORA_WEBSITE_TOKEN is required to publish the APK to the website."; exit 1; }
           APK_SHA=$(gh api "repos/rahulgowdajio1432-arch/lifora-website/contents/lifora.apk?ref=main" --jq .sha)
@@ -177,15 +177,15 @@ jobs:
       - name: Publish APK release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: lifora-v${{ inputs.version_name || '1.1.4' }}
-          name: LIFORA v${{ inputs.version_name || '1.1.4' }}
+          tag_name: lifora-v${{ inputs.version_name || '1.1.5' }}
+          name: LIFORA v${{ inputs.version_name || '1.1.5' }}
           generate_release_notes: true
           files: android/app/build/outputs/apk/release/LIFORA.apk
 
       - name: Publish latest version information for in-app updates
         env:
-          VERSION_NAME: ${{ inputs.version_name || '1.1.4' }}
-          VERSION_CODE: ${{ inputs.version_code || '14' }}
+          VERSION_NAME: ${{ inputs.version_name || '1.1.5' }}
+          VERSION_CODE: ${{ inputs.version_code || '15' }}
         run: |
           python3 - <<'PY'
           import json, os, datetime
@@ -213,7 +213,7 @@ jobs:
       - name: Publish update manifest to LIFORA website
         env:
           GH_TOKEN: ${{ secrets.LIFORA_WEBSITE_TOKEN }}
-          VERSION_NAME: ${{ inputs.version_name || '1.1.4' }}
+          VERSION_NAME: ${{ inputs.version_name || '1.1.5' }}
         run: |
           test -n "$GH_TOKEN" || { echo "::error::Add LIFORA_WEBSITE_TOKEN in Android repository Actions secrets. It needs Contents read/write access to lifora-website."; exit 1; }
           MANIFEST_SHA=$(gh api "repos/rahulgowdajio1432-arch/lifora-website/contents/lifora-update.json?ref=main" --jq .sha)
