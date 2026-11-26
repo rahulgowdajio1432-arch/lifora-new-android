@@ -1159,6 +1159,7 @@ function openLiforaPrivacy(){openLiforaLegal('privacy')}</script>
 <script>
 /* Read the currently open LIFORA page aloud using the device's built-in speech engine. */
 let liforaReadActive=false;
+let liforaReadNativeListenersReady=false;
 function liforaReadStatus(message){const el=document.getElementById('liforaReadStatus');if(el)el.textContent=message||'';const b=document.getElementById('liforaReadAloud');if(b){b.textContent=liforaReadActive?'■':'🔊';b.setAttribute('aria-label',liforaReadActive?'Stop reading':'Read this page aloud');b.title=liforaReadActive?'Stop reading':'Read aloud';}}
 function liforaReadText(){
  const selectors=['.section-page.open','#explorePage.open','#cultureHubPage.open','#wellnessPage.open','#profileSettingsPage.open'];
@@ -1176,7 +1177,7 @@ async function toggleLiforaReadAloud(){
  liforaReadActive=true;liforaReadStatus(kn?'ಓದು ಪ್ರಾರಂಭಿಸಲಾಗುತ್ತಿದೆ…':'Starting read aloud…');
  const language=kn?'kn-IN':'en-IN';
  const native=window.Capacitor?.Plugins?.LiforaTts;
- if(native?.speak){try{if('speechSynthesis'in window)window.speechSynthesis.cancel();await native.speak({text,language});liforaReadStatus(kn?'ಧ್ವನಿಯಲ್ಲಿ ಓದಲಾಗುತ್ತಿದೆ…':'Reading aloud…');return;}catch(error){console.warn('LIFORA read aloud native TTS unavailable',error);}}
+ if(native?.speak){try{if(!liforaReadNativeListenersReady&&native.addListener){native.addListener('finished',()=>{liforaReadActive=false;liforaReadStatus(kn?'ಓದು ಮುಗಿದಿದೆ':'Finished reading');});native.addListener('error',()=>{liforaReadActive=false;liforaReadStatus(kn?'ಧ್ವನಿ ಓದುವಿಕೆ ವಿಫಲವಾಗಿದೆ':'Voice playback failed');});liforaReadNativeListenersReady=true;}if('speechSynthesis'in window)window.speechSynthesis.cancel();await native.speak({text,language});liforaReadStatus(kn?'ಧ್ವನಿಯಲ್ಲಿ ಓದಲಾಗುತ್ತಿದೆ…':'Reading aloud…');return;}catch(error){console.warn('LIFORA read aloud native TTS unavailable',error);}}
  if(!('speechSynthesis'in window)||!window.SpeechSynthesisUtterance){liforaReadActive=false;liforaReadStatus(kn?'ಈ ಸಾಧನದಲ್ಲಿ Text-to-Speech ಲಭ್ಯವಿಲ್ಲ':'Text-to-Speech is unavailable on this device');return;}
  try{window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang=language;utterance.rate=.92;utterance.volume=1;utterance.onstart=()=>liforaReadStatus(kn?'ಧ್ವನಿಯಲ್ಲಿ ಓದಲಾಗುತ್ತಿದೆ…':'Reading aloud…');utterance.onend=()=>{liforaReadActive=false;liforaReadStatus(kn?'ಓದು ಮುಗಿದಿದೆ':'Finished reading');};utterance.onerror=()=>{liforaReadActive=false;liforaReadStatus(kn?'ಧ್ವನಿ ಓದುವಿಕೆ ವಿಫಲವಾಗಿದೆ':'Voice playback failed; check device Text-to-Speech settings');};window.speechSynthesis.speak(utterance);}catch(error){liforaReadActive=false;liforaReadStatus(error?.message||'Text-to-Speech unavailable');}
 }
