@@ -406,6 +406,15 @@ body.lifora-theme-website .explore-tile small{color:#75695d}
 .lifora-read-status:empty{display:none}
 body.lifora-theme-website .lifora-read-status{background:#fffaf0;color:#59451f;border:1px solid #e8d7ad}
 </style>
+
+<style id="lifora-welcome-ivory-gold">
+/* Longer branded welcome screen to match the LIFORA website */
+.lifora-launch{background:radial-gradient(ellipse at 50% 38%,#fffdf8 0,#f8f0e3 58%,#ead9bd 100%)!important}
+.lifora-launch-mark{width:150px;height:150px;filter:drop-shadow(0 8px 22px rgba(171,125,54,.28))!important}
+.lifora-launch-name{color:#805a25!important;letter-spacing:9px!important}
+.lifora-launch-tag{color:#8b7657!important;letter-spacing:3.2px!important}
+.lifora-launch-line{background:linear-gradient(90deg,transparent,#b9853f,transparent)!important}
+</style>
 </head>
 <body>
 <div id="liforaLaunch" class="lifora-launch" aria-label="LIFORA starting"><div class="lifora-launch-inner"><div class="lifora-launch-mark"><img src="lifora-icon.svg" alt="" style="width:100%;height:100%;object-fit:contain"></div><div class="lifora-launch-name">LIFORA</div><div class="lifora-launch-tag">LEARN • EXPLORE • GROW</div><div class="lifora-launch-line"></div></div></div>
@@ -1150,7 +1159,7 @@ function openLiforaPrivacy(){openLiforaLegal('privacy')}</script>
 <script>
 /* LIFORA launch screen: short, non-blocking branded opening animation */
 (function(){
- const reveal=()=>{const el=document.getElementById('liforaLaunch');if(!el)return;window.setTimeout(()=>el.classList.add('is-hidden'),1900);window.setTimeout(()=>el.remove(),2600);};
+ const reveal=()=>{const el=document.getElementById('liforaLaunch');if(!el)return;window.setTimeout(()=>el.classList.add('is-hidden'),4500);window.setTimeout(()=>el.remove(),5200);};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',reveal,{once:true});else reveal();
 })();
 </script>
