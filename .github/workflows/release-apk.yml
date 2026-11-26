@@ -15,18 +15,18 @@ on:
       - '.lifora-release-v1.0.9'
       - '.lifora-release-v1.1.2'
       - '.lifora-release-v1.1.5'
-      - '.lifora-release-v1.1.5'
+      - '.lifora-release-v1.1.6'
   workflow_dispatch:
     inputs:
       version_name:
         description: "App version, for example 1.0.0"
         required: true
-        default: "1.1.5"
+        default: "1.1.6"
         type: string
       version_code:
         description: "Android version code (must increase for every release)"
         required: true
-        default: "15"
+        default: "16"
         type: string
 
 permissions:
