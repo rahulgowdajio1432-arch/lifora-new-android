@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0b0d">
+<meta name="theme-color" content="#081321">
 <title>LIFORA — Your Life, Organized</title>
 <link rel="icon" type="image/svg+xml" href="lifora-icon.svg">
 <style>
@@ -1214,5 +1214,66 @@ async function toggleLiforaReadAloud(){
  try{window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang=language;utterance.rate=.92;utterance.volume=1;utterance.onstart=()=>liforaReadStatus(kn?'ಧ್ವನಿಯಲ್ಲಿ ಓದಲಾಗುತ್ತಿದೆ…':'Reading aloud…');utterance.onend=()=>{liforaReadActive=false;liforaReadStatus(kn?'ಓದು ಮುಗಿದಿದೆ':'Finished reading');};utterance.onerror=()=>{liforaReadActive=false;liforaReadStatus(kn?'ಧ್ವನಿ ಓದುವಿಕೆ ವಿಫಲವಾಗಿದೆ':'Voice playback failed; check device Text-to-Speech settings');};window.speechSynthesis.speak(utterance);}catch(error){liforaReadActive=false;liforaReadStatus(error?.message||'Text-to-Speech unavailable');}
 }
 </script>
+
+<style id="lifora-full-premium-theme-v2">
+:root{
+ --bg:#081321!important;--panel:#102238!important;--panel2:#16304a!important;
+ --gold:#e7bd68!important;--gold2:#ffe2a0!important;--muted:#b7c8d8!important;
+ --line:#31516c!important;--white:#f4f8fc!important;--green:#75e0c5!important;--red:#ff9292!important;
+ --navy:#081321;--navy2:#102238;--cyan:#68d9ee;
+ color-scheme:dark;
+}
+html,body{background:#081321!important;color:#f4f8fc!important}
+body{background:radial-gradient(ellipse at 50% -10%,#1a4565 0%,#0d2238 40%,#081321 78%)!important}
+body:before{background:radial-gradient(circle at 85% 18%,rgba(104,217,238,.10),transparent 28%),radial-gradient(circle at 8% 65%,rgba(231,189,104,.08),transparent 30%)!important}
+.wrap,.app,.app-shell,.main-content,.page-content{background:transparent!important;color:#f4f8fc!important}
+.top,.app-header,.header,.section-top,.section-head{background:rgba(12,31,51,.90)!important;border-color:#31516c!important;color:#f4f8fc!important}
+.hero,.login-card,.login-shell,.panel,.card,.stat,.module,.section-card,.feature-card,.content-card,.studio-card,.explore-card,.culture-card,.wellness-card,.profile-card,.modal-card,.settings-card,.reminder-card,.story-card,.wish-card{
+ background:linear-gradient(145deg,rgba(20,48,72,.97),rgba(10,27,45,.98))!important;
+ border:1px solid rgba(104,217,238,.27)!important;color:#f4f8fc!important;
+ box-shadow:0 12px 32px rgba(0,0,0,.20),inset 0 1px rgba(255,255,255,.035)!important;
+}
+.hero{background:linear-gradient(125deg,#163956,#10243b 62%,#102238)!important;border-color:rgba(231,189,104,.42)!important}
+h1,h2,h3,h4,h5,strong,b,.section-head h3,.module strong{color:#fff0cf!important}
+p,small,label,.muted,.section-subtitle{color:#b7c8d8!important}
+.eyebrow,.amount,.stat .value,.pill,.login-kicker,.login-wordmark{color:#ffe2a0!important}
+button,.btn,.action-btn,.primary-btn,input[type=submit]{
+ border-color:rgba(231,189,104,.55)!important;
+}
+.btn,.primary-btn,input[type=submit],button.primary{
+ background:linear-gradient(135deg,#f1d28c,#c99b4b)!important;color:#142235!important;
+}
+.btn.secondary,.btn.ghost,.secondary-btn,.module,.bottomnav button,.profile-open{
+ background:linear-gradient(145deg,#17334d,#10243a)!important;color:#eaf5ff!important;
+ border-color:#3b6581!important;
+}
+button:hover,.module:hover,.bottomnav button.active{border-color:#68d9ee!important}
+input:not([type=checkbox]):not([type=radio]),select,textarea,.field{
+ background:#091a2b!important;color:#f4f8fc!important;border:1px solid #3b617d!important;
+}
+input::placeholder,textarea::placeholder{color:#8fa8bc!important}
+:focus-visible{outline:2px solid #68d9ee!important;outline-offset:2px}
+.bottomnav,.bottom-nav,.app-nav,nav{
+ background:rgba(8,21,35,.96)!important;border-color:#31516c!important;
+ backdrop-filter:blur(18px)!important;
+}
+.bottomnav button.active,.nav-item.active,.tab.active,.active-tab{
+ background:rgba(231,189,104,.18)!important;color:#ffe2a0!important;
+}
+.record,.list-item,.faq-item,.support-history-item{border-color:#29465e!important}
+.barline{background:#203b52!important}.barline span{background:linear-gradient(90deg,#68d9ee,#e7bd68)!important}
+.pill{background:rgba(231,189,104,.16)!important}
+.toast{background:#16334c!important;border-color:#68d9ee!important;color:#ffe2a0!important}
+.login-screen{background:radial-gradient(ellipse at 50% 8%,#1a4969 0,#0d263e 42%,#081321 80%)!important}
+.login-shell{background:linear-gradient(150deg,rgba(20,48,72,.98),rgba(8,19,33,.99) 68%)!important;border-color:rgba(231,189,104,.55)!important}
+.login-emblem,.logo{background:#10243a!important;border-color:#e7bd68!important}
+.login-tagline,.login-divider,.login-footer{color:#68d9ee!important}
+.pin-keypad button{background:linear-gradient(145deg,#17334d,#0c1d30)!important;border-color:#52718a!important;color:#ffe2a0!important}
+#liforaReadAloud{background:linear-gradient(135deg,#f1d28c,#c99b4b)!important;color:#10243a!important;border:1px solid #ffe2a0!important}
+#liforaBubbleField .lifora-float-bubble{border-color:rgba(104,217,238,.35)!important;background:rgba(104,217,238,.07)!important}
+@media(prefers-reduced-motion:no-preference){
+ .hero,.panel,.stat,.module,.section-card,.feature-card{transition:background .2s ease,border-color .2s ease,transform .2s ease}
+}
+</style>
 </body>
 </html>
