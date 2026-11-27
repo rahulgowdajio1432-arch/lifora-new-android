@@ -496,6 +496,105 @@ input::placeholder,textarea::placeholder{color:#8fa8bc!important}
  .hero,.panel,.stat,.module,.section-card,.feature-card{transition:background .2s ease,border-color .2s ease,transform .2s ease}
 }
 </style>
+
+<style id="lifora-android-final-theme-fix">
+/* Android WebView was activating the old ivory website theme. Force the requested navy / gold / cyan palette. */
+body.lifora-theme-website{
+ --bg:#081321!important;--panel:#102238!important;--panel2:#16304a!important;
+ --gold:#e7bd68!important;--gold2:#ffe2a0!important;--muted:#b7c8d8!important;
+ --line:#31516c!important;--white:#f4f8fc!important;--green:#75e0c5!important;
+ background:radial-gradient(ellipse at 50% -10%,#1a4565 0%,#0d2238 40%,#081321 78%)!important;
+ color:#f4f8fc!important;
+}
+body.lifora-theme-website .wrap,
+body.lifora-theme-website .app,
+body.lifora-theme-website .app-shell,
+body.lifora-theme-website .main-content,
+body.lifora-theme-website .page-content{background:transparent!important;color:#f4f8fc!important}
+body.lifora-theme-website .top,
+body.lifora-theme-website .app-header,
+body.lifora-theme-website .header,
+body.lifora-theme-website .section-top{
+ background:rgba(12,31,51,.94)!important;border-color:#31516c!important;color:#f4f8fc!important
+}
+body.lifora-theme-website .hero,
+body.lifora-theme-website .lifora-hero,
+body.lifora-theme-website .daily-panel,
+body.lifora-theme-website .stat,
+body.lifora-theme-website .panel,
+body.lifora-theme-website .space-group,
+body.lifora-theme-website .profile-hub-card,
+body.lifora-theme-website .wish-card,
+body.lifora-theme-website .card,
+body.lifora-theme-website .feature-card{
+ background:linear-gradient(145deg,rgba(20,48,72,.98),rgba(10,27,45,.99))!important;
+ border:1px solid rgba(104,217,238,.30)!important;color:#f4f8fc!important;
+ box-shadow:0 12px 32px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.04)!important
+}
+body.lifora-theme-website .hero h1,
+body.lifora-theme-website .hero h2,
+body.lifora-theme-website .hero h3,
+body.lifora-theme-website .hero-copy h2,
+body.lifora-theme-website .brand h1,
+body.lifora-theme-website .section-head h3,
+body.lifora-theme-website .section-heading,
+body.lifora-theme-website .daily-heading h3,
+body.lifora-theme-website .daily-item b,
+body.lifora-theme-website .module strong,
+body.lifora-theme-website .record b{color:#fff0cf!important}
+body.lifora-theme-website p,
+body.lifora-theme-website small,
+body.lifora-theme-website label,
+body.lifora-theme-website .muted,
+body.lifora-theme-website .section-subtitle,
+body.lifora-theme-website .hero-copy p{color:#b7c8d8!important}
+body.lifora-theme-website .eyebrow,
+body.lifora-theme-website .hero-chip,
+body.lifora-theme-website .pill,
+body.lifora-theme-website .amount,
+body.lifora-theme-website .stat .value{color:#ffe2a0!important}
+body.lifora-theme-website .hero-chip,
+body.lifora-theme-website .pill{background:rgba(231,189,104,.15)!important;border:1px solid rgba(231,189,104,.35)!important}
+body.lifora-theme-website .module,
+body.lifora-theme-website .explore-tile{
+ background:linear-gradient(145deg,#17334d,#10243a)!important;border:1px solid #31516c!important;color:#f4f8fc!important
+}
+body.lifora-theme-website .module .ico,
+body.lifora-theme-website .daily-icon{background:rgba(104,217,238,.12)!important;border:1px solid rgba(104,217,238,.3)!important;color:#68d9ee!important}
+body.lifora-theme-website .btn,
+body.lifora-theme-website .daily-action,
+body.lifora-theme-website .bottomnav button.active{
+ background:linear-gradient(135deg,#f1d28c,#c99b4b)!important;color:#142235!important;border:1px solid rgba(255,226,160,.55)!important
+}
+body.lifora-theme-website .btn.secondary,
+body.lifora-theme-website .btn.ghost,
+body.lifora-theme-website .daily-action.secondary,
+body.lifora-theme-website .bottomnav button:not(.active),
+body.lifora-theme-website .lifora-menu-trigger,
+body.lifora-theme-website .profile-open,
+body.lifora-theme-website .section-back{
+ background:linear-gradient(145deg,#17334d,#10243a)!important;color:#eaf5ff!important;border:1px solid #3b6581!important
+}
+body.lifora-theme-website .bottomnav{
+ background:rgba(8,21,35,.97)!important;border-top:1px solid #31516c!important;
+ box-shadow:0 -10px 28px rgba(0,0,0,.22)!important
+}
+body.lifora-theme-website .field,
+body.lifora-theme-website input:not([type=checkbox]):not([type=radio]),
+body.lifora-theme-website select,
+body.lifora-theme-website textarea{
+ background:#091a2b!important;color:#f4f8fc!important;border:1px solid #3b617d!important
+}
+body.lifora-theme-website .section-page,
+body.lifora-theme-website .wellness-page,
+body.lifora-theme-website .lifora-drawer{
+ background:linear-gradient(160deg,#10243a,#081321)!important;color:#f4f8fc!important;border-color:#31516c!important
+}
+body.lifora-theme-website .lifora-drawer-link,
+body.lifora-theme-website .lifora-drawer-head strong{color:#f4f8fc!important}
+body.lifora-theme-website .lifora-read-aloud{background:linear-gradient(135deg,#f1d28c,#c99b4b)!important;color:#10243a!important;border-color:#ffe2a0!important}
+</style>
+
 </head>
 <body>
 <div id="liforaLaunch" class="lifora-launch" aria-label="LIFORA starting"><div class="lifora-launch-inner"><div class="lifora-launch-mark"><img src="lifora-icon.svg" alt="" style="width:100%;height:100%;object-fit:contain"></div><div class="lifora-launch-name">LIFORA</div><div class="lifora-launch-tag">LEARN • EXPLORE • GROW</div><div class="lifora-launch-line"></div></div></div>
