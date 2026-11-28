@@ -80,7 +80,7 @@
           const profileSnap = await transaction.get(profileRef);
           const profile = profileSnap.exists ? (profileSnap.data() || {}) : {};
           const saved = String(profile.publicProfileId || "");
-          if (/^LIFO\\d{4}$/.test(saved)) {
+          if (/^LIFO\d{4}$/.test(saved)) {
             const savedRef = db.collection("liforaPublicIds").doc(saved);
             const savedSnap = await transaction.get(savedRef);
             if (!savedSnap.exists || (savedSnap.data() || {}).ownerUid === user.uid) {
