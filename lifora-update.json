@@ -1,10 +1,10 @@
 {
   "appName": "LIFORA",
   "packageName": "com.vrtechsolutions.lifora",
-  "latestVersion": "1.2.0",
-  "versionCode": 20,
+  "latestVersion": "1.2.1",
+  "versionCode": 21,
   "downloadReady": true,
   "apkUrl": "https://lifora.vrtechsolutions24.in/lifora.apk",
-  "releaseNotes": "LIFORA 1.2.0 is now available.",
+  "releaseNotes": "LIFORA 1.2.1 is now available.",
   "updatedAt": "2026-11-28"
 }
