@@ -69,6 +69,84 @@
       if (!firebase.apps.length) firebase.initializeApp(config);
       auth = firebase.auth();
       const db = firebase.firestore();
+      function uidSeed(uid) {
+        let hash = 2166136261;
+        for (let i = 0; i < uid.length; i++) hash = Math.imul(hash ^ uid.charCodeAt(i), 16777619);
+        return (hash >>> 0) % 7599;
+      }
+      async function ensurePublicProfileId(user) {
+        const profileRef = db.collection("liforaBackups").doc(user.uid);
+        return db.runTransaction(async transaction => {
+          const profileSnap = await transaction.get(profileRef);
+          const profile = profileSnap.exists ? (profileSnap.data() || {}) : {};
+          const saved = String(profile.publicProfileId || "");
+          if (/^LIFO\d{4}$/.test(saved)) {
+            const savedRef = db.collection("liforaPublicIds").doc(saved);
+            const savedSnap = await transaction.get(savedRef);
+            if (!savedSnap.exists || (savedSnap.data() || {}).ownerUid === user.uid) {
+              transaction.set(savedRef, { ownerUid: user.uid, createdAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+              transaction.set(profileRef, { publicProfileId: saved, profileIdUpdatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+              return saved;
+            }
+          }
+          const first = uidSeed(user.uid);
+          for (let i = 0; i < 450; i++) {
+            const number = 2401 + ((first + i) % 7599);
+            const candidate = "LIFO" + String(number).padStart(4, "0");
+            const idRef = db.collection("liforaPublicIds").doc(candidate);
+            const idSnap = await transaction.get(idRef);
+            if (!idSnap.exists) {
+              transaction.set(idRef, { ownerUid: user.uid, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+              transaction.set(profileRef, { publicProfileId: candidate, profileIdUpdatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+              return candidate;
+            }
+            if ((idSnap.data() || {}).ownerUid === user.uid) {
+              transaction.set(profileRef, { publicProfileId: candidate, profileIdUpdatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+              return candidate;
+            }
+          }
+          throw new Error("Could not allocate a unique LIFORA ID. Please retry.");
+        });
+      }
+      async function syncPublicProfileId(user) {
+        try {
+          const publicId = await ensurePublicProfileId(user);
+          window.liforaPublicProfileId = publicId;
+          const accountId = document.getElementById("accountUniqueId");
+          const profileId = document.getElementById("profileUniqueId");
+          if (accountId) accountId.textContent = publicId;
+          if (profileId) profileId.textContent = publicId;
+          window.dispatchEvent(new CustomEvent("lifora-public-profile-id", { detail: { id: publicId } }));
+        } catch (error) {
+          window.liforaPublicProfileId = "";
+          console.warn("LIFORA public profile ID could not be allocated. Check Firestore liforaPublicIds rules:", error);
+          const profileId = document.getElementById("profileUniqueId");
+          if (profileId) profileId.textContent = "LIFORA ID will appear after account sync";
+        }
+      }
+      window.LiforaAccount = {
+        getUser: () => auth.currentUser,
+        saveProfile: async profile => {
+          const user = auth.currentUser;
+          if (!user) throw new Error("Sign in to sync your profile.");
+          const safe = { name: String(profile?.name || "").trim(), dob: String(profile?.dob || ""), tone: String(profile?.tone || "chime") };
+          await db.collection("liforaBackups").doc(user.uid).set({ profile: safe, profileUpdatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+          return true;
+        },
+        saveWellness: async data => {
+          const user = auth.currentUser;
+          if (!user) throw new Error("Sign in to sync wellness data.");
+          const safe = {
+            moods: Array.isArray(data?.moods) ? data.moods : [],
+            journal: Array.isArray(data?.journal) ? data.journal : [],
+            habits: Array.isArray(data?.habits) ? data.habits : [],
+            meditations: Array.isArray(data?.meditations) ? data.meditations : []
+          };
+          await db.collection("liforaBackups").doc(user.uid).set({ wellness: safe, wellnessUpdatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+          return true;
+        }
+      };
+
       window.liforaCloudSave = async function (records) {
         const user = auth.currentUser;
         if (!user || window.liforaSyncing) return;
@@ -100,9 +178,18 @@
           try { local = JSON.parse(localStorage.getItem(localKey) || "[]"); } catch (_) {}
           // The cloud copy is the source of truth once it exists. This prevents
           // deleted records from being reintroduced from an older local copy.
-          const records = snapshot.exists && Array.isArray(snapshot.data().records)
-            ? snapshot.data().records
-            : local;
+          const cloudData = snapshot.exists ? (snapshot.data() || {}) : {};
+          const records = Array.isArray(cloudData.records) ? cloudData.records : local;
+          const wellnessKey = "lifora_wellness_v1_" + user.uid;
+          if (cloudData.wellness && typeof cloudData.wellness === "object") {
+            localStorage.setItem(wellnessKey, JSON.stringify(cloudData.wellness));
+            window.dispatchEvent(new CustomEvent("lifora-wellness-sync", { detail: { data: cloudData.wellness } }));
+          }
+          const profileKey = "lifora_profile_" + user.uid;
+          if (cloudData.profile && typeof cloudData.profile === "object" && !localStorage.getItem(profileKey)) {
+            localStorage.setItem(profileKey, JSON.stringify(cloudData.profile));
+            window.dispatchEvent(new CustomEvent("lifora-account-profile", { detail: { profile: cloudData.profile } }));
+          }
           localStorage.setItem(localKey, JSON.stringify(records));
           await ref.set({
             records,
@@ -209,11 +296,12 @@
         }
       };
 
-      auth.onAuthStateChanged(user => {
+      auth.onAuthStateChanged(async user => {
         window.liforaCurrentUid = user ? user.uid : null;
         const loginView = $("loginView");
         const appView = $("appView");
         if (user) {
+          await syncPublicProfileId(user);
           if (loginView) loginView.classList.add("hidden");
           if (appView) appView.classList.remove("hidden");
           const account = document.getElementById("accountEmail");
@@ -221,6 +309,7 @@
           if (typeof openApp === "function") openApp();
           if (typeof window.liforaCloudSync === "function") window.liforaCloudSync();
         } else {
+          window.liforaPublicProfileId = "";
           if (appView) appView.classList.add("hidden");
           if (loginView) loginView.classList.remove("hidden");
           $("liforaPassword").value = "";
