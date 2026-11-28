@@ -4,32 +4,18 @@ on:
   push:
     branches: [main]
     paths:
-      - '.lifora-release-v1.0.1'
-      - '.lifora-release-v1.0.2'
-      - '.lifora-release-v1.0.3'
-      - '.lifora-release-v1.0.4'
-      - '.lifora-release-v1.0.5'
-      - '.lifora-release-v1.0.6'
-      - '.lifora-release-v1.0.7'
-      - '.lifora-release-v1.0.8'
-      - '.lifora-release-v1.0.9'
-      - '.lifora-release-v1.1.2'
-      - '.lifora-release-v1.1.5'
-      - '.lifora-release-v1.1.6'
-      - '.lifora-release-v1.1.7'
-      - '.lifora-release-v1.1.9'
-      - '.lifora-release-v1.2.0'
+      - '.lifora-release-v1.2.2'
   workflow_dispatch:
     inputs:
       version_name:
         description: "App version, for example 1.0.0"
         required: true
-        default: "1.2.0"
+        default: "1.2.2"
         type: string
       version_code:
         description: "Android version code (must increase for every release)"
         required: true
-        default: "20"
+        default: "22"
         type: string
 
 permissions:
@@ -51,7 +37,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "19"
+          java-version: "17"
 
       - name: Install dependencies and generate Android project
         run: |
@@ -85,8 +71,8 @@ jobs:
 
       - name: Configure Android version and APK installation permission
         env:
-          VERSION_NAME: ${{ inputs.version_name || '1.2.0' }}
-          VERSION_CODE: ${{ inputs.version_code || '20' }}
+          VERSION_NAME: ${{ inputs.version_name || '1.2.2' }}
+          VERSION_CODE: ${{ inputs.version_code || '22' }}
         run: |
           python3 - <<'PY'
           import os, re
