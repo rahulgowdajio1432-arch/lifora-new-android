@@ -1,9 +1,9 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id),today=()=>new Date().toISOString().slice(0,10);
-const kn=()=>($('appLanguage')?.value||'en')==='kn',T=(en,knText)=>kn()?knText:en;
+const kn=()=>((localStorage.getItem('lifora_language')||$('appLanguage')?.value||'en')==='kn'),T=(en,knText)=>kn()?knText:en;
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const key=()=>'lifora_wellness_v1_'+(window.liforaCurrentUid||window.firebase?.auth?.().currentUser?.uid||'guest');
-const load=()=>{try{let x=JSON.parse(localStorage.getItem(key())||'{}');return{moods:x.moods||[],journal:x.journal||[],habits:x.habits||[],meditations:x.meditations||[]}}catch(e){return{moods:[],journal:[],habits:[],meditations:[]}}};
+const load=()=>{try{let x=JSON.parse(localStorage.getItem(key())||'{}');return{moods:Array.isArray(x.moods)?x.moods:[],journal:Array.isArray(x.journal)?x.journal:[],habits:Array.isArray(x.habits)?x.habits:[],meditations:Array.isArray(x.meditations)?x.meditations:[]}}catch(e){return{moods:[],journal:[],habits:[],meditations:[]}}};
 let d=load(),timer=null,left=300,chosenMood='',editing='';
 const names={mood:['Mood Tracker','ಮನಸ್ಥಿತಿ ದಾಖಲಾತಿ'],journal:['Personal Journal','ವೈಯಕ್ತಿಕ ದಿನಚರಿ'],meditation:['Meditation','ಧ್ಯಾನ'],inspiration:['Daily Inspiration','ದಿನದ ಪ್ರೇರಣೆ'],habits:['Habit Tracker','ಅಭ್ಯಾಸಗಳ ದಾಖಲಾತಿ'],progress:['My Progress','ನನ್ನ ಪ್ರಗತಿ']};
 function save(){try{localStorage.setItem(key(),JSON.stringify(d))}catch(e){alert(T('Could not save data. Check device storage.','ಮಾಹಿತಿ ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಸಾಧನದ ಸಂಗ್ರಹಣೆಯನ್ನು ಪರಿಶೀಲಿಸಿ.'))}}
@@ -41,7 +41,7 @@ function wire(id){
 function clock(){$('lwClock').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')}
 function start(){if(timer)return;$('lwStart').disabled=true;timer=setInterval(()=>{left=Math.max(0,left-1);clock();if(left===0){pause();$('lwStart').disabled=false;d.meditations.push({date:today(),duration:Number($('lwDuration').value)});save();alert(T('Meditation completed. Well done!','ಧ್ಯಾನ ಪೂರ್ಣಗೊಂಡಿದೆ. ಚೆನ್ನಾಗಿ ಮಾಡಿದ್ದೀರಿ!'))}},1000)}
 function pause(){if(timer){clearInterval(timer);timer=null}if($('lwStart'))$('lwStart').disabled=false}
-function init(){addStyle();ensureTiles();$('appLanguage')?.addEventListener('change',()=>{let g=$('liforaWellnessTiles'),h=g?.previousElementSibling;if(g)g.remove();if(h?.classList.contains('explore-group-title'))h.remove();ensureTiles();if($('liforaWellnessPage')?.classList.contains('open'))render(window.lwActive)});if(!localStorage.getItem('lifora_theme')&&typeof window.setLiforaTheme==='function')window.setLiforaTheme('website');let old=window.setLiforaTheme;if(old&&!old.__wellnessWrapped){let w=function(t){old(t);if(t==='website'){document.body.classList.add('lifora-theme-website');let m=document.querySelector('meta[name="theme-color"]');if(m)m.content='#171717'}};w.__wellnessWrapped=true;window.setLiforaTheme=w}}
+function init(){addStyle();ensureTiles();let oldLanguage=window.setAppLanguage;if(oldLanguage&&!oldLanguage.__wellnessWrapped){let wl=function(v){oldLanguage(v);if($('appLanguage'))$('appLanguage').value=v;if($('profileHubLanguage'))$('profileHubLanguage').value=v;let g=$('liforaWellnessTiles'),h=g?.previousElementSibling;if(g)g.remove();if(h?.classList.contains('explore-group-title'))h.remove();ensureTiles();if($('liforaWellnessPage')?.classList.contains('open'))render(window.lwActive)};wl.__wellnessWrapped=true;window.setAppLanguage=wl}if(!localStorage.getItem('lifora_theme')&&typeof window.setLiforaTheme==='function')window.setLiforaTheme('website');let old=window.setLiforaTheme;if(old&&!old.__wellnessWrapped){let w=function(t){old(t);if(t==='website'){document.body.classList.add('lifora-theme-website');let m=document.querySelector('meta[name="theme-color"]');if(m)m.content='#171717'}};w.__wellnessWrapped=true;window.setLiforaTheme=w}}
 window.openLiforaWellnessFeature=open;window.closeLiforaWellnessFeature=close;
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
