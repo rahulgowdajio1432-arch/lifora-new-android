@@ -69,6 +69,25 @@
       if (!firebase.apps.length) firebase.initializeApp(config);
       auth = firebase.auth();
       const db = firebase.firestore();
+      // Allocate one permanent sequential public ID per authenticated account.
+      // A Firestore transaction prevents concurrent users from receiving duplicates.
+      window.liforaEnsureProfileId = async function(user) {
+        if (!user || !user.uid) throw new Error("Sign in is required to create a LIFORA ID.");
+        const profileRef = db.collection("liforaUserProfiles").doc(user.uid);
+        const counterRef = db.collection("liforaCounters").doc("profileIds");
+        return db.runTransaction(async transaction => {
+          const profileSnapshot = await transaction.get(profileRef);
+          const existingId = profileSnapshot.exists && profileSnapshot.data().liforaId;
+          if (existingId && /^LIFO\\d{4,}$/.test(existingId)) return existingId;
+          const counterSnapshot = await transaction.get(counterRef);
+          const nextNumber = counterSnapshot.exists ? Number(counterSnapshot.data().nextId || 2401) : 2401;
+          if (!Number.isSafeInteger(nextNumber) || nextNumber < 2401) throw new Error("LIFORA ID counter is invalid.");
+          const liforaId = "LIFO" + String(nextNumber).padStart(4, "0");
+          transaction.set(counterRef, { nextId: nextNumber + 1 }, { merge: true });
+          transaction.set(profileRef, { liforaId, profileIdCreatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+          return liforaId;
+        });
+      };
       window.liforaCloudSave = async function (records) {
         const user = auth.currentUser;
         if (!user || window.liforaSyncing) return;
