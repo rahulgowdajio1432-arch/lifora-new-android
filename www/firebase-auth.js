@@ -78,7 +78,7 @@
         return db.runTransaction(async transaction => {
           const profileSnapshot = await transaction.get(profileRef);
           const existingId = profileSnapshot.exists && profileSnapshot.data().liforaId;
-          if (existingId && /^LIFO\\d{4,}$/.test(existingId)) return existingId;
+          if (existingId && /^LIFO\d{4,}$/.test(existingId)) return existingId;
           const counterSnapshot = await transaction.get(counterRef);
           const nextNumber = counterSnapshot.exists ? Number(counterSnapshot.data().nextId || 2401) : 2401;
           if (!Number.isSafeInteger(nextNumber) || nextNumber < 2401) throw new Error("LIFORA ID counter is invalid.");
