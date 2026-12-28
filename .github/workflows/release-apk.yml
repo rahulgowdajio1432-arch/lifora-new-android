@@ -149,7 +149,20 @@ jobs:
           test -n "$ANDROID_KEYSTORE_PASSWORD"
           test -n "$ANDROID_KEY_ALIAS"
           test -n "$ANDROID_KEY_PASSWORD"
-          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/lifora-release.keystore
+          python3 - <<'PY'
+          import os, re, base64
+          raw = os.environ["ANDROID_KEYSTORE_BASE64"].strip()
+          match = re.search(r"(?m)^ANDROID_KEYSTORE_BASE64=(.+)$", raw)
+          encoded = match.group(1).strip() if match else "".join(raw.split())
+          try:
+              data = base64.b64decode(encoded, validate=True)
+          except Exception as exc:
+              raise SystemExit("ANDROID_KEYSTORE_BASE64 must contain the raw Base64 value or the ANDROID_KEYSTORE_BASE64= line from the backup file.") from exc
+          if not data:
+              raise SystemExit("Decoded Android signing keystore is empty.")
+          with open("android/app/lifora-release.keystore", "wb") as f:
+              f.write(data)
+          PY
           test -s android/app/lifora-release.keystore
 
       - name: Build signed release APK
