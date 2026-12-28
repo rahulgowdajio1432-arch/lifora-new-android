@@ -50,12 +50,11 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y librsvg2-bin
-          rsvg-convert -w 512 -h 512 www/lifora-icon.svg -o /tmp/lifora-icon.png
           RES=android/app/src/main/res
           for spec in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
             density=${spec%%:*}; size=${spec##*:}
             mkdir -p "$RES/mipmap-$density"
-            convert /tmp/lifora-icon.png -resize "${size}x${size}" "$RES/mipmap-$density/ic_launcher.png"
+            rsvg-convert -w "$size" -h "$size" www/lifora-icon.svg -o "$RES/mipmap-$density/ic_launcher.png"
             cp "$RES/mipmap-$density/ic_launcher.png" "$RES/mipmap-$density/ic_launcher_round.png"
           done
           mkdir -p "$RES/mipmap-anydpi-v26" "$RES/values"
