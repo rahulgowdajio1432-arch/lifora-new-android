@@ -76,8 +76,12 @@ jobs:
           import re
           p = "android/app/src/main/AndroidManifest.xml"
           s = open(p, encoding="utf-8").read()
-          s, n = re.subn(r'<application\\b([^>]*)>', lambda m: re.sub(r'\\s+android:(?:icon|roundIcon)="[^"]*"', '', m.group(1)) and '<application' + re.sub(r'\\s+android:(?:icon|roundIcon)="[^"]*"', '', m.group(1)) + ' android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round">', s, count=1)
-          if not n:
+          pattern = r'<application\b([^>]*)>'
+          def set_icons(match):
+              attrs = re.sub(r'\s+android:(?:icon|roundIcon)="[^"]*"', '', match.group(1))
+              return '<application' + attrs + ' android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round">'
+          s, n = re.subn(pattern, set_icons, s, count=1)
+          if n != 1:
               raise SystemExit("Could not find Android application manifest element")
           open(p, "w", encoding="utf-8").write(s)
           PY
@@ -194,7 +198,7 @@ jobs:
       - name: Publish APK to public LIFORA website
         env:
           GH_TOKEN: ${{ secrets.LIFORA_WEBSITE_TOKEN }}
-          VERSION_NAME: ${{ inputs.version_name || '1.2.5' }}
+          VERSION_NAME: ${{ inputs.version_name || '1.2.6' }}
         run: |
           test -n "$GH_TOKEN" || { echo "::error::LIFORA_WEBSITE_TOKEN is required to publish the APK to the website."; exit 1; }
           APK_SHA=$(gh api "repos/rahulgowdajio1432-arch/lifora-website/contents/lifora.apk?ref=main" --jq .sha)
@@ -224,7 +228,7 @@ jobs:
       - name: Publish latest version information for in-app updates
         env:
           VERSION_NAME: ${{ inputs.version_name || '1.2.5' }}
-          VERSION_CODE: ${{ inputs.version_code || '25' }}
+          VERSION_CODE: ${{ inputs.version_code || '26' }}
         run: |
           python3 - <<'PY'
           import json, os, datetime
