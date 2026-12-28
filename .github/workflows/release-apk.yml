@@ -10,12 +10,12 @@ on:
       version_name:
         description: "App version, for example 1.0.0"
         required: true
-        default: "1.2.4"
+        default: "1.2.5"
         type: string
       version_code:
         description: "Android version code (must increase for every release)"
         required: true
-        default: "24"
+        default: "25"
         type: string
 
 permissions:
@@ -51,21 +51,36 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y librsvg2-bin
           RES=android/app/src/main/res
+          mkdir -p "$RES/drawable-nodpi" "$RES/mipmap-anydpi-v26" "$RES/values"
+          # Keep a standalone drawable for the adaptive icon foreground. Do not
+          # reference @mipmap/ic_launcher from ic_launcher.xml (recursive resource).
+          rsvg-convert -w 432 -h 432 www/lifora-icon.svg -o "$RES/drawable-nodpi/lifora_launcher_foreground.png"
           for spec in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
             density=${spec%%:*}; size=${spec##*:}
             mkdir -p "$RES/mipmap-$density"
             rsvg-convert -w "$size" -h "$size" www/lifora-icon.svg -o "$RES/mipmap-$density/ic_launcher.png"
             cp "$RES/mipmap-$density/ic_launcher.png" "$RES/mipmap-$density/ic_launcher_round.png"
           done
-          mkdir -p "$RES/mipmap-anydpi-v26" "$RES/values"
           cat > "$RES/mipmap-anydpi-v26/ic_launcher.xml" <<'EOF'
           <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
               <background android:drawable="@color/lifora_icon_background" />
-              <foreground android:drawable="@mipmap/ic_launcher" />
+              <foreground android:drawable="@drawable/lifora_launcher_foreground" />
           </adaptive-icon>
           EOF
           cp "$RES/mipmap-anydpi-v26/ic_launcher.xml" "$RES/mipmap-anydpi-v26/ic_launcher_round.xml"
-          grep -q 'lifora_icon_background' "$RES/values/colors.xml" 2>/dev/null || echo '<resources><color name="lifora_icon_background">#FFFFFF</color></resources>' > "$RES/values/lifora-icon-colors.xml"
+          cat > "$RES/values/lifora-icon-colors.xml" <<'EOF'
+          <resources><color name="lifora_icon_background">#FFFFFF</color></resources>
+          EOF
+          # Explicitly point the generated Android application at the LIFORA icons.
+          python3 - <<'PY'
+          import re
+          p = "android/app/src/main/AndroidManifest.xml"
+          s = open(p, encoding="utf-8").read()
+          s, n = re.subn(r'<application\\b([^>]*)>', lambda m: re.sub(r'\\s+android:(?:icon|roundIcon)="[^"]*"', '', m.group(1)) and '<application' + re.sub(r'\\s+android:(?:icon|roundIcon)="[^"]*"', '', m.group(1)) + ' android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round">', s, count=1)
+          if not n:
+              raise SystemExit("Could not find Android application manifest element")
+          open(p, "w", encoding="utf-8").write(s)
+          PY
 
       - name: Register LIFORA native plugins
         run: |
