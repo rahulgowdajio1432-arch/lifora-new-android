@@ -1,12 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#392253"/><stop offset="1" stop-color="#100b1c"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#fff0bd"/><stop offset=".5" stop-color="#e1bd75"/><stop offset="1" stop-color="#a87532"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<rect x="12" y="12" width="488" height="488" rx="112" fill="url(#bg)" stroke="url(#gold)" stroke-width="8"/>
-<g fill="url(#gold)" stroke="#f8e3ae" stroke-width="3" filter="url(#glow)">
-<path d="M256 105C207 166 203 222 256 274C309 222 305 166 256 105Z"/>
-<path d="M246 267C165 243 119 194 126 137C195 150 239 198 246 267Z"/>
-<path d="M266 267C347 243 393 194 386 137C317 150 273 198 266 267Z"/>
-<path d="M244 280C176 278 125 248 101 204C171 190 224 222 244 280Z"/>
-<path d="M268 280C336 278 387 248 411 204C341 190 288 222 268 280Z"/>
-</g><path d="M130 307Q256 370 382 307" fill="none" stroke="url(#gold)" stroke-width="15" stroke-linecap="round"/><path d="M170 335Q256 373 342 335" fill="none" stroke="#f2d79d" stroke-width="5" stroke-linecap="round"/>
-<circle cx="256" cy="293" r="8" fill="#fff1c9"/>
+<defs>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#20c9f5"/><stop offset=".52" stop-color="#0879df"/><stop offset="1" stop-color="#071e8b"/></linearGradient>
+ <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb31a"/><stop offset="1" stop-color="#f07800"/></linearGradient>
+</defs>
+<rect width="512" height="512" rx="112" fill="#fff"/>
+<path d="M56 353C92 287 130 241 182 220c42-17 91-12 126 9-60-7-109 19-146 65-25 31-48 66-71 100-13 20-33 12-35-7Z" fill="url(#orange)"/>
+<circle cx="214" cy="91" r="42" fill="url(#blue)"/>
+<path d="M179 145c-30 25-51 57-67 98l-44-74c-8-14-1-28 13-19l64 42 41-48c10-12 28-10 29 5 1 14-13 30-36 52Z" fill="url(#blue)"/>
+<path d="M190 147c17-15 31-31 43-48 8-12 24-5 18 9-18 42-40 79-67 111-17 20-35 42-52 68-9 13-28 7-23-9 16-52 41-96 81-131Z" fill="url(#blue)"/>
+<path d="M232 150c25 24 44 48 59 77 10 20 24 26 43 22-18 22-51 18-66-5-20-31-36-58-55-78Z" fill="#0879df"/>
+<path d="M376 34l16 32 35 5-25 24 6 35-32-17-31 17 6-35-26-24 36-5Z" fill="#f59a00"/>
+<path d="M94 386c81 30 174 27 261-14 30-14 58-31 82-51-38 58-99 101-170 117-70 16-145 7-204-23-19-10-7-36 31-29Z" fill="url(#orange)"/>
+<path d="M292 346c38-24 69-57 96-94" fill="none" stroke="#13a7e8" stroke-width="13" stroke-linecap="round"/>
 </svg>
