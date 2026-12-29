@@ -25,7 +25,7 @@
     const node = $("authStatus");
     if (node) {
       node.textContent = message;
-      node.style.color = isError ? "#f0a0a0" : "#c7b58e";
+      node.style.color = isError ? "#f0a0a0" : "#1d4ed8";
     }
   }
 
