@@ -69,7 +69,7 @@ jobs:
           EOF
           cp "$RES/mipmap-anydpi-v26/ic_launcher.xml" "$RES/mipmap-anydpi-v26/ic_launcher_round.xml"
           cat > "$RES/values/lifora-icon-colors.xml" <<'EOF'
-          <resources><color name="lifora_icon_background">#FFFFFF</color></resources>
+          <resources><color name="lifora_icon_background">#0F1B2D</color></resources>
           EOF
           # Explicitly point the generated Android application at the LIFORA icons.
           python3 - <<'PY'
